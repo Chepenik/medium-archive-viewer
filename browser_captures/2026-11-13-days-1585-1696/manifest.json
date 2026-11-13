@@ -1,0 +1,2304 @@
+{
+  "captureVersion": 2,
+  "capturedAt": "2026-11-13T13:46:06.004Z",
+  "source": "Rendered Medium profile and article pages, with browser-exported image files. No Medium or RapidAPI endpoints were called by the capture workflow.",
+  "profileUrl": "https://chepenikconor.medium.com/",
+  "firstDay": 1585,
+  "latestDay": 1696,
+  "articleCount": 112,
+  "totalArchiveRecords": 1735,
+  "existingArchiveFilesUnchanged": 1623,
+  "imageReferences": 134,
+  "uniqueDownloadedImages": 134,
+  "unavailableMetadata": "Claps and voter counts are omitted because they were not available in the browser capture. Word counts are computed; reading time is the visible Medium value when present.",
+  "knownArchiveNotes": [
+    "The archive includes one existing synthetic sample.json demo record.",
+    "The original Day 32 is labeled Day 31 in its title; its content identifies it as Day 32. Existing sources were not rewritten."
+  ],
+  "articles": [
+    {
+      "id": "28073aafc25f",
+      "title": "Day 1696",
+      "url": "https://chepenikconor.medium.com/day-1696-28073aafc25f",
+      "createdAt": "2026-11-13T04:06:10Z",
+      "archiveFile": "medium_archive_2/28073aafc25f.json",
+      "captureFile": "28073aafc25f.json",
+      "sha256": "08560aa262132e78a074b62e40a8a7adea501e1b8e734720e2e82bf513b0c8b9",
+      "paragraphs": 19,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "82a356fcd91b",
+      "title": "Day 1695",
+      "url": "https://chepenikconor.medium.com/day-1695-82a356fcd91b",
+      "createdAt": "2026-11-12T03:35:38Z",
+      "archiveFile": "medium_archive_2/82a356fcd91b.json",
+      "captureFile": "82a356fcd91b.json",
+      "sha256": "002057aa92dc65f74aee04f1a9f9851173b366370065ab51bd26ec7119a068b6",
+      "paragraphs": 10,
+      "images": 3,
+      "downloadedImages": 3
+    },
+    {
+      "id": "381276963325",
+      "title": "Day 1694",
+      "url": "https://chepenikconor.medium.com/day-1694-381276963325",
+      "createdAt": "2026-11-11T04:41:05Z",
+      "archiveFile": "medium_archive_2/381276963325.json",
+      "captureFile": "381276963325.json",
+      "sha256": "21910982aab5d85a0f5b5a2b1afc70538593ad06b1b5e0b705e931afbcbb13c5",
+      "paragraphs": 13,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "3dc0a72a9ae6",
+      "title": "Day 1693",
+      "url": "https://chepenikconor.medium.com/day-1693-3dc0a72a9ae6",
+      "createdAt": "2026-11-10T04:38:21Z",
+      "archiveFile": "medium_archive_2/3dc0a72a9ae6.json",
+      "captureFile": "3dc0a72a9ae6.json",
+      "sha256": "8d2ac62694a4981b0dc40a8857f1773f37944c0500f6098da068b4451a9cfc2b",
+      "paragraphs": 14,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "e544e49dc6f6",
+      "title": "Day 1692",
+      "url": "https://chepenikconor.medium.com/day-1692-e544e49dc6f6",
+      "createdAt": "2026-11-09T04:06:50Z",
+      "archiveFile": "medium_archive_2/e544e49dc6f6.json",
+      "captureFile": "e544e49dc6f6.json",
+      "sha256": "48a6720976f292d6367ce24d87d7e57155e01d8c0bd32ce63409dd69875ce9d6",
+      "paragraphs": 28,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "cc66b40e24ed",
+      "title": "Day 1691",
+      "url": "https://chepenikconor.medium.com/day-1691-cc66b40e24ed",
+      "createdAt": "2026-11-08T03:48:32Z",
+      "archiveFile": "medium_archive_2/cc66b40e24ed.json",
+      "captureFile": "cc66b40e24ed.json",
+      "sha256": "6e585a2924303167033a04b191d69d807a4dcef8a593eeff59ff63368bf42f1f",
+      "paragraphs": 68,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a1bb2997a35f",
+      "title": "Day 1690",
+      "url": "https://chepenikconor.medium.com/day-1690-a1bb2997a35f",
+      "createdAt": "2026-11-07T03:22:26Z",
+      "archiveFile": "medium_archive_2/a1bb2997a35f.json",
+      "captureFile": "a1bb2997a35f.json",
+      "sha256": "c5001f6ed5de89803455fc4eec691961d73a0e80129fed9d72f1dbf7f49a5716",
+      "paragraphs": 27,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "c990d549c0eb",
+      "title": "Day 1689",
+      "url": "https://chepenikconor.medium.com/day-1689-c990d549c0eb",
+      "createdAt": "2026-11-06T04:16:47Z",
+      "archiveFile": "medium_archive_2/c990d549c0eb.json",
+      "captureFile": "c990d549c0eb.json",
+      "sha256": "260b44b9d81dcee12898194fe15fc117af60fe544bef1defa45523c13f8d5790",
+      "paragraphs": 3,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "0405e5fbe3cd",
+      "title": "Day 1688",
+      "url": "https://chepenikconor.medium.com/day-1688-0405e5fbe3cd",
+      "createdAt": "2026-11-05T03:43:58Z",
+      "archiveFile": "medium_archive_2/0405e5fbe3cd.json",
+      "captureFile": "0405e5fbe3cd.json",
+      "sha256": "de627836fc5160d2de2fe72a0563d01ff1c199428530f474bcc4c91f4b36d1fd",
+      "paragraphs": 3,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "2512fa4ef0fa",
+      "title": "Day 1687",
+      "url": "https://chepenikconor.medium.com/day-1687-2512fa4ef0fa",
+      "createdAt": "2026-11-03T17:39:30Z",
+      "archiveFile": "medium_archive_2/2512fa4ef0fa.json",
+      "captureFile": "2512fa4ef0fa.json",
+      "sha256": "5791fa62adc5efd01ee888a328867285b4bc750d4eb4f4b2fccfef8cc303e212",
+      "paragraphs": 22,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "558e42ddd086",
+      "title": "Day 1686",
+      "url": "https://chepenikconor.medium.com/day-1686-558e42ddd086",
+      "createdAt": "2026-11-03T04:48:36Z",
+      "archiveFile": "medium_archive_2/558e42ddd086.json",
+      "captureFile": "558e42ddd086.json",
+      "sha256": "6294fda410499a768ed62b832849fae39e31e6da97ab67f49875f887f6fdd3a9",
+      "paragraphs": 14,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "c934de52573d",
+      "title": "Day 1685",
+      "url": "https://chepenikconor.medium.com/day-1685-c934de52573d",
+      "createdAt": "2026-11-02T02:09:57Z",
+      "archiveFile": "medium_archive_2/c934de52573d.json",
+      "captureFile": "c934de52573d.json",
+      "sha256": "9f64860444cf949695cb37ef66afcd58e29d23471f46a432cb2ceacb6937f339",
+      "paragraphs": 10,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "c2b6a4a6ef4d",
+      "title": "Day 1684",
+      "url": "https://chepenikconor.medium.com/day-1684-c2b6a4a6ef4d",
+      "createdAt": "2026-11-01T00:20:41Z",
+      "archiveFile": "medium_archive_2/c2b6a4a6ef4d.json",
+      "captureFile": "c2b6a4a6ef4d.json",
+      "sha256": "5c54c7b9edce01e58efbeb5e732ce91edb374659f41a219d4d2f0f547a95ece9",
+      "paragraphs": 5,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "b731bc3729f5",
+      "title": "Day 1683",
+      "url": "https://chepenikconor.medium.com/day-1683-b731bc3729f5",
+      "createdAt": "2026-10-30T20:32:36Z",
+      "archiveFile": "medium_archive_2/b731bc3729f5.json",
+      "captureFile": "b731bc3729f5.json",
+      "sha256": "98be72ab885bc1ec1ab670d1b7820580658214e3bdc080d1096a279ede3844f8",
+      "paragraphs": 6,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "9452f6277246",
+      "title": "Day 1682",
+      "url": "https://chepenikconor.medium.com/day-1682-9452f6277246",
+      "createdAt": "2026-10-29T22:42:46Z",
+      "archiveFile": "medium_archive_2/9452f6277246.json",
+      "captureFile": "9452f6277246.json",
+      "sha256": "90f40d41b269aaeec116e8998f92ad0f79e436b936e3f083a54a21813b07784f",
+      "paragraphs": 6,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "b30c5168d2f3",
+      "title": "Day 1681",
+      "url": "https://chepenikconor.medium.com/day-1681-b30c5168d2f3",
+      "createdAt": "2026-10-29T04:09:38Z",
+      "archiveFile": "medium_archive_2/b30c5168d2f3.json",
+      "captureFile": "b30c5168d2f3.json",
+      "sha256": "cec800fd075a6c9845fde0bd2c97ae268dbcac17e54b7af74aa2133b675cd5e2",
+      "paragraphs": 3,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "b0199e1e7df4",
+      "title": "Day 1680",
+      "url": "https://chepenikconor.medium.com/day-1680-b0199e1e7df4",
+      "createdAt": "2026-10-28T01:55:13Z",
+      "archiveFile": "medium_archive_2/b0199e1e7df4.json",
+      "captureFile": "b0199e1e7df4.json",
+      "sha256": "b44af59e07f7436ddf70d321a9a800ab4bf32c38d885e72706c86b677e0147f3",
+      "paragraphs": 27,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a29b2d22687b",
+      "title": "Day 1679",
+      "url": "https://chepenikconor.medium.com/day-1679-a29b2d22687b",
+      "createdAt": "2026-10-27T03:07:10Z",
+      "archiveFile": "medium_archive_2/a29b2d22687b.json",
+      "captureFile": "a29b2d22687b.json",
+      "sha256": "2a12be9bc360b61c462ed7649e1cb44fcf4e494270226dbd706753619e157359",
+      "paragraphs": 76,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "d317c2cd0db3",
+      "title": "Day 1678",
+      "url": "https://chepenikconor.medium.com/day-1678-d317c2cd0db3",
+      "createdAt": "2026-10-25T14:57:30Z",
+      "archiveFile": "medium_archive_2/d317c2cd0db3.json",
+      "captureFile": "d317c2cd0db3.json",
+      "sha256": "199a99e6ac4480ab9c2641de7a7120d1fe9e051a5f68667212b5f94692a94bb6",
+      "paragraphs": 46,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "72cd8e487948",
+      "title": "Day 1677",
+      "url": "https://chepenikconor.medium.com/day-1677-72cd8e487948",
+      "createdAt": "2026-10-24T23:44:12Z",
+      "archiveFile": "medium_archive_2/72cd8e487948.json",
+      "captureFile": "72cd8e487948.json",
+      "sha256": "481de4ec7edfed634cb07e6c3b8254e93224aacb4e15f0f3c71ef26f878c3c49",
+      "paragraphs": 7,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "978d16b1e9ee",
+      "title": "Day 1676",
+      "url": "https://chepenikconor.medium.com/day-1676-978d16b1e9ee",
+      "createdAt": "2026-10-24T03:20:25Z",
+      "archiveFile": "medium_archive_2/978d16b1e9ee.json",
+      "captureFile": "978d16b1e9ee.json",
+      "sha256": "eb6b8659a56790ce157e6eef729ae237ad8ee8d727417c07f3f51795bc59289e",
+      "paragraphs": 53,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "2c5f7fffd143",
+      "title": "Day 1675",
+      "url": "https://chepenikconor.medium.com/day-1675-2c5f7fffd143",
+      "createdAt": "2026-10-23T03:57:40Z",
+      "archiveFile": "medium_archive_2/2c5f7fffd143.json",
+      "captureFile": "2c5f7fffd143.json",
+      "sha256": "0345a891c302d9b9210658e4180602599da809047fdad36d7fbaad2be51d558a",
+      "paragraphs": 19,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "2465e7f56db5",
+      "title": "Day 1674",
+      "url": "https://chepenikconor.medium.com/day-1674-2465e7f56db5",
+      "createdAt": "2026-10-22T01:45:00Z",
+      "archiveFile": "medium_archive_2/2465e7f56db5.json",
+      "captureFile": "2465e7f56db5.json",
+      "sha256": "113fb80e213177ab53b31f1926b3653006e096b332e14bb3c6f286489799058d",
+      "paragraphs": 17,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "0b3defcf96cf",
+      "title": "Day 1673",
+      "url": "https://chepenikconor.medium.com/day-1673-0b3defcf96cf",
+      "createdAt": "2026-10-21T01:25:37Z",
+      "archiveFile": "medium_archive_2/0b3defcf96cf.json",
+      "captureFile": "0b3defcf96cf.json",
+      "sha256": "8cace68280fbd3d5f0c56708bb367a55883fbb9f676faf57a038b70c9a632b7b",
+      "paragraphs": 21,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "c12c4549bdf4",
+      "title": "Day 1672",
+      "url": "https://chepenikconor.medium.com/day-1672-c12c4549bdf4",
+      "createdAt": "2026-10-20T00:46:09Z",
+      "archiveFile": "medium_archive_2/c12c4549bdf4.json",
+      "captureFile": "c12c4549bdf4.json",
+      "sha256": "ef21b58888144a1e50ee13409c354b11fad0d81f021ea2bbe5958a4a8b95dfb1",
+      "paragraphs": 33,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "09f821ccc020",
+      "title": "Day 1671",
+      "url": "https://chepenikconor.medium.com/day-1671-09f821ccc020",
+      "createdAt": "2026-10-18T23:28:09Z",
+      "archiveFile": "medium_archive_2/09f821ccc020.json",
+      "captureFile": "09f821ccc020.json",
+      "sha256": "2076bc5f5372cd4cf6c13296bc3d44970beb42324a684b882f22b09ee4faddde",
+      "paragraphs": 8,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "ca996b81caf1",
+      "title": "Day 1670",
+      "url": "https://chepenikconor.medium.com/day-1670-ca996b81caf1",
+      "createdAt": "2026-10-17T21:00:33Z",
+      "archiveFile": "medium_archive_2/ca996b81caf1.json",
+      "captureFile": "ca996b81caf1.json",
+      "sha256": "03ff928f2ea6044e75623233e550bbb23b6938190205394fcd3128f37512404b",
+      "paragraphs": 74,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "8303966f254c",
+      "title": "Day 1669",
+      "url": "https://chepenikconor.medium.com/day-1669-8303966f254c",
+      "createdAt": "2026-10-17T01:47:06Z",
+      "archiveFile": "medium_archive_2/8303966f254c.json",
+      "captureFile": "8303966f254c.json",
+      "sha256": "cdb662092ee007afa57592db20881dfa0317accd3ae39ad9616798c4acf5cd67",
+      "paragraphs": 9,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "195c5402338c",
+      "title": "Day 1668",
+      "url": "https://chepenikconor.medium.com/day-1668-195c5402338c",
+      "createdAt": "2026-10-16T02:29:01Z",
+      "archiveFile": "medium_archive_2/195c5402338c.json",
+      "captureFile": "195c5402338c.json",
+      "sha256": "8c31482677f7039d1528296f133c2a49afd87ea726aa597b00ef31c50e917256",
+      "paragraphs": 129,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "41abb69218c4",
+      "title": "Day 1667",
+      "url": "https://chepenikconor.medium.com/day-1667-41abb69218c4",
+      "createdAt": "2026-10-14T20:18:42Z",
+      "archiveFile": "medium_archive_2/41abb69218c4.json",
+      "captureFile": "41abb69218c4.json",
+      "sha256": "b66affb90da4dc1677e88a157a7b367a1d6d0bc843a7d3553647c3cf9e868854",
+      "paragraphs": 14,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "961d0f60c80c",
+      "title": "Day 1666",
+      "url": "https://chepenikconor.medium.com/day-1666-961d0f60c80c",
+      "createdAt": "2026-10-14T01:23:44Z",
+      "archiveFile": "medium_archive_2/961d0f60c80c.json",
+      "captureFile": "961d0f60c80c.json",
+      "sha256": "74220af9d6288cecd5bb8162bd70341ef2b33c31397fbfeba56adea3a58c08fb",
+      "paragraphs": 3,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "b75b25e0e0c0",
+      "title": "Day 1665",
+      "url": "https://chepenikconor.medium.com/day-1665-b75b25e0e0c0",
+      "createdAt": "2026-10-13T03:55:11Z",
+      "archiveFile": "medium_archive_2/b75b25e0e0c0.json",
+      "captureFile": "b75b25e0e0c0.json",
+      "sha256": "4c82d336cfb6da68a5ef41702eec48530bd061fcc077f5cfac451485c6f4631d",
+      "paragraphs": 6,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a4d68fa46602",
+      "title": "Day 1664",
+      "url": "https://chepenikconor.medium.com/day-1664-a4d68fa46602",
+      "createdAt": "2026-10-12T03:18:00Z",
+      "archiveFile": "medium_archive_2/a4d68fa46602.json",
+      "captureFile": "a4d68fa46602.json",
+      "sha256": "7c3065d40245fadc453dfd84860264f9885eebb7f8f6868a9840f136b5a53d58",
+      "paragraphs": 30,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "06790b265227",
+      "title": "Day 1663",
+      "url": "https://chepenikconor.medium.com/day-1663-06790b265227",
+      "createdAt": "2026-10-11T01:34:23Z",
+      "archiveFile": "medium_archive_2/06790b265227.json",
+      "captureFile": "06790b265227.json",
+      "sha256": "5fb8398329a10c42697ed3ffcc500a3e283e5f3cffe53f54a0a1acff0ded620b",
+      "paragraphs": 4,
+      "images": 5,
+      "downloadedImages": 5
+    },
+    {
+      "id": "6b1c45117773",
+      "title": "Day 1662",
+      "url": "https://chepenikconor.medium.com/day-1662-6b1c45117773",
+      "createdAt": "2026-10-09T21:17:25Z",
+      "archiveFile": "medium_archive_2/6b1c45117773.json",
+      "captureFile": "6b1c45117773.json",
+      "sha256": "48a8d88a946ab208dd4cbb6965d70712cabedad414f3755b7479f22c55ee29c9",
+      "paragraphs": 8,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "6508dce05cdd",
+      "title": "Day 1661",
+      "url": "https://chepenikconor.medium.com/day-1661-6508dce05cdd",
+      "createdAt": "2026-10-09T01:34:22Z",
+      "archiveFile": "medium_archive_2/6508dce05cdd.json",
+      "captureFile": "6508dce05cdd.json",
+      "sha256": "5840e5ba412518514776685f6cc8b73c2acc99235cb3eb0a9766e4006f6fc88f",
+      "paragraphs": 9,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "9fd4be4da88e",
+      "title": "Day 1660",
+      "url": "https://chepenikconor.medium.com/day-1660-9fd4be4da88e",
+      "createdAt": "2026-10-08T03:24:13Z",
+      "archiveFile": "medium_archive_2/9fd4be4da88e.json",
+      "captureFile": "9fd4be4da88e.json",
+      "sha256": "4b8ac69c7fabada6b8e824598f7b44420a35d69eeba313374fc65d124f5a1b73",
+      "paragraphs": 11,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "069f11692d43",
+      "title": "Day 1659",
+      "url": "https://chepenikconor.medium.com/day-1659-069f11692d43",
+      "createdAt": "2026-10-07T02:20:03Z",
+      "archiveFile": "medium_archive_2/069f11692d43.json",
+      "captureFile": "069f11692d43.json",
+      "sha256": "a7f5b6ac567c5eecc41abe199663ce3b9fba01663b25a801c60f855cbdfc3ecc",
+      "paragraphs": 27,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "944e5dbd1081",
+      "title": "Day 1658",
+      "url": "https://chepenikconor.medium.com/day-1658-944e5dbd1081",
+      "createdAt": "2026-10-06T03:58:45Z",
+      "archiveFile": "medium_archive_2/944e5dbd1081.json",
+      "captureFile": "944e5dbd1081.json",
+      "sha256": "5f2fe1a1c629407ee17b4fee514ab0c5a99d8609e6f5eb6f1587e3c5253191cf",
+      "paragraphs": 30,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "d856ebfb8922",
+      "title": "Day 1657",
+      "url": "https://chepenikconor.medium.com/day-1657-d856ebfb8922",
+      "createdAt": "2026-10-05T00:34:36Z",
+      "archiveFile": "medium_archive_2/d856ebfb8922.json",
+      "captureFile": "d856ebfb8922.json",
+      "sha256": "7c265d20b8e524e8025001c9b57254295ccd949c4c4332e71eef787ff54a9f6e",
+      "paragraphs": 3,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a88b43da3b96",
+      "title": "Day 1656",
+      "url": "https://chepenikconor.medium.com/day-1656-a88b43da3b96",
+      "createdAt": "2026-10-04T00:55:49Z",
+      "archiveFile": "medium_archive_2/a88b43da3b96.json",
+      "captureFile": "a88b43da3b96.json",
+      "sha256": "c7a8d23bb38e5032dd69fa53ec373d8aabc64ef4f2b72a7a89050eef22d57294",
+      "paragraphs": 17,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "be3fb5153084",
+      "title": "Day 1655",
+      "url": "https://chepenikconor.medium.com/day-1655-be3fb5153084",
+      "createdAt": "2026-10-03T03:44:18Z",
+      "archiveFile": "medium_archive_2/be3fb5153084.json",
+      "captureFile": "be3fb5153084.json",
+      "sha256": "cddebafb7690cf0cb285fe5571abe77ba705b3637556708951ba61550fbb0bf6",
+      "paragraphs": 28,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "64bd495cf0c1",
+      "title": "Day 1654",
+      "url": "https://chepenikconor.medium.com/day-1654-64bd495cf0c1",
+      "createdAt": "2026-10-02T03:19:34Z",
+      "archiveFile": "medium_archive_2/64bd495cf0c1.json",
+      "captureFile": "64bd495cf0c1.json",
+      "sha256": "905fd13e280faa9c6d2946ed2496f24c481d9cfe7f2259301fb04248e27c439e",
+      "paragraphs": 24,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "ed6e6c646749",
+      "title": "Day 1653",
+      "url": "https://chepenikconor.medium.com/day-1653-ed6e6c646749",
+      "createdAt": "2026-10-01T03:44:42Z",
+      "archiveFile": "medium_archive_2/ed6e6c646749.json",
+      "captureFile": "ed6e6c646749.json",
+      "sha256": "7183a8caf49236e96d9f625b006a968d4555325bd5075f51d1afc1b617798415",
+      "paragraphs": 77,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "d907c5db4f6f",
+      "title": "Day 1652",
+      "url": "https://chepenikconor.medium.com/day-1652-d907c5db4f6f",
+      "createdAt": "2026-09-30T03:41:10Z",
+      "archiveFile": "medium_archive_2/d907c5db4f6f.json",
+      "captureFile": "d907c5db4f6f.json",
+      "sha256": "985f63a4e8e00c1fabd3b30c97007d0901c7fa437ae9abfd4afef5019242d1fe",
+      "paragraphs": 71,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "cd8d1866ff5c",
+      "title": "Day 1651",
+      "url": "https://chepenikconor.medium.com/day-1651-cd8d1866ff5c",
+      "createdAt": "2026-09-29T02:22:11Z",
+      "archiveFile": "medium_archive_2/cd8d1866ff5c.json",
+      "captureFile": "cd8d1866ff5c.json",
+      "sha256": "ef1f67b660152d8e2fe8c4571abd73ee85082402c171039825915a35fc0d9e96",
+      "paragraphs": 209,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a5f71ba9c11d",
+      "title": "Day 1650",
+      "url": "https://chepenikconor.medium.com/day-1650-a5f71ba9c11d",
+      "createdAt": "2026-09-28T01:05:25Z",
+      "archiveFile": "medium_archive_2/a5f71ba9c11d.json",
+      "captureFile": "a5f71ba9c11d.json",
+      "sha256": "55db7aa58746b3e4513ce6d430be1ac1333ede023477811e11d96c6cb9c3c6ed",
+      "paragraphs": 16,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "f035786cf379",
+      "title": "Day 1649",
+      "url": "https://chepenikconor.medium.com/day-1649-f035786cf379",
+      "createdAt": "2026-09-26T22:52:22Z",
+      "archiveFile": "medium_archive_2/f035786cf379.json",
+      "captureFile": "f035786cf379.json",
+      "sha256": "0f131024bc8c48066289d1ad5e9888cf1c79dfa74ffb72e369ab53b3892407bb",
+      "paragraphs": 5,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "825af73f278a",
+      "title": "Day 1648",
+      "url": "https://chepenikconor.medium.com/day-1648-825af73f278a",
+      "createdAt": "2026-09-26T03:13:04Z",
+      "archiveFile": "medium_archive_2/825af73f278a.json",
+      "captureFile": "825af73f278a.json",
+      "sha256": "30e56ed24be2735d1c14eae9ff590de940ef9b8534b0fcdfad628c9c883b45c6",
+      "paragraphs": 76,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "41055c0031d2",
+      "title": "Day 1647",
+      "url": "https://chepenikconor.medium.com/day-1647-41055c0031d2",
+      "createdAt": "2026-09-25T01:28:45Z",
+      "archiveFile": "medium_archive_2/41055c0031d2.json",
+      "captureFile": "41055c0031d2.json",
+      "sha256": "f52046add01c70af40a9f6e66d4bb5385893b7ff842595589d1eff86a08b1a49",
+      "paragraphs": 27,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "17af0fd9e56e",
+      "title": "Day 1646",
+      "url": "https://chepenikconor.medium.com/day-1646-17af0fd9e56e",
+      "createdAt": "2026-09-23T23:55:01Z",
+      "archiveFile": "medium_archive_2/17af0fd9e56e.json",
+      "captureFile": "17af0fd9e56e.json",
+      "sha256": "89c3210dd384eba1e18a5f7e81ec079c230525792ee9abfe322491a0e8076016",
+      "paragraphs": 78,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "57cb4f27d038",
+      "title": "Day 1645",
+      "url": "https://chepenikconor.medium.com/day-1645-57cb4f27d038",
+      "createdAt": "2026-09-23T01:56:51Z",
+      "archiveFile": "medium_archive_2/57cb4f27d038.json",
+      "captureFile": "57cb4f27d038.json",
+      "sha256": "1650918146671e209d04ae720acd5f3938cc7656722a2606e7fdcd03254cb375",
+      "paragraphs": 7,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "74fda94ad910",
+      "title": "Day 1644",
+      "url": "https://chepenikconor.medium.com/day-1644-74fda94ad910",
+      "createdAt": "2026-09-22T01:34:13Z",
+      "archiveFile": "medium_archive_2/74fda94ad910.json",
+      "captureFile": "74fda94ad910.json",
+      "sha256": "00c23bb25ce575bb46c57f42fc22e1e48c2469b949b54b857f605847c40dd5ef",
+      "paragraphs": 60,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "30309062a38f",
+      "title": "Day 1643",
+      "url": "https://chepenikconor.medium.com/day-1643-30309062a38f",
+      "createdAt": "2026-09-20T19:08:43Z",
+      "archiveFile": "medium_archive_2/30309062a38f.json",
+      "captureFile": "30309062a38f.json",
+      "sha256": "8b0e13fd750d88d5ef5a458831d5f74b66a4a568c77123d9b2158fdf0443cb7b",
+      "paragraphs": 15,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "534aafbefbdb",
+      "title": "Day 1642",
+      "url": "https://chepenikconor.medium.com/day-1642-534aafbefbdb",
+      "createdAt": "2026-09-20T02:05:42Z",
+      "archiveFile": "medium_archive_2/534aafbefbdb.json",
+      "captureFile": "534aafbefbdb.json",
+      "sha256": "093aef6247182037e61ec29270e5ba64e00138f531d9847c7b6fb715309e0b70",
+      "paragraphs": 12,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "3cd19285a48e",
+      "title": "Day 1641",
+      "url": "https://chepenikconor.medium.com/day-1641-3cd19285a48e",
+      "createdAt": "2026-09-19T03:11:32Z",
+      "archiveFile": "medium_archive_2/3cd19285a48e.json",
+      "captureFile": "3cd19285a48e.json",
+      "sha256": "b8d0a18d651f5a84ee17d6846d4691711f53fb90a1f3d96c9dc52af867b5ffc1",
+      "paragraphs": 25,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "514f189b8e7a",
+      "title": "Day 1640",
+      "url": "https://chepenikconor.medium.com/day-1640-514f189b8e7a",
+      "createdAt": "2026-09-18T02:51:16Z",
+      "archiveFile": "medium_archive_2/514f189b8e7a.json",
+      "captureFile": "514f189b8e7a.json",
+      "sha256": "87679b050d60cc6ff05db34206537af8dc74e4fe2e881a216eef15ae478201e5",
+      "paragraphs": 72,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "09926d106901",
+      "title": "Day 1639",
+      "url": "https://chepenikconor.medium.com/day-1639-09926d106901",
+      "createdAt": "2026-09-17T01:11:51Z",
+      "archiveFile": "medium_archive_2/09926d106901.json",
+      "captureFile": "09926d106901.json",
+      "sha256": "4568c4c257f1a342ae313c580a63bf6fef396f33680c1beac0beae4d0d149cda",
+      "paragraphs": 5,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "75563e869134",
+      "title": "Day 1638",
+      "url": "https://chepenikconor.medium.com/day-1638-75563e869134",
+      "createdAt": "2026-09-15T22:29:57Z",
+      "archiveFile": "medium_archive_2/75563e869134.json",
+      "captureFile": "75563e869134.json",
+      "sha256": "40a90979f3e165cb4a72fc991c29a1fd87e9f5eb9ae50d2a8a474aa87fd94e5b",
+      "paragraphs": 51,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "07a1c2d4d276",
+      "title": "Day 1637",
+      "url": "https://chepenikconor.medium.com/day-1637-07a1c2d4d276",
+      "createdAt": "2026-09-15T00:27:47Z",
+      "archiveFile": "medium_archive_2/07a1c2d4d276.json",
+      "captureFile": "07a1c2d4d276.json",
+      "sha256": "859964b768cc4f4539b028f57550803e6f73b1a487ad7ff5671b4843424bd0ea",
+      "paragraphs": 43,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "33eb99e1f87a",
+      "title": "Day 1636",
+      "url": "https://chepenikconor.medium.com/day-1636-33eb99e1f87a",
+      "createdAt": "2026-09-14T00:46:42Z",
+      "archiveFile": "medium_archive_2/33eb99e1f87a.json",
+      "captureFile": "33eb99e1f87a.json",
+      "sha256": "b591060b4a04b61c1e88baa8588fbf6699ae18758630f3ed1c8bb84d63f8907d",
+      "paragraphs": 12,
+      "images": 4,
+      "downloadedImages": 4
+    },
+    {
+      "id": "4891134febdd",
+      "title": "Day 1635",
+      "url": "https://chepenikconor.medium.com/day-1635-4891134febdd",
+      "createdAt": "2026-09-12T22:51:03Z",
+      "archiveFile": "medium_archive_2/4891134febdd.json",
+      "captureFile": "4891134febdd.json",
+      "sha256": "fdb39ebf7dac321bdde974102ca1ac4bf6cb28ca4aa397ec63ce4aa920c78291",
+      "paragraphs": 9,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "2b01b57e8006",
+      "title": "Day 1634",
+      "url": "https://chepenikconor.medium.com/day-1634-2b01b57e8006",
+      "createdAt": "2026-09-12T14:02:59Z",
+      "archiveFile": "medium_archive_2/2b01b57e8006.json",
+      "captureFile": "2b01b57e8006.json",
+      "sha256": "2ce6da63b9326935bb853859095379488c6f415659cc34f4f5f29d32e6262fd1",
+      "paragraphs": 3,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "773b540d0ed6",
+      "title": "Day 1633",
+      "url": "https://chepenikconor.medium.com/day-1633-773b540d0ed6",
+      "createdAt": "2026-09-10T21:26:58Z",
+      "archiveFile": "medium_archive_2/773b540d0ed6.json",
+      "captureFile": "773b540d0ed6.json",
+      "sha256": "35dfb7c9332056f87cf93bbccc023cf5cc2a452acdb24e005c85cab8f3978277",
+      "paragraphs": 82,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "e5f93c4c6aca",
+      "title": "Day 1632",
+      "url": "https://chepenikconor.medium.com/day-1632-e5f93c4c6aca",
+      "createdAt": "2026-09-10T02:47:13Z",
+      "archiveFile": "medium_archive_2/e5f93c4c6aca.json",
+      "captureFile": "e5f93c4c6aca.json",
+      "sha256": "0d037a4ab488a602f65ec9d138450f239ee1a3987063f5c8c7b806f7053bc13d",
+      "paragraphs": 32,
+      "images": 3,
+      "downloadedImages": 3
+    },
+    {
+      "id": "3d6bb2b9bd1b",
+      "title": "Day 1631",
+      "url": "https://chepenikconor.medium.com/day-1631-3d6bb2b9bd1b",
+      "createdAt": "2026-09-08T23:56:19Z",
+      "archiveFile": "medium_archive_2/3d6bb2b9bd1b.json",
+      "captureFile": "3d6bb2b9bd1b.json",
+      "sha256": "033d1b88802cf368223fdf2f72cb0019cec5386b29f890c911a29fd89766ab4e",
+      "paragraphs": 4,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "cfff5daaaf28",
+      "title": "Day 1630",
+      "url": "https://chepenikconor.medium.com/day-1630-cfff5daaaf28",
+      "createdAt": "2026-09-07T22:06:59Z",
+      "archiveFile": "medium_archive_2/cfff5daaaf28.json",
+      "captureFile": "cfff5daaaf28.json",
+      "sha256": "adb40e4539a719bb9ff924f71d187edae2a8c995c243cafa94311b0dd52b1a11",
+      "paragraphs": 164,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "a48b7ce6f9c2",
+      "title": "Day 1629",
+      "url": "https://chepenikconor.medium.com/day-1629-a48b7ce6f9c2",
+      "createdAt": "2026-09-06T22:04:39Z",
+      "archiveFile": "medium_archive_2/a48b7ce6f9c2.json",
+      "captureFile": "a48b7ce6f9c2.json",
+      "sha256": "99333b1753795f7db27a677502077210617429851ae229a7110787c0cf993d68",
+      "paragraphs": 4,
+      "images": 3,
+      "downloadedImages": 3
+    },
+    {
+      "id": "451378252670",
+      "title": "Day 1628",
+      "url": "https://chepenikconor.medium.com/day-1628-451378252670",
+      "createdAt": "2026-09-06T03:12:22Z",
+      "archiveFile": "medium_archive_2/451378252670.json",
+      "captureFile": "451378252670.json",
+      "sha256": "010aed0fa6515fc03b990002e250f9b1bbf75799c28f093f0794bee60cb25948",
+      "paragraphs": 16,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "b1d6ad3c1a86",
+      "title": "Day 1627",
+      "url": "https://chepenikconor.medium.com/day-1627-b1d6ad3c1a86",
+      "createdAt": "2026-09-05T02:53:05Z",
+      "archiveFile": "medium_archive_2/b1d6ad3c1a86.json",
+      "captureFile": "b1d6ad3c1a86.json",
+      "sha256": "bc9f9972a059040c926234310bf9d44bd9fff707195d64591584c441bb2b8b3e",
+      "paragraphs": 76,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "6f9c2411636d",
+      "title": "Day 1626",
+      "url": "https://chepenikconor.medium.com/day-1626-6f9c2411636d",
+      "createdAt": "2026-09-04T01:29:22Z",
+      "archiveFile": "medium_archive_2/6f9c2411636d.json",
+      "captureFile": "6f9c2411636d.json",
+      "sha256": "2e9abd763e369194a0a7642f68d8f599242c40beba7715d2426b9a5a32bb6b0c",
+      "paragraphs": 47,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "50da0c37b810",
+      "title": "Day 1625",
+      "url": "https://chepenikconor.medium.com/day-1625-50da0c37b810",
+      "createdAt": "2026-09-03T01:22:04Z",
+      "archiveFile": "medium_archive_2/50da0c37b810.json",
+      "captureFile": "50da0c37b810.json",
+      "sha256": "02e5380efb59e24b92f8b1c3dd4a115e0a7ccf3873cf6c13e3f46fffe8bd68ab",
+      "paragraphs": 6,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "67f3dbba12af",
+      "title": "Day 1624",
+      "url": "https://chepenikconor.medium.com/day-1624-67f3dbba12af",
+      "createdAt": "2026-09-02T01:26:33Z",
+      "archiveFile": "medium_archive_2/67f3dbba12af.json",
+      "captureFile": "67f3dbba12af.json",
+      "sha256": "8b8e92157239fd8c89b2fdf054d90446dc6f3bdd7280d34abf5c1f0a435df0eb",
+      "paragraphs": 40,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "34939ff3515b",
+      "title": "Day 1623",
+      "url": "https://chepenikconor.medium.com/day-1623-34939ff3515b",
+      "createdAt": "2026-08-31T21:14:57Z",
+      "archiveFile": "medium_archive_2/34939ff3515b.json",
+      "captureFile": "34939ff3515b.json",
+      "sha256": "5b3d6f3d0066a3fd533b760ed8f3323ea6fdadc279c51495a1727e014092dd66",
+      "paragraphs": 26,
+      "images": 4,
+      "downloadedImages": 4
+    },
+    {
+      "id": "32c81126e8e6",
+      "title": "Day 1622",
+      "url": "https://chepenikconor.medium.com/day-1622-32c81126e8e6",
+      "createdAt": "2026-08-31T01:17:57Z",
+      "archiveFile": "medium_archive_2/32c81126e8e6.json",
+      "captureFile": "32c81126e8e6.json",
+      "sha256": "d51e4e4ef12333864641d0d1d390017423e7a95c2a5e043612861fea00da3f13",
+      "paragraphs": 9,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "cdf4a68c9aa3",
+      "title": "Day 1621",
+      "url": "https://chepenikconor.medium.com/day-1621-cdf4a68c9aa3",
+      "createdAt": "2026-08-30T01:20:52Z",
+      "archiveFile": "medium_archive_2/cdf4a68c9aa3.json",
+      "captureFile": "cdf4a68c9aa3.json",
+      "sha256": "1897dbf1626ea9f0b9950207a679b020e5be8e12d97667530d4ea1e382fc56bc",
+      "paragraphs": 4,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "f4c864e76539",
+      "title": "Day 1620",
+      "url": "https://chepenikconor.medium.com/day-1620-f4c864e76539",
+      "createdAt": "2026-08-29T02:01:43Z",
+      "archiveFile": "medium_archive_2/f4c864e76539.json",
+      "captureFile": "f4c864e76539.json",
+      "sha256": "5b5dae6477414ed8df3956d067254b4842a2bd1b592dbc15b6bd649bacab2b04",
+      "paragraphs": 33,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "45db2a9a4518",
+      "title": "Day 1619",
+      "url": "https://chepenikconor.medium.com/day-1619-45db2a9a4518",
+      "createdAt": "2026-08-27T19:23:45Z",
+      "archiveFile": "medium_archive_2/45db2a9a4518.json",
+      "captureFile": "45db2a9a4518.json",
+      "sha256": "72d8279d5b73da0f510800e86558ea5bd351113d8023000533fe8062a2d9db65",
+      "paragraphs": 12,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "c728c95ca9d5",
+      "title": "Day 1618",
+      "url": "https://chepenikconor.medium.com/day-1618-c728c95ca9d5",
+      "createdAt": "2026-08-27T00:46:55Z",
+      "archiveFile": "medium_archive_2/c728c95ca9d5.json",
+      "captureFile": "c728c95ca9d5.json",
+      "sha256": "e19bc00e185ee11ee42c7845d8b72a196628e2dcdd844ee677de848388c88439",
+      "paragraphs": 26,
+      "images": 3,
+      "downloadedImages": 3
+    },
+    {
+      "id": "a789b2c22876",
+      "title": "Day 1617",
+      "url": "https://chepenikconor.medium.com/day-1617-a789b2c22876",
+      "createdAt": "2026-08-26T03:17:50Z",
+      "archiveFile": "medium_archive_2/a789b2c22876.json",
+      "captureFile": "a789b2c22876.json",
+      "sha256": "0a8e0fa5a3ae3e11feec2908f31ce8d2c94cebc403c30c53af5c14629dee52a0",
+      "paragraphs": 20,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "4eaaa80e0bef",
+      "title": "Day 1616",
+      "url": "https://chepenikconor.medium.com/day-1616-4eaaa80e0bef",
+      "createdAt": "2026-08-25T00:15:56Z",
+      "archiveFile": "medium_archive_2/4eaaa80e0bef.json",
+      "captureFile": "4eaaa80e0bef.json",
+      "sha256": "a465a94309ae1a5c210641bdb6069689c6b8d7f929ff3a71cf253863e9303eb6",
+      "paragraphs": 67,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "63f31dbbde01",
+      "title": "Day 1615",
+      "url": "https://chepenikconor.medium.com/day-1615-63f31dbbde01",
+      "createdAt": "2026-08-24T02:52:46Z",
+      "archiveFile": "medium_archive_2/63f31dbbde01.json",
+      "captureFile": "63f31dbbde01.json",
+      "sha256": "92e6f1afbad532054aeba1594f4dd3af4d4f6b49a9495e81141b388ede90387f",
+      "paragraphs": 9,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "49d2145e7fce",
+      "title": "Day 1614",
+      "url": "https://chepenikconor.medium.com/day-1614-49d2145e7fce",
+      "createdAt": "2026-08-23T01:25:14Z",
+      "archiveFile": "medium_archive_2/49d2145e7fce.json",
+      "captureFile": "49d2145e7fce.json",
+      "sha256": "a981fd2fcb3ba50b2039749d8b3d7f753a8e4d4a468842b1f786a0520d2c652f",
+      "paragraphs": 154,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "023b2d099699",
+      "title": "Day 1613",
+      "url": "https://chepenikconor.medium.com/day-1613-023b2d099699",
+      "createdAt": "2026-08-22T00:13:35Z",
+      "archiveFile": "medium_archive_2/023b2d099699.json",
+      "captureFile": "023b2d099699.json",
+      "sha256": "24acc92653bba053043162d5e6e21046e58156f16932653f3b5eee148aeeee83",
+      "paragraphs": 50,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "7e786c0a6acc",
+      "title": "Day 1612",
+      "url": "https://chepenikconor.medium.com/day-1612-7e786c0a6acc",
+      "createdAt": "2026-08-21T04:02:39Z",
+      "archiveFile": "medium_archive_2/7e786c0a6acc.json",
+      "captureFile": "7e786c0a6acc.json",
+      "sha256": "08ebae004332a9b485ca61f1385bcf5362d70dc36985b48b993df5530128912b",
+      "paragraphs": 44,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "7dac7a042132",
+      "title": "Day 1611",
+      "url": "https://chepenikconor.medium.com/day-1611-7dac7a042132",
+      "createdAt": "2026-08-19T20:40:22Z",
+      "archiveFile": "medium_archive_2/7dac7a042132.json",
+      "captureFile": "7dac7a042132.json",
+      "sha256": "578cd1ed1f95aeed11ae787ef4f57a348d0afb4cda21d51370972c6974760a20",
+      "paragraphs": 57,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "66fde7afc47a",
+      "title": "Day 1610",
+      "url": "https://chepenikconor.medium.com/day-1610-66fde7afc47a",
+      "createdAt": "2026-08-19T01:52:21Z",
+      "archiveFile": "medium_archive_2/66fde7afc47a.json",
+      "captureFile": "66fde7afc47a.json",
+      "sha256": "36a971f12e72f31648b4e662f6a647b67fb3a3d09d22be90c8e8b8628ecf02a0",
+      "paragraphs": 38,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "57f8e93c01ed",
+      "title": "Day 1609",
+      "url": "https://chepenikconor.medium.com/day-1609-57f8e93c01ed",
+      "createdAt": "2026-08-18T03:05:45Z",
+      "archiveFile": "medium_archive_2/57f8e93c01ed.json",
+      "captureFile": "57f8e93c01ed.json",
+      "sha256": "0ac42a29d3698fd497f55ff234843de5ce2c16321446f0e5442ea6aa2fe5972b",
+      "paragraphs": 180,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "160081d1f5c4",
+      "title": "Day 1608",
+      "url": "https://chepenikconor.medium.com/day-1608-160081d1f5c4",
+      "createdAt": "2026-08-17T03:07:54Z",
+      "archiveFile": "medium_archive_2/160081d1f5c4.json",
+      "captureFile": "160081d1f5c4.json",
+      "sha256": "5b26f13a8cc441c9a52167fea8fb12fdd13fa6435bd7c080ee68f64ea1a454c6",
+      "paragraphs": 58,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "aa1340af7855",
+      "title": "Day 1607",
+      "url": "https://chepenikconor.medium.com/day-1607-aa1340af7855",
+      "createdAt": "2026-08-16T04:34:16Z",
+      "archiveFile": "medium_archive_2/aa1340af7855.json",
+      "captureFile": "aa1340af7855.json",
+      "sha256": "cbb8baa9d248b0b80c1299bd49aaac893cb6e1a169fe48a9ad7886a32f83a97e",
+      "paragraphs": 117,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "bea0b628e74a",
+      "title": "Day 1606",
+      "url": "https://chepenikconor.medium.com/day-1606-bea0b628e74a",
+      "createdAt": "2026-08-15T03:56:01Z",
+      "archiveFile": "medium_archive_2/bea0b628e74a.json",
+      "captureFile": "bea0b628e74a.json",
+      "sha256": "416383fe401992847bb8b5927153428dbd9a22392587bf297b0df74cc016758b",
+      "paragraphs": 14,
+      "images": 3,
+      "downloadedImages": 3
+    },
+    {
+      "id": "6c498161c947",
+      "title": "Day 1605",
+      "url": "https://chepenikconor.medium.com/day-1605-6c498161c947",
+      "createdAt": "2026-08-14T03:59:24Z",
+      "archiveFile": "medium_archive_2/6c498161c947.json",
+      "captureFile": "6c498161c947.json",
+      "sha256": "eb9dbb8545f8984574af419644f703086fb93c28fadc69f0226e22772e03a276",
+      "paragraphs": 4,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "2dfb38c93b98",
+      "title": "Day 1604",
+      "url": "https://chepenikconor.medium.com/day-1604-2dfb38c93b98",
+      "createdAt": "2026-08-12T19:49:46Z",
+      "archiveFile": "medium_archive_2/2dfb38c93b98.json",
+      "captureFile": "2dfb38c93b98.json",
+      "sha256": "da5e559914e2bd6148c3a891dd7b7b5dd7733c851550200afd7eb9bb126b74f5",
+      "paragraphs": 16,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "996a775fd0eb",
+      "title": "Day 1603",
+      "url": "https://chepenikconor.medium.com/day-1603-996a775fd0eb",
+      "createdAt": "2026-08-12T01:28:42Z",
+      "archiveFile": "medium_archive_2/996a775fd0eb.json",
+      "captureFile": "996a775fd0eb.json",
+      "sha256": "4f6b1129e2ee67fd14cb70b00c3bd7bf470d1aae8ceb2ba077c843037b8c71f1",
+      "paragraphs": 45,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "f0fb4a71af17",
+      "title": "Day 1602",
+      "url": "https://chepenikconor.medium.com/day-1602-f0fb4a71af17",
+      "createdAt": "2026-08-11T01:45:08Z",
+      "archiveFile": "medium_archive_2/f0fb4a71af17.json",
+      "captureFile": "f0fb4a71af17.json",
+      "sha256": "6caf57cae0cedd0ce75f7f08cfc9fa87317dfca8a425021975d648b37dcac1e7",
+      "paragraphs": 13,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "bada70b80125",
+      "title": "Day 1601",
+      "url": "https://chepenikconor.medium.com/day-1601-bada70b80125",
+      "createdAt": "2026-08-10T03:42:11Z",
+      "archiveFile": "medium_archive_2/bada70b80125.json",
+      "captureFile": "bada70b80125.json",
+      "sha256": "787c2a9cadd90aeb524af66112f5a13f6b11b57fee4635bb1028839feab64728",
+      "paragraphs": 17,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "031354315b64",
+      "title": "Day 1600",
+      "url": "https://chepenikconor.medium.com/day-1600-031354315b64",
+      "createdAt": "2026-08-09T00:43:23Z",
+      "archiveFile": "medium_archive_2/031354315b64.json",
+      "captureFile": "031354315b64.json",
+      "sha256": "e6121faf5c46f503deb2b2133064bba9a8721df767923a911b00d619e9b619a6",
+      "paragraphs": 6,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "cb58cdbfcfe0",
+      "title": "Day 1599",
+      "url": "https://chepenikconor.medium.com/day-1599-cb58cdbfcfe0",
+      "createdAt": "2026-08-07T21:19:22Z",
+      "archiveFile": "medium_archive_2/cb58cdbfcfe0.json",
+      "captureFile": "cb58cdbfcfe0.json",
+      "sha256": "56ef50eacc027ab6ec16ace237c0aef29ccd1cd89ffc5de8bb8f3666d2da2740",
+      "paragraphs": 8,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "801e74015939",
+      "title": "Day 1598",
+      "url": "https://chepenikconor.medium.com/day-1598-801e74015939",
+      "createdAt": "2026-08-06T23:43:37Z",
+      "archiveFile": "medium_archive_2/801e74015939.json",
+      "captureFile": "801e74015939.json",
+      "sha256": "5a0487f31f317a607bc1f289c93e87c41f4d54792763b938fd4159edd39da182",
+      "paragraphs": 7,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "194036ebe08b",
+      "title": "Day 1597",
+      "url": "https://chepenikconor.medium.com/day-1597-194036ebe08b",
+      "createdAt": "2026-08-06T03:45:06Z",
+      "archiveFile": "medium_archive_2/194036ebe08b.json",
+      "captureFile": "194036ebe08b.json",
+      "sha256": "4c57513d23ceb6a07ba1ad01cf12add477c10af69664ce83e65c200ca4417b40",
+      "paragraphs": 8,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "70910151578a",
+      "title": "Day 1596",
+      "url": "https://chepenikconor.medium.com/day-1596-70910151578a",
+      "createdAt": "2026-08-05T03:58:26Z",
+      "archiveFile": "medium_archive_2/70910151578a.json",
+      "captureFile": "70910151578a.json",
+      "sha256": "225140499cb52203e1d35a8d03fc48e2bc5e5b0973a5ea82b77e4d551e8db028",
+      "paragraphs": 46,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "f1c011e9f3fa",
+      "title": "Day 1595",
+      "url": "https://chepenikconor.medium.com/day-1595-f1c011e9f3fa",
+      "createdAt": "2026-08-04T03:01:49Z",
+      "archiveFile": "medium_archive_2/f1c011e9f3fa.json",
+      "captureFile": "f1c011e9f3fa.json",
+      "sha256": "5b0a67f9a6ea04c09fc84969381893d8d6744491a4610887d4d32510d636013a",
+      "paragraphs": 4,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "136eabdc6fec",
+      "title": "Day 1594",
+      "url": "https://chepenikconor.medium.com/day-1594-136eabdc6fec",
+      "createdAt": "2026-08-03T03:00:54Z",
+      "archiveFile": "medium_archive_2/136eabdc6fec.json",
+      "captureFile": "136eabdc6fec.json",
+      "sha256": "7629c0add05178d4a3f097ce90bba963d9193af9a9c339578a7139a0f2bbfb3d",
+      "paragraphs": 12,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "e38aed309a9d",
+      "title": "Day 1593",
+      "url": "https://chepenikconor.medium.com/day-1593-e38aed309a9d",
+      "createdAt": "2026-08-02T02:43:53Z",
+      "archiveFile": "medium_archive_2/e38aed309a9d.json",
+      "captureFile": "e38aed309a9d.json",
+      "sha256": "3acb6482c46be8ab103d46e34748f08bc4984a1fb56edd833da6efad71af8d8b",
+      "paragraphs": 18,
+      "images": 0,
+      "downloadedImages": 0
+    },
+    {
+      "id": "29896688b60f",
+      "title": "Day 1592",
+      "url": "https://chepenikconor.medium.com/day-1592-29896688b60f",
+      "createdAt": "2026-08-01T02:33:30Z",
+      "archiveFile": "medium_archive_2/29896688b60f.json",
+      "captureFile": "29896688b60f.json",
+      "sha256": "3d8e5cba2243d1adbfda5ccb95bca1114ea1619072136674c2a4cf60469fb82a",
+      "paragraphs": 42,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "112a6e44c638",
+      "title": "Day 1591",
+      "url": "https://chepenikconor.medium.com/day-1591-112a6e44c638",
+      "createdAt": "2026-07-30T18:27:37Z",
+      "archiveFile": "medium_archive_2/112a6e44c638.json",
+      "captureFile": "112a6e44c638.json",
+      "sha256": "b6cdffb63bedd2726d6dadf231df8642c12109c0e5455df7828c6c1dfb082639",
+      "paragraphs": 13,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "1914a362eaf4",
+      "title": "Day 1590",
+      "url": "https://chepenikconor.medium.com/day-1590-1914a362eaf4",
+      "createdAt": "2026-07-30T01:21:31Z",
+      "archiveFile": "medium_archive_2/1914a362eaf4.json",
+      "captureFile": "1914a362eaf4.json",
+      "sha256": "a8fe8cfc75d3415764a36d7dd941965f75a0325e1e7b4eff20f828ce3ea439f3",
+      "paragraphs": 4,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "1e41124f4a21",
+      "title": "Day 1589",
+      "url": "https://chepenikconor.medium.com/day-1589-1e41124f4a21",
+      "createdAt": "2026-07-29T03:19:53Z",
+      "archiveFile": "medium_archive_2/1e41124f4a21.json",
+      "captureFile": "1e41124f4a21.json",
+      "sha256": "1a722e38575c2213828ff51e8e893e9ef495641cccfab61c29a61396f617a9ac",
+      "paragraphs": 57,
+      "images": 2,
+      "downloadedImages": 2
+    },
+    {
+      "id": "07e5b72422bb",
+      "title": "Day 1588",
+      "url": "https://chepenikconor.medium.com/day-1588-07e5b72422bb",
+      "createdAt": "2026-07-28T03:58:35Z",
+      "archiveFile": "medium_archive_2/07e5b72422bb.json",
+      "captureFile": "07e5b72422bb.json",
+      "sha256": "5f700139c5a38a2a28dba11b81be2fdaaac7c251231dbc7df770e3709963ee60",
+      "paragraphs": 46,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "b272fb83027e",
+      "title": "Day 1587",
+      "url": "https://chepenikconor.medium.com/day-1587-b272fb83027e",
+      "createdAt": "2026-07-27T02:01:42Z",
+      "archiveFile": "medium_archive_2/b272fb83027e.json",
+      "captureFile": "b272fb83027e.json",
+      "sha256": "a6e828ec0a0be0cda6868a0df60193103a268ccac74d27379f156131ab04edf8",
+      "paragraphs": 13,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "87cdb3cf7370",
+      "title": "Day 1586",
+      "url": "https://chepenikconor.medium.com/day-1586-87cdb3cf7370",
+      "createdAt": "2026-07-26T01:53:42Z",
+      "archiveFile": "medium_archive_2/87cdb3cf7370.json",
+      "captureFile": "87cdb3cf7370.json",
+      "sha256": "1325edfe28874fb6ac3cf7ae3d4286368fcbcb0146f3361e745068cfa979fe16",
+      "paragraphs": 24,
+      "images": 1,
+      "downloadedImages": 1
+    },
+    {
+      "id": "66dd917f6a57",
+      "title": "Day 1585",
+      "url": "https://chepenikconor.medium.com/day-1585-66dd917f6a57",
+      "createdAt": "2026-07-25T03:41:02Z",
+      "archiveFile": "medium_archive_2/66dd917f6a57.json",
+      "captureFile": "66dd917f6a57.json",
+      "sha256": "e5c2f6e426941cba41f7aad0b88acc9ff5154fad4e5f3a7641eff0652ca9e86c",
+      "paragraphs": 17,
+      "images": 2,
+      "downloadedImages": 2
+    }
+  ],
+  "assets": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1382/format:webp/1*F7lCFgjEHQfVJeBIwxiY1g.png",
+      "file": "assets/122a440e789fa0a26838e006a313c3a58f66b0aa7a49772adf498fae8ab268fe.webp",
+      "sha256": "122a440e789fa0a26838e006a313c3a58f66b0aa7a49772adf498fae8ab268fe",
+      "bytes": 108638,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*n63iMS42ddlMwdc-6TzTVA.png",
+      "file": "assets/9ae396259b2154605a1a636b7a5a8eab4833bc1ee126c6020718771f0c3190d1.webp",
+      "sha256": "9ae396259b2154605a1a636b7a5a8eab4833bc1ee126c6020718771f0c3190d1",
+      "bytes": 289496,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*XiJvhpq_WQEqGtPAJe3tgA.png",
+      "file": "assets/1d0c0d15570f54ba832639c9240ef2bf47a136154a470ed8feebf66468968914.webp",
+      "sha256": "1d0c0d15570f54ba832639c9240ef2bf47a136154a470ed8feebf66468968914",
+      "bytes": 52776,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*kR1okAckZYPMeijtICvAUw.png",
+      "file": "assets/a25047d89559b31b2f87c69f90a30d8827b5ce2ca9f07d088b5702e3541b5e61.png",
+      "sha256": "a25047d89559b31b2f87c69f90a30d8827b5ce2ca9f07d088b5702e3541b5e61",
+      "bytes": 2809963,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1174/1*ljEXOty6amPdQVg5nk9k8Q.png",
+      "file": "assets/17b0f5055d131672eb6d8b407070f56aea75418e818c62d4b40fc2cc9d97f28f.webp",
+      "sha256": "17b0f5055d131672eb6d8b407070f56aea75418e818c62d4b40fc2cc9d97f28f",
+      "bytes": 36082,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*EGQUNK11lf8KP5wJ_bSkPw.png",
+      "file": "assets/cd06ae6e6ff6b04008c43f3671a4a0134590fe28d80a2fee11182cce8ff8242a.png",
+      "sha256": "cd06ae6e6ff6b04008c43f3671a4a0134590fe28d80a2fee11182cce8ff8242a",
+      "bytes": 786260,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*ZajRPgqUSsa4J4BlTM6LQA.png",
+      "file": "assets/0bada0c3846c4d7fdc0b538aac0ee86d820697bdffd2aabc313078e387692852.webp",
+      "sha256": "0bada0c3846c4d7fdc0b538aac0ee86d820697bdffd2aabc313078e387692852",
+      "bytes": 111872,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Gn8i39eejIVIidBjZEkqVw.png",
+      "file": "assets/8f65a7a779fd3eb07c6577ed177e4412f6599b5a69f81dcdf5927b5e2163a879.webp",
+      "sha256": "8f65a7a779fd3eb07c6577ed177e4412f6599b5a69f81dcdf5927b5e2163a879",
+      "bytes": 152978,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*EVl55z8VAHqAbELFuQArmQ.png",
+      "file": "assets/7171d0cd0e675613b25515322c536f75630d67bd269d652d6fd5503366d7ea89.webp",
+      "sha256": "7171d0cd0e675613b25515322c536f75630d67bd269d652d6fd5503366d7ea89",
+      "bytes": 305820,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*tkJ1rj7hyg3ZQIgDyR1VrQ.png",
+      "file": "assets/a55777b7deeb53b3ace32d3a88a7c849a99ea7a3498c027b631afebf3be2af53.webp",
+      "sha256": "a55777b7deeb53b3ace32d3a88a7c849a99ea7a3498c027b631afebf3be2af53",
+      "bytes": 321912,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*JJy6Z5WTJKdtEottXyV8Hw.png",
+      "file": "assets/0903871c7887244c397f45dfa0dd84fa909572c4917dd60c011372cd0af31981.webp",
+      "sha256": "0903871c7887244c397f45dfa0dd84fa909572c4917dd60c011372cd0af31981",
+      "bytes": 264164,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*CYcg-4Fo2c0vs69_1HgX2g.png",
+      "file": "assets/308f3e288778e3980ad997c6b7c262b8937f7e78981634e5eb74769426214565.webp",
+      "sha256": "308f3e288778e3980ad997c6b7c262b8937f7e78981634e5eb74769426214565",
+      "bytes": 74190,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*uRLP6ZL1b6jIMcibFj3yKg.png",
+      "file": "assets/86633f36cae1287235e76b42ad31808f3f2191a569d5e2b7ab54189cd65c9b3a.webp",
+      "sha256": "86633f36cae1287235e76b42ad31808f3f2191a569d5e2b7ab54189cd65c9b3a",
+      "bytes": 260836,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+      "file": "assets/39ae6b3743a84e38ea446a60de0464928ad2957ba3f05bddffd45a1af8628a25.webp",
+      "sha256": "39ae6b3743a84e38ea446a60de0464928ad2957ba3f05bddffd45a1af8628a25",
+      "bytes": 17368,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*nIeT_b1NMK7haNuzJauf9g.png",
+      "file": "assets/2c4aa7af84621c846065613d0d4aa903324930a67f981d2facb9296e36b4ff50.webp",
+      "sha256": "2c4aa7af84621c846065613d0d4aa903324930a67f981d2facb9296e36b4ff50",
+      "bytes": 103084,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*1REsa-vwRiKP5Hv_aBz7ag.png",
+      "file": "assets/7afeb6327f352c4b2ce6f8c4c535e61cf172f81b5c95bb10b4635fa80d28ff6a.webp",
+      "sha256": "7afeb6327f352c4b2ce6f8c4c535e61cf172f81b5c95bb10b4635fa80d28ff6a",
+      "bytes": 45632,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*OwFvm5MO5xFrMa3tLyRrqQ.png",
+      "file": "assets/0405daacff7969ceed5a59b41c6250004958922d1fdc3a1e5f20fb29fd050a19.webp",
+      "sha256": "0405daacff7969ceed5a59b41c6250004958922d1fdc3a1e5f20fb29fd050a19",
+      "bytes": 176222,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*EfLExROv8BxBYKfGO_4hCA.png",
+      "file": "assets/bb9d588784d419745075cf5f00ec065f2cbc9a575daef666317249074dbf427a.webp",
+      "sha256": "bb9d588784d419745075cf5f00ec065f2cbc9a575daef666317249074dbf427a",
+      "bytes": 196100,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*C2TROOIQHJ1gSrXitTfyLA.png",
+      "file": "assets/42361d0b2093ec86828cbf4e34bdb876b65cfeafc48623e95c266e06f6696bc7.webp",
+      "sha256": "42361d0b2093ec86828cbf4e34bdb876b65cfeafc48623e95c266e06f6696bc7",
+      "bytes": 236556,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*uUDLwjk-R1xrmb5I0oaLfA.png",
+      "file": "assets/81e2650bbc658f65a8bc69000bc28e60d803cdf8a1b626a0ce61882955280551.webp",
+      "sha256": "81e2650bbc658f65a8bc69000bc28e60d803cdf8a1b626a0ce61882955280551",
+      "bytes": 313090,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Fblcq_ufvxbZ1uLux_SjPQ.png",
+      "file": "assets/5a9b39820b58d02b760f2f7ccf33c773895484fecdb3c305cd03cbd755d69135.webp",
+      "sha256": "5a9b39820b58d02b760f2f7ccf33c773895484fecdb3c305cd03cbd755d69135",
+      "bytes": 77878,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*KCEyiIz9cOeCHZ3Ud7dfUA.png",
+      "file": "assets/59cb5e3b0d0f6839264a5d08b3ce2bb5aeeaffbf4afc20e88b3a15ccb30ef381.png",
+      "sha256": "59cb5e3b0d0f6839264a5d08b3ce2bb5aeeaffbf4afc20e88b3a15ccb30ef381",
+      "bytes": 1702730,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*RSbVl4EZebeJ7yaH8qE1ew.png",
+      "file": "assets/3be1ce54d7aed0d65706368ef4a155a8d4649067f449d4f8461641ef851eaf79.webp",
+      "sha256": "3be1ce54d7aed0d65706368ef4a155a8d4649067f449d4f8461641ef851eaf79",
+      "bytes": 257022,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*WsjynNgB69_cbsSZyVj3gA.png",
+      "file": "assets/625b13f49568781933aeb3d5fabff927564745e7f1316f17de909d1dc44e5424.webp",
+      "sha256": "625b13f49568781933aeb3d5fabff927564745e7f1316f17de909d1dc44e5424",
+      "bytes": 214544,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+      "file": "assets/7d3dde70a969c87ac58f2b1c8ed69b0749aea5efeb77faab2f83c6f1107443bc.webp",
+      "sha256": "7d3dde70a969c87ac58f2b1c8ed69b0749aea5efeb77faab2f83c6f1107443bc",
+      "bytes": 218174,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*GvhUQd7cElE11jwsX-d4Sg@2x.jpeg",
+      "file": "assets/92e5568c6402554d2750f9b69a52393b366f487f62f4a04e3ad88dde8c38f9bc.webp",
+      "sha256": "92e5568c6402554d2750f9b69a52393b366f487f62f4a04e3ad88dde8c38f9bc",
+      "bytes": 95260,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LY3JsqrXQDP8lfx6PV5M9w.png",
+      "file": "assets/a78580e98ccd2c6df477ed6e068d0d5cd34650a0a4eb0dd7b4bca0e0b1042b5e.webp",
+      "sha256": "a78580e98ccd2c6df477ed6e068d0d5cd34650a0a4eb0dd7b4bca0e0b1042b5e",
+      "bytes": 154428,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*PgVKEhbwLrg4pl9RYqlZ4g.png",
+      "file": "assets/ab1122b753c737031af0d7dcdd2a5476b1911af4601a94a2425e370ecccf0d73.webp",
+      "sha256": "ab1122b753c737031af0d7dcdd2a5476b1911af4601a94a2425e370ecccf0d73",
+      "bytes": 173706,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9HG3BfWZn0QK6Q5RFcgpDw.png",
+      "file": "assets/1b229e86d04cd57dbc8a11ee2d1e8f1355cd88cb493e37caf74ff95900697067.webp",
+      "sha256": "1b229e86d04cd57dbc8a11ee2d1e8f1355cd88cb493e37caf74ff95900697067",
+      "bytes": 310314,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*KaSelfibwbwc2PnYO-AvxA.png",
+      "file": "assets/0b90dca1f0d372c1d799d4f73c9a912270586669f710bf89e5353dffdffa3fd1.webp",
+      "sha256": "0b90dca1f0d372c1d799d4f73c9a912270586669f710bf89e5353dffdffa3fd1",
+      "bytes": 149012,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+      "file": "assets/ebee8c4e4536e8c335b1721a07d6d4eb9bfa0c1165aa6922473c556dd40b8268.webp",
+      "sha256": "ebee8c4e4536e8c335b1721a07d6d4eb9bfa0c1165aa6922473c556dd40b8268",
+      "bytes": 197628,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*-Tjaxa2ZB8zKRrKU-Bq_5g.png",
+      "file": "assets/9bb5985bb8924404fecc8cf548b982948d0fefcb83b22885a9dafc5db0019134.webp",
+      "sha256": "9bb5985bb8924404fecc8cf548b982948d0fefcb83b22885a9dafc5db0019134",
+      "bytes": 197834,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*41KAMAXVYdbzgCdY7XRrPg.png",
+      "file": "assets/b9f33155b57049c42efbfd5621df88dc9ff016f8788dbd7da15210ef5aa9a651.webp",
+      "sha256": "b9f33155b57049c42efbfd5621df88dc9ff016f8788dbd7da15210ef5aa9a651",
+      "bytes": 137364,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*E1M-bAkQzN0AuOeQ8sClzQ.png",
+      "file": "assets/7db8aaac911f1c16130f22f100494d3471a44d7f75f98f3a8508a10cdee37ac8.webp",
+      "sha256": "7db8aaac911f1c16130f22f100494d3471a44d7f75f98f3a8508a10cdee37ac8",
+      "bytes": 137186,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l2_VHcQcjVL4DdrgMM3Glw@2x.jpeg",
+      "file": "assets/683a87f8868d8dca135e1e893f1588e0699000716012a2d3e3bf1b9635a8bc19.webp",
+      "sha256": "683a87f8868d8dca135e1e893f1588e0699000716012a2d3e3bf1b9635a8bc19",
+      "bytes": 53984,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*7oFJrgNUX0kNUGA5Tq4apQ@2x.jpeg",
+      "file": "assets/66905b45b4e9b7d95d1f9ba81204b18534ba1764186c6c082f99ce0111485be8.webp",
+      "sha256": "66905b45b4e9b7d95d1f9ba81204b18534ba1764186c6c082f99ce0111485be8",
+      "bytes": 193300,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*RuchMfpRwsXhTL3g3fBM8g@2x.jpeg",
+      "file": "assets/384436aaeae84711491a094f237a4b444512dec6ad99828dbe8e4e6e364b1199.webp",
+      "sha256": "384436aaeae84711491a094f237a4b444512dec6ad99828dbe8e4e6e364b1199",
+      "bytes": 162458,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*t1QO3EgEFkG76kfyNLPKjg@2x.jpeg",
+      "file": "assets/cab6158f6f8b800d8331d2644117942ec75d7a75f188b69175c83081b06dbacc.webp",
+      "sha256": "cab6158f6f8b800d8331d2644117942ec75d7a75f188b69175c83081b06dbacc",
+      "bytes": 190916,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*9lOz3dPGxXufesKT85w9jg@2x.jpeg",
+      "file": "assets/a9a1b26035041d4ade901d26b6bc26e756c9d0f9c1f2f3cc62ee0800cfb0e18b.webp",
+      "sha256": "a9a1b26035041d4ade901d26b6bc26e756c9d0f9c1f2f3cc62ee0800cfb0e18b",
+      "bytes": 135158,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*orE9r7CmIVRM-QOdobsTOg.png",
+      "file": "assets/eb2fd8c72c6759e8747e3cf25873463e7e9d4282f0132c36052ac48701f5d3d3.webp",
+      "sha256": "eb2fd8c72c6759e8747e3cf25873463e7e9d4282f0132c36052ac48701f5d3d3",
+      "bytes": 142272,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Wk0ixaJk7rUQD_mYEiN00g.png",
+      "file": "assets/ca66ea50cafd294f963723c97401354a6c10977287c8dc5a197f414f8a45d024.webp",
+      "sha256": "ca66ea50cafd294f963723c97401354a6c10977287c8dc5a197f414f8a45d024",
+      "bytes": 206880,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Sumj_puvUbs0YDWS3-T18Q.png",
+      "file": "assets/cc5c3de976e350cd78c600b646327431ba6d73c24767757dfe6129b88b392ab4.webp",
+      "sha256": "cc5c3de976e350cd78c600b646327431ba6d73c24767757dfe6129b88b392ab4",
+      "bytes": 116924,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1260/format:webp/1*SjdXgG3coo4IjFrVsPf73g.png",
+      "file": "assets/60c5b9b6f181f888245f6c298a99975b389c71d3dc57ba0b833a008a42a324ea.webp",
+      "sha256": "60c5b9b6f181f888245f6c298a99975b389c71d3dc57ba0b833a008a42a324ea",
+      "bytes": 96394,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9usLp8zHhIMgIg4hyayotQ.png",
+      "file": "assets/e099182c44ed6cc836cfc24c9162132d70928e5bd99fe8c6ecf1225026cbe0ba.webp",
+      "sha256": "e099182c44ed6cc836cfc24c9162132d70928e5bd99fe8c6ecf1225026cbe0ba",
+      "bytes": 229374,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+      "file": "assets/fbab4e27eff6f8f368a5d19d9469763cbd98f7400ac67d9c5b5558c079e9d516.webp",
+      "sha256": "fbab4e27eff6f8f368a5d19d9469763cbd98f7400ac67d9c5b5558c079e9d516",
+      "bytes": 54178,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1070/format:webp/0*6dhIKO9Fk1IvEPUt",
+      "file": "assets/fc6d2cc16b94178c8dc61fa2f3bef466dfa273491a08827ae110b0fb0efcb447.webp",
+      "sha256": "fc6d2cc16b94178c8dc61fa2f3bef466dfa273491a08827ae110b0fb0efcb447",
+      "bytes": 60212,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1180/format:webp/1*HU4wFCTTzlHvPGuMRrvj3Q.png",
+      "file": "assets/8d18c6333b87edbb6e4bfaebeba194e804b5c1abf85b7c5647745b3e9863d063.webp",
+      "sha256": "8d18c6333b87edbb6e4bfaebeba194e804b5c1abf85b7c5647745b3e9863d063",
+      "bytes": 42876,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1360/format:webp/0*qJ5rpmfeVpgf4_zv",
+      "file": "assets/954cfeed29e8e248476c06b3900d142e1251cdd414388b4a54d70eecce16ed73.webp",
+      "sha256": "954cfeed29e8e248476c06b3900d142e1251cdd414388b4a54d70eecce16ed73",
+      "bytes": 69452,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*DI-uwL5Ec2_5jPndvRLIag.png",
+      "file": "assets/b9fe3e5bc9b04637585d88074799a36cd30b051efb9ae1968b693c7c74f65b45.webp",
+      "sha256": "b9fe3e5bc9b04637585d88074799a36cd30b051efb9ae1968b693c7c74f65b45",
+      "bytes": 138238,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*BnYfE71CpBkZA0CUvBG5uw.png",
+      "file": "assets/8a0dec7b8e6a3f1a44da7ebb680386aef0d8e00485b5220c5e8f567da8f9af61.webp",
+      "sha256": "8a0dec7b8e6a3f1a44da7ebb680386aef0d8e00485b5220c5e8f567da8f9af61",
+      "bytes": 197672,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*j_AvT5UbmuK10edOjAaEgQ.png",
+      "file": "assets/44a682f5c31eaedc431e6334e26d22e361f13a287d3095dabd9f60a8fe0a2378.webp",
+      "sha256": "44a682f5c31eaedc431e6334e26d22e361f13a287d3095dabd9f60a8fe0a2378",
+      "bytes": 141230,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*JcdzSsF6P0xQ7z2OlsOS9w.png",
+      "file": "assets/744f6d238c305fab719830bbe33b2a0f8d2a6bd85abe99160db737c0ff475544.webp",
+      "sha256": "744f6d238c305fab719830bbe33b2a0f8d2a6bd85abe99160db737c0ff475544",
+      "bytes": 111370,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*mpz0XTDFoFo8Q4rPegdBwA.png",
+      "file": "assets/9a26b5cb04b6fb3541865a0cec4ae6845a5c367eaa6ed0922df2a924decb49a6.webp",
+      "sha256": "9a26b5cb04b6fb3541865a0cec4ae6845a5c367eaa6ed0922df2a924decb49a6",
+      "bytes": 163308,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Da4f8UMkqgF_Happ8mlDBA.png",
+      "file": "assets/cab82eeddff39431d8c30cf29fefabfb7023ebc8354c02f8b9bccceb7d421ce8.webp",
+      "sha256": "cab82eeddff39431d8c30cf29fefabfb7023ebc8354c02f8b9bccceb7d421ce8",
+      "bytes": 418580,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LuzYpg5Pr1qBc3JeCX_AxA.png",
+      "file": "assets/05ede07d51561bb849abea61728eb7949a114b8f842f5243d54c438c505c964c.webp",
+      "sha256": "05ede07d51561bb849abea61728eb7949a114b8f842f5243d54c438c505c964c",
+      "bytes": 264698,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*ZanfCLfBWoEGJ4PylHz8lw.png",
+      "file": "assets/07e784b23c2b2675af7d33384bc1ac98ef74b4e248057dbf69104173504495ec.webp",
+      "sha256": "07e784b23c2b2675af7d33384bc1ac98ef74b4e248057dbf69104173504495ec",
+      "bytes": 184118,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*x_je44-qA1-lhHk8vFl6qg@2x.jpeg",
+      "file": "assets/8c28f194965dfb452e866401d7157d6ee3339832facdd6a7fb6f856cd47afa51.webp",
+      "sha256": "8c28f194965dfb452e866401d7157d6ee3339832facdd6a7fb6f856cd47afa51",
+      "bytes": 277942,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FV8OJHAbtMmvQomqxsIskw.png",
+      "file": "assets/7e33b1281c19e670bd6aa2344fe039b8eece1ee6deb2f18f7bea7c7e93be3f0d.webp",
+      "sha256": "7e33b1281c19e670bd6aa2344fe039b8eece1ee6deb2f18f7bea7c7e93be3f0d",
+      "bytes": 61922,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*HiRs44XN1NtLs7AXfEOu0Q.png",
+      "file": "assets/067c1fe3cb2f23d49e741d47c17dd7d373004c1697bee655534d67776aec4d0b.webp",
+      "sha256": "067c1fe3cb2f23d49e741d47c17dd7d373004c1697bee655534d67776aec4d0b",
+      "bytes": 331956,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*6W31RPO74hNflLSTcNedDg.png",
+      "file": "assets/522dd2b86b3db2aac6c9b897e41d7426b6e46b9d5bff84183ecc32de3835da96.webp",
+      "sha256": "522dd2b86b3db2aac6c9b897e41d7426b6e46b9d5bff84183ecc32de3835da96",
+      "bytes": 162976,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Dg1bHkvuwrwcIuzjFZNT-Q.png",
+      "file": "assets/3d533864b01071126efee2f42f1596a64816298e0489d3635dcfffb98b9285a0.webp",
+      "sha256": "3d533864b01071126efee2f42f1596a64816298e0489d3635dcfffb98b9285a0",
+      "bytes": 111918,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*VtaPizTd-a-KTINBWNHOnQ.png",
+      "file": "assets/7d0ee392c7107303fea3030fd30a11086501448687a624ca817c5d145e51faee.webp",
+      "sha256": "7d0ee392c7107303fea3030fd30a11086501448687a624ca817c5d145e51faee",
+      "bytes": 151054,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*3Z8QnExF5p0bFdyDtiGkjA.png",
+      "file": "assets/8e86478e8ce9c941c5ef8955a554df79362307da7f279de1da3849f1f102a893.webp",
+      "sha256": "8e86478e8ce9c941c5ef8955a554df79362307da7f279de1da3849f1f102a893",
+      "bytes": 41670,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*1ZkIod7zveS-HhvSYg3VCQ.png",
+      "file": "assets/aaaa71f8bfdeaeefc4d85aae1f2a293c7d6dbe6a15e646645e71337201a76624.webp",
+      "sha256": "aaaa71f8bfdeaeefc4d85aae1f2a293c7d6dbe6a15e646645e71337201a76624",
+      "bytes": 125248,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/0*DqU7svYGdLicwPEc",
+      "file": "assets/5d1101666d76978a7e38284f5beb23fbbf984d2d513d97694d9990d2466965af.webp",
+      "sha256": "5d1101666d76978a7e38284f5beb23fbbf984d2d513d97694d9990d2466965af",
+      "bytes": 600586,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/0*k-_jrK2HINWTpi1a",
+      "file": "assets/cce58764076297eeafe11bd83d6b55ea08961f5b5508faddf2bf4c1f011b0891.webp",
+      "sha256": "cce58764076297eeafe11bd83d6b55ea08961f5b5508faddf2bf4c1f011b0891",
+      "bytes": 128248,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/0*23oN7vdh1VpgRLP0",
+      "file": "assets/9d59f2d11a2c722d2711e14c5593dc6def9eb0a4beed90140cd400f77fe57e0f.jpg",
+      "sha256": "9d59f2d11a2c722d2711e14c5593dc6def9eb0a4beed90140cd400f77fe57e0f",
+      "bytes": 238447,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/0*GrHRaK0VACStlt-0",
+      "file": "assets/f2d8487bf5fa6d9ff776f7d247768c0f0b208c892b015e00519ff00fe64098a6.webp",
+      "sha256": "f2d8487bf5fa6d9ff776f7d247768c0f0b208c892b015e00519ff00fe64098a6",
+      "bytes": 208934,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*o28pzH3HSZwpVusGQjhZsQ.png",
+      "file": "assets/d777aa5626e249f5e60f6db18b231d1134d069e2e84f9b38f58c875bdabf218d.webp",
+      "sha256": "d777aa5626e249f5e60f6db18b231d1134d069e2e84f9b38f58c875bdabf218d",
+      "bytes": 80840,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+      "file": "assets/df58f5e69adc077e9981701432123f8a30a863b574deba423f9ccfb24d133129.webp",
+      "sha256": "df58f5e69adc077e9981701432123f8a30a863b574deba423f9ccfb24d133129",
+      "bytes": 140132,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*2g3OKJPeU_21-F11j6OfcQ.png",
+      "file": "assets/405e97069daa933b52d113c07421b78108c90613409309759459d0f8fd8b1c5b.webp",
+      "sha256": "405e97069daa933b52d113c07421b78108c90613409309759459d0f8fd8b1c5b",
+      "bytes": 57840,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LPyGbMA5zk0ADRSO2n9arw.png",
+      "file": "assets/293b1b220ff42ed87a0dcb1ba8368c33203bb38a621ccd39ded7de04fcc60e27.webp",
+      "sha256": "293b1b220ff42ed87a0dcb1ba8368c33203bb38a621ccd39ded7de04fcc60e27",
+      "bytes": 156718,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QUCejxdh7I1G-rX-rJcxaw.png",
+      "file": "assets/0bd56e9d856aca5c5bf0f7e3946ea4b7cd5f135c0081d1a864a80bebec5fc335.webp",
+      "sha256": "0bd56e9d856aca5c5bf0f7e3946ea4b7cd5f135c0081d1a864a80bebec5fc335",
+      "bytes": 164112,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*7hzVUMXc_l-QAZspBDogJw.png",
+      "file": "assets/9460c3789ec47ec0331ec46de461324b76e3ca49eb879afd33b489e6741709d9.webp",
+      "sha256": "9460c3789ec47ec0331ec46de461324b76e3ca49eb879afd33b489e6741709d9",
+      "bytes": 18990,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+      "file": "assets/1e0cee08e54ea9c7cf530b0980b4d076ae0cdfd7c31f08ace3f332642b26680c.webp",
+      "sha256": "1e0cee08e54ea9c7cf530b0980b4d076ae0cdfd7c31f08ace3f332642b26680c",
+      "bytes": 80918,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:956/format:webp/1*UlSPqiTAk-m5thzlBOlc4w.png",
+      "file": "assets/33aa5c93abd5a434a69e3dc5c11024dfaca04a340a8da3f931f98dd083718979.webp",
+      "sha256": "33aa5c93abd5a434a69e3dc5c11024dfaca04a340a8da3f931f98dd083718979",
+      "bytes": 35728,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*VlvgWFxWGJCy99Qypy9gmQ.png",
+      "file": "assets/8a79696a2d9b69de231ab54399e89777f66807d7bfe25f7e5f4183a7166997d0.webp",
+      "sha256": "8a79696a2d9b69de231ab54399e89777f66807d7bfe25f7e5f4183a7166997d0",
+      "bytes": 116614,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*6Cs8q5_9hx1MwiGqCOk9oQ.png",
+      "file": "assets/6152c68ae2817909a42b3dc01022e0803e3d56c695da04f9909f728bf198dfe3.webp",
+      "sha256": "6152c68ae2817909a42b3dc01022e0803e3d56c695da04f9909f728bf198dfe3",
+      "bytes": 70120,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*_UcuJ2CKIO8WaSHGQH-Y4g.png",
+      "file": "assets/6e5edc460f5deea44fc53c73bb3c04adefcc39693dc9b7c83e11c30efd7b6cc1.png",
+      "sha256": "6e5edc460f5deea44fc53c73bb3c04adefcc39693dc9b7c83e11c30efd7b6cc1",
+      "bytes": 2975337,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/0*ucMchS2oiLfaJTpt",
+      "file": "assets/9db37322eedb37e5684156da321b5740aff661066dc117eb0026e74f159f2e44.webp",
+      "sha256": "9db37322eedb37e5684156da321b5740aff661066dc117eb0026e74f159f2e44",
+      "bytes": 89386,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*q4f7oW0jg4LsILAuDvb35w.png",
+      "file": "assets/f976343efb5fa6fa930a993c39101606be4314d40f46198805c78aec0fa309dd.webp",
+      "sha256": "f976343efb5fa6fa930a993c39101606be4314d40f46198805c78aec0fa309dd",
+      "bytes": 202544,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*K3bxoKKA8rHhs7IIH_vuzA.png",
+      "file": "assets/a6630af3238d3146ccc5e875ff75f79b3c550942d1d56030ee7b0f99117a0663.webp",
+      "sha256": "a6630af3238d3146ccc5e875ff75f79b3c550942d1d56030ee7b0f99117a0663",
+      "bytes": 105400,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*lKNS4AnAnyIzBqSSS-_ScA.png",
+      "file": "assets/aebf7e8e464a15a6cc7c949e5875e84e22299fbaf38f23313b37904d7499c618.webp",
+      "sha256": "aebf7e8e464a15a6cc7c949e5875e84e22299fbaf38f23313b37904d7499c618",
+      "bytes": 201342,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*xHYmcPrLsZcOmepw_EHg1A.png",
+      "file": "assets/81eb57526e0014b74c6a84580f4a68416ab6b8222a5aa07435d8b33b97fd1f4c.webp",
+      "sha256": "81eb57526e0014b74c6a84580f4a68416ab6b8222a5aa07435d8b33b97fd1f4c",
+      "bytes": 386202,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*dy0E3fCjs7AVa-TzhwjCjQ.png",
+      "file": "assets/bca24b9646a58cf982a923aebcde588bf9c4188bafc339ab4bd009bdc75fd69d.webp",
+      "sha256": "bca24b9646a58cf982a923aebcde588bf9c4188bafc339ab4bd009bdc75fd69d",
+      "bytes": 13878,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:920/format:webp/0*TZBdsgyGz8qlPJXu.jpeg",
+      "file": "assets/117aa7fa3e87d215cc8d123215a9a3d70ccffd2545f3c125f7b3a22d37670c88.webp",
+      "sha256": "117aa7fa3e87d215cc8d123215a9a3d70ccffd2545f3c125f7b3a22d37670c88",
+      "bytes": 53612,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*C2piyBS7cIyKMe6ncTXCEw.png",
+      "file": "assets/a6761a25fdefc7817cd64780e94f168486e328310d155eaa4ac86d4a4765b506.png",
+      "sha256": "a6761a25fdefc7817cd64780e94f168486e328310d155eaa4ac86d4a4765b506",
+      "bytes": 1366040,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*8wuxgSkVn9e0hHmgYE1MzQ.png",
+      "file": "assets/2f7965d5abfae12fd2763f0821717392a596d847df6189ee3ee30412f8ec536c.webp",
+      "sha256": "2f7965d5abfae12fd2763f0821717392a596d847df6189ee3ee30412f8ec536c",
+      "bytes": 192670,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+      "file": "assets/4da4d4db88ace287b088986d11a4a64a2c81b00139ee4a0c1fa389e6978d744c.webp",
+      "sha256": "4da4d4db88ace287b088986d11a4a64a2c81b00139ee4a0c1fa389e6978d744c",
+      "bytes": 290144,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*CZire05bn_xCUPspR2doHQ.png",
+      "file": "assets/b87f958b19a712f9d707bb52cc40d524bfba16a3f7d6667afb8065c15b56d799.webp",
+      "sha256": "b87f958b19a712f9d707bb52cc40d524bfba16a3f7d6667afb8065c15b56d799",
+      "bytes": 286070,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vjQWsZXEHFQVBM_hd2zy5g.png",
+      "file": "assets/037762f753478cb04d370bffa3bea089c40cb94a0b81926e61cb1af18bd42e9d.webp",
+      "sha256": "037762f753478cb04d370bffa3bea089c40cb94a0b81926e61cb1af18bd42e9d",
+      "bytes": 132694,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1182/1*31GsrlDmNjAZNY0zxh053Q.png",
+      "file": "assets/ff803a3dea21e846a856798981fc82576a41d312a0be6c804678475ea05621a9.png",
+      "sha256": "ff803a3dea21e846a856798981fc82576a41d312a0be6c804678475ea05621a9",
+      "bytes": 1121894,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*wN-OWHdjOevqgpk-fKOTkA.png",
+      "file": "assets/1bf13992ecf5bde5db59d0c012f0a350bbc55619a94c94b1a77fc9fbe57bd9f2.webp",
+      "sha256": "1bf13992ecf5bde5db59d0c012f0a350bbc55619a94c94b1a77fc9fbe57bd9f2",
+      "bytes": 202912,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*hd683O5mjV9O12uVmPTEOw.png",
+      "file": "assets/4c11decccee9c6d66cb827fa4002903d009f72f61a686851e564c9a438ddaa36.webp",
+      "sha256": "4c11decccee9c6d66cb827fa4002903d009f72f61a686851e564c9a438ddaa36",
+      "bytes": 49916,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1076/format:webp/1*12fQ0LCHleCjP1fIKvH_uw.png",
+      "file": "assets/7e780bd93be0e1d9530b22af805924c8b5c54c337a766cb8000a2fb550ef67a3.webp",
+      "sha256": "7e780bd93be0e1d9530b22af805924c8b5c54c337a766cb8000a2fb550ef67a3",
+      "bytes": 6920,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*8gXB9shgoCdh2sydU88u_w.png",
+      "file": "assets/0c6ae307c4305874101ea195900f77876cd1ff7b32c16f7451901290e62dea82.webp",
+      "sha256": "0c6ae307c4305874101ea195900f77876cd1ff7b32c16f7451901290e62dea82",
+      "bytes": 72098,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Kt1KyV1tu1PCPzQ_fRljDQ.png",
+      "file": "assets/4fa07901de760457a5462b84ee4e6c2cffd0836a33d84f74e33368e0426e2330.webp",
+      "sha256": "4fa07901de760457a5462b84ee4e6c2cffd0836a33d84f74e33368e0426e2330",
+      "bytes": 168946,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+      "file": "assets/72b11a36ebdd3cf81f0270785d3a0e3085d078dcc592fa273ef1c2faa214426d.webp",
+      "sha256": "72b11a36ebdd3cf81f0270785d3a0e3085d078dcc592fa273ef1c2faa214426d",
+      "bytes": 9380,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+      "file": "assets/51b9653fec13293300e59fb028a3cbf47c4ee725e243cc2a143f8b6738dbfdcb.webp",
+      "sha256": "51b9653fec13293300e59fb028a3cbf47c4ee725e243cc2a143f8b6738dbfdcb",
+      "bytes": 68734,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*2WLE0EAi8qyhW9T_ORoZoA.png",
+      "file": "assets/cc71722add2d397737e864b0b55508b4002af9648fe477198e3bc88f8558bfe1.webp",
+      "sha256": "cc71722add2d397737e864b0b55508b4002af9648fe477198e3bc88f8558bfe1",
+      "bytes": 88602,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/1*W6b6m0o6RTEmbsOvhaewrA.png",
+      "file": "assets/719de5d15fd1b94373936bb6705c09f755a7ec54aa217592db01059fdad61dcc.png",
+      "sha256": "719de5d15fd1b94373936bb6705c09f755a7ec54aa217592db01059fdad61dcc",
+      "bytes": 1811811,
+      "captureMethod": "browser downloadMedia"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*7pVTUXnqBI9CvonqZVdvSg.png",
+      "file": "assets/67cc305bff8e9aa6157946b3fa2363f5e4a8ae66782a2e4c39f73f12003935f8.webp",
+      "sha256": "67cc305bff8e9aa6157946b3fa2363f5e4a8ae66782a2e4c39f73f12003935f8",
+      "bytes": 231528,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*jfYwrMJ-Yaxu7gt8GMBRBQ.png",
+      "file": "assets/7a7ca11bff2dba1743fd97bc414bb45234b36b9deeb5241673ecaade28d5fdd1.webp",
+      "sha256": "7a7ca11bff2dba1743fd97bc414bb45234b36b9deeb5241673ecaade28d5fdd1",
+      "bytes": 86734,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1172/format:webp/1*kVVHbTmwwtDJXrVvqY4JSA.png",
+      "file": "assets/cd48e56d0ae3df3b77ecdd61224eaf426caa1f1c3db7ebc3f5b339fd3a2a3c83.webp",
+      "sha256": "cd48e56d0ae3df3b77ecdd61224eaf426caa1f1c3db7ebc3f5b339fd3a2a3c83",
+      "bytes": 42744,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*hcTY5KMsJ-RODtyqNkdmYA.png",
+      "file": "assets/74d483a2e350a7865427c08edfe5571834ddbd8eb49c52452018b6631cf68894.webp",
+      "sha256": "74d483a2e350a7865427c08edfe5571834ddbd8eb49c52452018b6631cf68894",
+      "bytes": 206646,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+      "file": "assets/7789736a4ee50943c23a0dbebf7fdd1eb005650b4ba1740b4f930b6c522d038a.webp",
+      "sha256": "7789736a4ee50943c23a0dbebf7fdd1eb005650b4ba1740b4f930b6c522d038a",
+      "bytes": 136452,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*RFPvjFe9W_WznqlK8m5dyg.png",
+      "file": "assets/e2dca77cec8664fb1e52cf11c0d7af6c6fdc695bb61603313c3cc3bf118646b5.webp",
+      "sha256": "e2dca77cec8664fb1e52cf11c0d7af6c6fdc695bb61603313c3cc3bf118646b5",
+      "bytes": 80858,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+      "file": "assets/63e900265a49e59e0e8e1a732977c20d3d4dd15015cd52633aae65f77294bbef.webp",
+      "sha256": "63e900265a49e59e0e8e1a732977c20d3d4dd15015cd52633aae65f77294bbef",
+      "bytes": 202772,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Vmw2yRE-iyxXMx_77uOlaQ.png",
+      "file": "assets/6b088f10f4e6d4ad3d4f47f2dad15786aac6f6db1c9e5838fbe37adbc984050d.webp",
+      "sha256": "6b088f10f4e6d4ad3d4f47f2dad15786aac6f6db1c9e5838fbe37adbc984050d",
+      "bytes": 50744,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*0CWNdcNvPueLRJAmA1axfw.png",
+      "file": "assets/767b8d63cdc9ca301136c9721e72864aa33321d549b8114f290bdefe91815342.webp",
+      "sha256": "767b8d63cdc9ca301136c9721e72864aa33321d549b8114f290bdefe91815342",
+      "bytes": 34916,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*GCVE8zFHkotGdOJRXs6Ekw.png",
+      "file": "assets/4431522ae7609ea8021221b0f83169e5b321e60f964ebf62ecbb0ba2fa2271e4.webp",
+      "sha256": "4431522ae7609ea8021221b0f83169e5b321e60f964ebf62ecbb0ba2fa2271e4",
+      "bytes": 134762,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*XhVuMKqUl2K-oL_PzoyOyw.png",
+      "file": "assets/fc9daeceaa9c51b52d4eba1e7481216ee8251e62a80753693709793c414d4b93.webp",
+      "sha256": "fc9daeceaa9c51b52d4eba1e7481216ee8251e62a80753693709793c414d4b93",
+      "bytes": 59398,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*J-KrGYYkeNzVjtpTy-faLw.png",
+      "file": "assets/bec339c35b65918f83980d9c0cb4a5a481926e3bbf9c81b3c9bd51e6063320ab.webp",
+      "sha256": "bec339c35b65918f83980d9c0cb4a5a481926e3bbf9c81b3c9bd51e6063320ab",
+      "bytes": 213376,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1178/format:webp/1*yJY6izS5axivwfRpPe9IWQ.png",
+      "file": "assets/b4f523b678392517ba65eeced1248bf7a1bdff083859bcf22331b7190bd8a2dd.webp",
+      "sha256": "b4f523b678392517ba65eeced1248bf7a1bdff083859bcf22331b7190bd8a2dd",
+      "bytes": 49434,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1140/format:webp/1*IStHjMUZEh7htGYZaXFBNA.png",
+      "file": "assets/d339aa39234c7b33f8ed0aa92be144598bed487f37324d30bcc8141ae40eeec3.webp",
+      "sha256": "d339aa39234c7b33f8ed0aa92be144598bed487f37324d30bcc8141ae40eeec3",
+      "bytes": 55864,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1334/format:webp/1*Z5BUzpTAGrOzhiDwKwlgkA.png",
+      "file": "assets/d8957c58e54cd39c190b7e164d2607bc54aff28c399c46bd62ffcf169125d42b.webp",
+      "sha256": "d8957c58e54cd39c190b7e164d2607bc54aff28c399c46bd62ffcf169125d42b",
+      "bytes": 22822,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1152/format:webp/1*7nOieQOIOw1jNiykcHYDZQ.png",
+      "file": "assets/ca744572384510318f72e23bfc2d176abfba9443f3becaf51d3939a1dff43b32.webp",
+      "sha256": "ca744572384510318f72e23bfc2d176abfba9443f3becaf51d3939a1dff43b32",
+      "bytes": 26816,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1170/format:webp/1*9gkOO5Nt1b7Xx-MAn_TxqA.png",
+      "file": "assets/78ce219c7a71894dec8842b2e8eb95e5fb58a297883edd7b6d18dcc43b964f09.webp",
+      "sha256": "78ce219c7a71894dec8842b2e8eb95e5fb58a297883edd7b6d18dcc43b964f09",
+      "bytes": 7000,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1316/format:webp/1*PDXmJwQS-9ipac8B8_6WCQ.png",
+      "file": "assets/d063c2e68cc2e192ae80f2e31ebf1b49f55dcfd7f4fe0755ac110a4981d1ad14.webp",
+      "sha256": "d063c2e68cc2e192ae80f2e31ebf1b49f55dcfd7f4fe0755ac110a4981d1ad14",
+      "bytes": 76180,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YE31pYx4yfLXsTzG7CpULg.png",
+      "file": "assets/0951c17d3c40cefc98c4858601fd89d14426f8e593df1366ad0268c4ba7ceb74.webp",
+      "sha256": "0951c17d3c40cefc98c4858601fd89d14426f8e593df1366ad0268c4ba7ceb74",
+      "bytes": 86218,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*dzxAzZB4zzg3S_fm3iLPMg.png",
+      "file": "assets/bc4e540752c84081a5348c92ef12a30eb18b4eeaa6b3934dc0f77d2f04e5ce7f.webp",
+      "sha256": "bc4e540752c84081a5348c92ef12a30eb18b4eeaa6b3934dc0f77d2f04e5ce7f",
+      "bytes": 95140,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+      "file": "assets/961abe23d90914df14349ef5ff484fd07745cd45b2afb009e96484f00d218d7c.webp",
+      "sha256": "961abe23d90914df14349ef5ff484fd07745cd45b2afb009e96484f00d218d7c",
+      "bytes": 131452,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+      "file": "assets/910a0588298bc5f7112846b1ab10f0edc919204a7f771c62a49b60bbcdc81c0b.webp",
+      "sha256": "910a0588298bc5f7112846b1ab10f0edc919204a7f771c62a49b60bbcdc81c0b",
+      "bytes": 65124,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*C7j8nSMhIXR8qJ1lPt6zmA.png",
+      "file": "assets/5e608b35c21a7dc3e1c895fca90603bb890455200d7bbda163903b814d85ee76.webp",
+      "sha256": "5e608b35c21a7dc3e1c895fca90603bb890455200d7bbda163903b814d85ee76",
+      "bytes": 426624,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*7Jp3o16zDK4KrgLNfUdK0Q.png",
+      "file": "assets/456e701ef12f330eaa418b256454ab80395de60bff52b4bb6b5b7cc20890f369.webp",
+      "sha256": "456e701ef12f330eaa418b256454ab80395de60bff52b4bb6b5b7cc20890f369",
+      "bytes": 116492,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*xpgEr8cZpIB7frZ8QoZmGw.png",
+      "file": "assets/985d916baee26c2dabbf97c57c534d9bf4c80884d659037906b5155ab6809242.webp",
+      "sha256": "985d916baee26c2dabbf97c57c534d9bf4c80884d659037906b5155ab6809242",
+      "bytes": 105848,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+      "file": "assets/1859e43344f3a685c13a0f9417f8322eccf37265d7965014366878ece1b40267.webp",
+      "sha256": "1859e43344f3a685c13a0f9417f8322eccf37265d7965014366878ece1b40267",
+      "bytes": 36786,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*PNqKC7kAVija3aehIetAoQ.png",
+      "file": "assets/963347e8aa1fcdba6ce193bde5c90b892bc75964943b539de8c25a5f6ca6cd66.webp",
+      "sha256": "963347e8aa1fcdba6ce193bde5c90b892bc75964943b539de8c25a5f6ca6cd66",
+      "bytes": 137044,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*V6SBWq0cCM6sWEZ7_-WOIQ.png",
+      "file": "assets/3a9bd52c021a3d828535885b6c736f9925cd15709706620cb5ec04f3d584a54c.webp",
+      "sha256": "3a9bd52c021a3d828535885b6c736f9925cd15709706620cb5ec04f3d584a54c",
+      "bytes": 36570,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*zpAXNJh1rAheRjkHPW1Yrg.png",
+      "file": "assets/63eeabc1e4d83a1324ff984f0d0fa04a476ad3224744d551acb135db1ca22008.webp",
+      "sha256": "63eeabc1e4d83a1324ff984f0d0fa04a476ad3224744d551acb135db1ca22008",
+      "bytes": 25166,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*xGO9cWKmtQcXG76JPaoXrA.png",
+      "file": "assets/e69fd52c7aa5c8df1cc676d2b8b72e2cb3796fe8afbe22c23eccd1cf4a0be995.webp",
+      "sha256": "e69fd52c7aa5c8df1cc676d2b8b72e2cb3796fe8afbe22c23eccd1cf4a0be995",
+      "bytes": 315648,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*c3VueJ6oNwkmO0ETek8yng.png",
+      "file": "assets/1b8c4eee88005cd2c99166593c38b32367e70a51b3c07a2a2fb6d1abac8554f2.webp",
+      "sha256": "1b8c4eee88005cd2c99166593c38b32367e70a51b3c07a2a2fb6d1abac8554f2",
+      "bytes": 104192,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*VLRhqQi2NIol5xfwYRWv6w.png",
+      "file": "assets/3776b360bfac55f6db49733e1bf3f65aa8cd46d7d4691111dc2fd90e5ab3c82a.webp",
+      "sha256": "3776b360bfac55f6db49733e1bf3f65aa8cd46d7d4691111dc2fd90e5ab3c82a",
+      "bytes": 23598,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*2_gKCqfbTPui9Bt3YBMbQA.png",
+      "file": "assets/45f07ef37f396138fecd1237c25ededc864c6a21427e1b1379a59d9778c6fd4c.webp",
+      "sha256": "45f07ef37f396138fecd1237c25ededc864c6a21427e1b1379a59d9778c6fd4c",
+      "bytes": 69216,
+      "contentType": "image/webp"
+    }
+  ]
+}

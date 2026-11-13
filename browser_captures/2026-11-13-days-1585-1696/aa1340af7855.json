@@ -1,0 +1,776 @@
+{
+  "article": {
+    "content": "![Atlas Bitcoined](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png)\n\n*Atlas Bitcoined*\n\n**Four Secrets Walk Into a Wallet**\n\nBitcoin has a vocabulary problem.\n\n*Seed phrase. PIN. Passphrase. Password.*\n\nFour things that sound like synonyms and behave like strangers.\n\nSo here is the field guide I wish someone had handed me earlier: enough math to show why this stuff is genuinely beautiful, enough plain English to make it useful, and enough honesty to admit that even in Bitcoin, trust never completely disappears.\n\n**The seed phrase: the root secret**\n\nFirst, a precision that matters. Your seed phrase is not literally your bitcoin. Coins do not live inside twelve words, on a hardware device, or anywhere else you can drop into the ocean. The network tracks spendable outputs. Your wallet holds the secrets needed to produce valid signatures authorizing their movement.\n\nIn the common BIP39 setup, the recovery phrase is the human-readable backup from which those secrets can be reconstructed. Truck crushes your signing device, lake swallows it, device wipes itself after too many failed PINs: the device is replaceable. With the correct words, the passphrase if you used one, and a compatible wallet, the keys come back and the balance reappears. It never left. (Other backup standards exist, but twelve and twenty-four BIP39 words are what most people mean by “seed phrase.”)\n\nNow the fun part.\n\n**Why exactly 2,048 words?**\n\nThe BIP39 English wordlist contains 2,048 words because 2,048 = 2¹¹. Each word encodes exactly 11 bits.\n\nTwelve words therefore carry 12 × 11 = 132 bits. But not 132 bits of randomness. They carry 128 bits of entropy plus 4 checksum bits. Twenty-four words carry 256 bits of entropy plus 8 checksum bits, for 264 total.\n\nHere is one of my favorite tiny details in wallet design. People say the final word “is the checksum.” Not quite. In a twelve-word phrase, the last word contains 7 bits of entropy and 4 bits of checksum. In a twenty-four-word phrase, 3 bits of entropy and 8 of checksum. The checksum comes from SHA-256, gets appended to the entropy, and the whole thing is sliced into 11-bit chunks and translated into words.\n\nSo the checksum is spellcheck, not a security guard. It catches typos. It cannot make bad randomness good. Pick eleven words because they are your favorite animals, kids, and breakfast foods, then calculate a valid twelfth, and congratulations: you have created a perfectly checksummed terrible wallet.\n\nRandomness is the security. The words are just how humans carry it.\n\n**How absurd is 128 bits?**\n\nA twelve-word phrase is one of\n\n2¹²⁸ ≈ 340,282,366,920,938,463,463,374,607,431,768,211,456\n\npossible entropy values.\n\nA number so long it’s annoying to try and read aloud, which is exactly what you want from a number protecting money.\n\nHere is a better way to visualize it. Give all eight billion people on Earth a machine that tests one billion candidate seeds per second. Send them back 13.8 billion years to the beginning of the universe and let them guess nonstop until today.\n\nTotal guesses: roughly 3.5 × 10³⁶.\n\nThe twelve-word search space: roughly 3.4 × 10³⁸.\n\nFraction covered after the entire age of the universe: about 1 percent.\n\nAnd that hands the attacker an absurd advantage, since we are pretending each guess is free and ignoring the key derivation work entirely.\n\nThat is the “weak” version.\n\nTwenty-four words give you 2**²⁵⁶ possible entropy values**, or roughly:\n\n**116,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000**\n\nRun the same absurd experiment against that space, with eight billion people each guessing a billion seeds every second for the entire 13.8-billion-year age of the universe, and you would have searched only about **0.000000000000000000000000000000000000003%** of the possibilities.\n\nAt that point, “unlikely” has stopped being a useful word.\n\nMathematics occasionally stops being quantitative and starts doing comedy.\n\n**So why don’t 24 words make you dramatically safer?**\n\nMathematically, twenty-four words are enormously stronger.\n\nA twelve-word BIP39 mnemonic contains **128 bits of entropy**, giving it a search space of **2¹²⁸** possibilities.\n\nA twenty-four-word mnemonic contains **256 bits of entropy**, giving it **2²⁵⁶** possibilities.\n\nSo the ratio between them is:\n\n**2²⁵⁶ / 2¹²⁸ = 2¹²⁸**\n\nIn other words, the twenty-four-word search space is itself **2¹²⁸ times larger** than the twelve-word search space. That is roughly 340,000,000,000,000,000,000,000,000,000,000,000,000 times larger.\n\nThat is not “a little more entropy.”\n\nThat is an entire twelve-word search space used as the multiplier for the first one.\n\nAnd yet, for a properly generated Bitcoin wallet, the practical security gain is surprisingly small.\n\nWhy?\n\nBecause the security of a system is determined by its weakest relevant layer, not by whichever number in the architecture happens to be largest.\n\nBitcoin uses the secp256k1 elliptic curve. Its private keys come from a space roughly 256 bits wide, but the best known generic classical attacks against the underlying elliptic-curve discrete logarithm problem do not require searching all 2²⁵⁶ possibilities. Algorithms such as Pollard’s rho can attack the problem in roughly the square root of that work:\n\n**square root of 2²⁵⁶ = 2¹²⁸**\n\nThat is why secp256k1 is generally described as providing roughly **128 bits of classical security**.\n\nAnd what does a properly generated twelve-word BIP39 mnemonic provide?\n\n**128 bits of entropy.**\n\nThey are already playing in essentially the same security league.\n\nTwenty-four words therefore make the seed-search problem fantastically harder without meaningfully raising the classical brute-force security ceiling of the Bitcoin system around it. You have strengthened a layer that was already not the practical bottleneck.\n\nNow consider the failure modes that actually happen.\n\nSomeone steals your complete twelve-word backup: you lose.\n\nSomeone steals your complete twenty-four-word backup: you lose.\n\nYou type twelve words into a phishing site: you lose.\n\nYou type twenty-four words into a phishing site: you lose, with twice the typing.\n\nYour backup gets photographed, copied, exposed to malware, or handed to the wrong person: the attacker does not care whether brute-forcing it would have taken 10 billion years or 10 billion universes. You handed them the answer.\n\nThat is the key distinction.\n\n**Twelve versus twenty-four words matters enormously against brute force. It matters almost not at all against disclosure.**\n\nAnd if the twelve words were generated with genuine 128-bit randomness, brute force was already an absurd attack to begin with. The extra 128 bits mostly provide astronomical protection against an attack that was already astronomically impractical.\n\nIf your device generated twenty-four words, there is no reason to panic, convert it, or decide you somehow have “too much security.” Extra entropy is not bad. Twenty-four words can also provide additional margin in unusual situations where part of a backup becomes known.\n\nBut the larger lesson is more important:\n\n*More entropy and more security are not synonyms.*\n\nSecurity is a property of the whole system.\n\n**What happens after the words**\n\nBIP39 feeds your mnemonic into PBKDF2 with HMAC-SHA512. The mnemonic is the password, the salt is the string “mnemonic” plus any optional passphrase, the process runs 2,048 iterations, and out comes a 512-bit seed. Yes, 2,048 shows up as both the wordlist size and the iteration count. Unrelated. Cryptography leaves Easter eggs by accident.\n\nBIP32 then computes HMAC-SHA512 over that seed with the key “Bitcoin seed” and splits the 512-bit result in half: master key material and master chain code. From there, hierarchical deterministic derivation fans out into an effectively unlimited tree of keys and addresses. One backup, endless accounts, no new paper every Tuesday. Math being generous.\n\nThe brutal symmetry: anyone else with that secret material can do exactly the same thing. No password-reset email. No fraud department. No manager who can make an exception. So a cold-storage mnemonic never gets typed into a website, photographed for convenience, pasted into a note, emailed, or synced to a cloud.\n\nA checksum can detect a typo. It cannot detect betrayal.\n\n**The PIN: the lock on the safe, not the deed to the house**\n\nA PIN protects one specific device, not the bitcoin. Someone steals the hardware, and the PIN is what stands between them and the key material inside it, backed by escalating delays, lockouts, or on some devices a full self-wipe after enough wrong guesses. The exact policy is a device property, not a Bitcoin property, and it varies by manufacturer and generation. Read the manual. Nobody reads the manual. Read the manual for your own piece of mind.\n\nThe conceptual point is simpler, and it trips people up: the self-wipe is a feature, not a catastrophe. If a device destroys its local copy of your secrets, the blockchain does not notice. You destroyed a copy of information. Restore from backup on another compatible device and move on.\n\nKeys are numbers. Numbers are unusually difficult to lose in a boating accident.\n\n**The passphrase: the worst-named good idea in Bitcoin**\n\nThe optional BIP39 passphrase gets nicknamed the “25th word.” The nickname is wrong twice. It does not need to be a word, and it is not appended to your list. It is mixed into the salt of the PBKDF2 derivation. Change the passphrase and you change the 512-bit seed, which means an entirely different collection of keys and addresses.\n\nCorrect mnemonic: one wallet.\n\nSame mnemonic + SECRET A: different wallet.\n\nSame mnemonic + secret a: different wallet again.\n\nCapitalization matters. Spaces matter. Everything matters.\n\nThen comes the terrifyingly elegant part: there is no cryptographically wrong passphrase. Every string produces a valid derivation. Mistype it and the wallet does not flash a red warning saying “nice try.” It faithfully derives a different wallet, which will probably contain zero bitcoin. Nothing errors. You just stare at the zero balance and age five years.\n\nThat property gives the passphrase real defensive value. Someone who digs up your written mnemonic still cannot reconstruct the wallet you actually use.\n\nBut flip it around. An attacker who already has your seed words can guess passphrases without your permission, and BIP39’s 2,048 PBKDF2 iterations will not magically turn a human-chosen string into 128 bits of randomness. If your passphrase is “bitcoin,” your kid’s name, your street, or your team, the attacker does not search the metaphysical infinity of possible strings. They search the things humans actually choose. A long, high-entropy passphrase can be extremely powerful. A clever-sounding passphrase can be theater.\n\nAnd a passphrase is not multisig. It modifies the derivation of one secret. True multisig requires multiple independent keys to satisfy a spending policy. Completely different security models, and the difference matters most for inheritance. A passphrase your heirs cannot discover is not an extra layer of security. It is a very elaborate coin burn. Satoshi described lost coins with characteristic dryness: “Think of it as a donation to everyone.” Generous of those who decide to go down that route.\n\n**The wallet password: the humble one**\n\nSoftware like Sparrow encrypts its wallet files and derives the encryption key from your password. What that password protects depends on what is in the file.\n\nIf the file contains a software wallet’s private keys, the password guards spending secrets directly. If the software is merely coordinating a hardware wallet, the keys stay on the device and the file holds public keys, addresses, history, labels: the complete map of what you own. Cracking that password can be a privacy disaster without granting the ability to sign a single transaction.\n\nA password protects whatever is inside the file. It does not automatically mean “the password to my bitcoin.” Lose a hardware-backed wallet file and you can generally rebuild it from the signing device and public wallet information. Your lovingly maintained labels may not enjoy the same resurrection. Pour one out for “My First Bitcoin Transaction Blockheight -772327.”\n\n**The cheat sheet**\n\nSeed phrase = reconstruct the root wallet secret.\n\nPassphrase = derive a different wallet from that mnemonic.\n\nPIN = unlock a specific device.\n\nWallet password = decrypt a particular file.\n\nTherefore: lose the PIN, restore from backup. Lose a wallet-file password, consequences depend on what the file contains. Lose the seed while the wallet still works, create a new wallet and move the funds today. Expose the seed, assume compromise and move the funds. Forget a passphrase protecting funded accounts, and the mnemonic alone cannot bring them back.\n\nFour secrets. Four jobs. Four failure modes. If you understand the above paragraph, you are ahead of most people when it comes to understanding Bitcoin.\n\n**Hot, cold, and the honest middle**\n\nA hot wallet keeps signing keys on an internet-connected, general-purpose device. That is cash in your front pocket. Nothing foolish about carrying cash in your front pocket. Foolish to keep your life savings there. Hot wallets are fantastic for Lightning, everyday spending, and amounts whose loss would be annoying rather than life-altering. They are also one malware infection away from zero, which is fine for pocket cash and deranged for savings.\n\nCold storage changes the threat model, and the rule for the backup is simple and unforgiving: your cold-storage seed should never need to enter a normal computer or phone. Not typed in “just once.” Not photographed “temporarily.” Not living in the camera roll beside pictures of the dog. That bell does not un-ring.\n\nA dedicated signing device holds the active key material while a durable offline backup preserves your ability to recover, ideally words stamped into steel that can shrug off a house fire. Air-gapped setups go further: transaction data travels to the device by QR code or microSD card, signatures travel back the same way, and the key never meets a network in its entire life.\n\nThe transaction enters. The signature leaves. The private key stays home. That is the entire magic trick.\n\n**The trust nobody escapes**\n\n“Don’t trust, verify” is the best slogan Bitcoin ever accidentally turned into a personality trait. It ships with an asterisk.\n\nYou trust that the entropy that created your wallet was actually random. You trust cryptographic assumptions and the implementations of them. You trust hardware, firmware, some part of a supply chain, and that the device screen displays what you think it displays. You trust yourself to have written the backup correctly. And if the plan is supposed to outlive you, you eventually trust another human being to understand what on Earth you built.\n\nOpen source helps enormously, but “open source” does not mean “someone definitely found every bug.” It means the source can be inspected. Reproducible builds offer a narrower, extremely useful guarantee: independent parties can check whether a shipped binary actually came from the published source. They answer “did this binary come from this code,” not “is this code perfect.” Different questions.\n\nVerification does not eliminate trust. It makes trust inspectable. That is better, and it is most of the game.\n\n**Security is eliminating catastrophic dependencies**\n\nThe goal was never a life containing zero trust. That is impossible. The goal is to stop any one hidden assumption from being able to destroy everything.\n\nIf one seed backup burning in a house fire destroys your savings, that location was a catastrophic dependency. If one compromised manufacturer destroys everything, that vendor was one. If one undocumented passphrase living in one aging memory stands between your family and permanent loss, your memory is one.\n\nMultisig reduces single points of failure by requiring multiple independently controlled keys. Mixing hardware vendors reduces common-mode risk. Geographic separation reduces physical risk. But every improvement spends from another scarce resource: human comprehensibility. Complexity is itself an attack surface. A 2-of-3 spread across three jurisdictions, four encrypted backups, two vendors, a passphrase, and a dead-man switch may look magnificent on a whiteboard. Then you get hit by a bus and your family discovers you built the financial equivalent of the Da Vinci Code. The fortress nobody can recover from is worse than the decent safe everybody can.\n\nThe best architecture is not the one with the most secrets. It is the one that survives the failures you actually care about: theft, fire, device failure, vendor failure, memory failure, your own death, and you making a stupid mistake on an otherwise ordinary Tuesday.\n\nRisk never disappears. It moves.\n\nSelf-custody is the art of deciding where you want failure to live. Some risk may live in the phone in your pocket. Some in a dedicated signing device. Some in steel hidden somewhere boring. Some can be divided across independent keys so that no single theft, fire, hardware failure, or dumb mistake becomes fatal. And some people may decide they would rather share that responsibility through a collaborative multisig setup, such as Swan Vault ([https://swan.com/vault](https://swan.com/vault)), where you retain meaningful control without making yourself the only point of failure. *Disclosure: I work at Swan.com where I love my job as I help people buy/sell/secure Bitcoin to the best of my ability while helping them reason through the tradeoffs they must make on their own journey down the Bitcoin rabbit hole.*\n\nThere is no universally correct arrangement because there is no universally correct threat model. The person protecting $500 of spending money has a different problem from the family protecting a retirement portfolio intended to survive them.\n\nSo pick your tradeoffs deliberately. Ask what happens if a device dies, a backup is stolen, your house burns down, a company disappears, you forget something, or you are no longer around to explain the setup. Then build for the failures you can actually imagine surviving.\n\nThe math hands us astonishing raw material: twelve random words already name a space so vast that eight billion attackers guessing since the Big Bang would barely scratch it. Then mathematics hands the problem back. Can you keep the backup secret? Can you recover it? Can your family? Can one stolen object ruin you? Can one forgotten string? Do you actually understand what each secret does?\n\nThat is where Bitcoin security stops being cryptography and becomes engineering. And good engineering is rarely about maximizing one number. It is about designing a system whose failures you can survive.\n\nGood self-custody is bend-don’t-break defense: the fire, the dead device, and your own forgetful future self will all get their yards, but hold the goal line every single time and the bitcoin stays yours. So study the film on your own setup, find the one play where disaster could score, and fix it. You don’t need to win a Super Bowl to pass on generational wealth. Bitcoin already plays the offense. Your only job is making sure nobody else ever scores.\n\n8/15/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-16T04:34:16Z",
+    "id": "aa1340af7855",
+    "readingTime": 12,
+    "tags": [
+      "Lets Go"
+    ],
+    "title": "Day 1607",
+    "url": "https://chepenikconor.medium.com/day-1607-aa1340af7855",
+    "wordCount": 3030
+  },
+  "blocks": [
+    {
+      "id": "8762",
+      "markdown": "![Atlas Bitcoined](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png)\n\n*Atlas Bitcoined*",
+      "tag": "FIGURE",
+      "text": "Atlas Bitcoined"
+    },
+    {
+      "id": "27e5",
+      "markdown": "**Four Secrets Walk Into a Wallet**",
+      "tag": "P",
+      "text": "Four Secrets Walk Into a Wallet"
+    },
+    {
+      "id": "4c48",
+      "markdown": "Bitcoin has a vocabulary problem.",
+      "tag": "P",
+      "text": "Bitcoin has a vocabulary problem."
+    },
+    {
+      "id": "68dc",
+      "markdown": "*Seed phrase. PIN. Passphrase. Password.*",
+      "tag": "P",
+      "text": "Seed phrase. PIN. Passphrase. Password."
+    },
+    {
+      "id": "ed10",
+      "markdown": "Four things that sound like synonyms and behave like strangers.",
+      "tag": "P",
+      "text": "Four things that sound like synonyms and behave like strangers."
+    },
+    {
+      "id": "edce",
+      "markdown": "So here is the field guide I wish someone had handed me earlier: enough math to show why this stuff is genuinely beautiful, enough plain English to make it useful, and enough honesty to admit that even in Bitcoin, trust never completely disappears.",
+      "tag": "P",
+      "text": "So here is the field guide I wish someone had handed me earlier: enough math to show why this stuff is genuinely beautiful, enough plain English to make it useful, and enough honesty to admit that even in Bitcoin, trust never completely disappears."
+    },
+    {
+      "id": "677c",
+      "markdown": "**The seed phrase: the root secret**",
+      "tag": "P",
+      "text": "The seed phrase: the root secret"
+    },
+    {
+      "id": "ffbd",
+      "markdown": "First, a precision that matters. Your seed phrase is not literally your bitcoin. Coins do not live inside twelve words, on a hardware device, or anywhere else you can drop into the ocean. The network tracks spendable outputs. Your wallet holds the secrets needed to produce valid signatures authorizing their movement.",
+      "tag": "P",
+      "text": "First, a precision that matters. Your seed phrase is not literally your bitcoin. Coins do not live inside twelve words, on a hardware device, or anywhere else you can drop into the ocean. The network tracks spendable outputs. Your wallet holds the secrets needed to produce valid signatures authorizing their movement."
+    },
+    {
+      "id": "4b1c",
+      "markdown": "In the common BIP39 setup, the recovery phrase is the human-readable backup from which those secrets can be reconstructed. Truck crushes your signing device, lake swallows it, device wipes itself after too many failed PINs: the device is replaceable. With the correct words, the passphrase if you used one, and a compatible wallet, the keys come back and the balance reappears. It never left. (Other backup standards exist, but twelve and twenty-four BIP39 words are what most people mean by “seed phrase.”)",
+      "tag": "P",
+      "text": "In the common BIP39 setup, the recovery phrase is the human-readable backup from which those secrets can be reconstructed. Truck crushes your signing device, lake swallows it, device wipes itself after too many failed PINs: the device is replaceable. With the correct words, the passphrase if you used one, and a compatible wallet, the keys come back and the balance reappears. It never left. (Other backup standards exist, but twelve and twenty-four BIP39 words are what most people mean by “seed phrase.”)"
+    },
+    {
+      "id": "b577",
+      "markdown": "Now the fun part.",
+      "tag": "P",
+      "text": "Now the fun part."
+    },
+    {
+      "id": "ec96",
+      "markdown": "**Why exactly 2,048 words?**",
+      "tag": "P",
+      "text": "Why exactly 2,048 words?"
+    },
+    {
+      "id": "e3d7",
+      "markdown": "The BIP39 English wordlist contains 2,048 words because 2,048 = 2¹¹. Each word encodes exactly 11 bits.",
+      "tag": "P",
+      "text": "The BIP39 English wordlist contains 2,048 words because 2,048 = 2¹¹. Each word encodes exactly 11 bits."
+    },
+    {
+      "id": "9f21",
+      "markdown": "Twelve words therefore carry 12 × 11 = 132 bits. But not 132 bits of randomness. They carry 128 bits of entropy plus 4 checksum bits. Twenty-four words carry 256 bits of entropy plus 8 checksum bits, for 264 total.",
+      "tag": "P",
+      "text": "Twelve words therefore carry 12 × 11 = 132 bits. But not 132 bits of randomness. They carry 128 bits of entropy plus 4 checksum bits. Twenty-four words carry 256 bits of entropy plus 8 checksum bits, for 264 total."
+    },
+    {
+      "id": "6056",
+      "markdown": "Here is one of my favorite tiny details in wallet design. People say the final word “is the checksum.” Not quite. In a twelve-word phrase, the last word contains 7 bits of entropy and 4 bits of checksum. In a twenty-four-word phrase, 3 bits of entropy and 8 of checksum. The checksum comes from SHA-256, gets appended to the entropy, and the whole thing is sliced into 11-bit chunks and translated into words.",
+      "tag": "P",
+      "text": "Here is one of my favorite tiny details in wallet design. People say the final word “is the checksum.” Not quite. In a twelve-word phrase, the last word contains 7 bits of entropy and 4 bits of checksum. In a twenty-four-word phrase, 3 bits of entropy and 8 of checksum. The checksum comes from SHA-256, gets appended to the entropy, and the whole thing is sliced into 11-bit chunks and translated into words."
+    },
+    {
+      "id": "5ee1",
+      "markdown": "So the checksum is spellcheck, not a security guard. It catches typos. It cannot make bad randomness good. Pick eleven words because they are your favorite animals, kids, and breakfast foods, then calculate a valid twelfth, and congratulations: you have created a perfectly checksummed terrible wallet.",
+      "tag": "P",
+      "text": "So the checksum is spellcheck, not a security guard. It catches typos. It cannot make bad randomness good. Pick eleven words because they are your favorite animals, kids, and breakfast foods, then calculate a valid twelfth, and congratulations: you have created a perfectly checksummed terrible wallet."
+    },
+    {
+      "id": "d123",
+      "markdown": "Randomness is the security. The words are just how humans carry it.",
+      "tag": "P",
+      "text": "Randomness is the security. The words are just how humans carry it."
+    },
+    {
+      "id": "c3d0",
+      "markdown": "**How absurd is 128 bits?**",
+      "tag": "P",
+      "text": "How absurd is 128 bits?"
+    },
+    {
+      "id": "e192",
+      "markdown": "A twelve-word phrase is one of",
+      "tag": "P",
+      "text": "A twelve-word phrase is one of"
+    },
+    {
+      "id": "1adb",
+      "markdown": "2¹²⁸ ≈ 340,282,366,920,938,463,463,374,607,431,768,211,456",
+      "tag": "P",
+      "text": "2¹²⁸ ≈ 340,282,366,920,938,463,463,374,607,431,768,211,456"
+    },
+    {
+      "id": "38fd",
+      "markdown": "possible entropy values.",
+      "tag": "P",
+      "text": "possible entropy values."
+    },
+    {
+      "id": "5fbd",
+      "markdown": "A number so long it’s annoying to try and read aloud, which is exactly what you want from a number protecting money.",
+      "tag": "P",
+      "text": "A number so long it’s annoying to try and read aloud, which is exactly what you want from a number protecting money."
+    },
+    {
+      "id": "d340",
+      "markdown": "Here is a better way to visualize it. Give all eight billion people on Earth a machine that tests one billion candidate seeds per second. Send them back 13.8 billion years to the beginning of the universe and let them guess nonstop until today.",
+      "tag": "P",
+      "text": "Here is a better way to visualize it. Give all eight billion people on Earth a machine that tests one billion candidate seeds per second. Send them back 13.8 billion years to the beginning of the universe and let them guess nonstop until today."
+    },
+    {
+      "id": "d1d2",
+      "markdown": "Total guesses: roughly 3.5 × 10³⁶.",
+      "tag": "P",
+      "text": "Total guesses: roughly 3.5 × 10³⁶."
+    },
+    {
+      "id": "991b",
+      "markdown": "The twelve-word search space: roughly 3.4 × 10³⁸.",
+      "tag": "P",
+      "text": "The twelve-word search space: roughly 3.4 × 10³⁸."
+    },
+    {
+      "id": "212d",
+      "markdown": "Fraction covered after the entire age of the universe: about 1 percent.",
+      "tag": "P",
+      "text": "Fraction covered after the entire age of the universe: about 1 percent."
+    },
+    {
+      "id": "40ed",
+      "markdown": "And that hands the attacker an absurd advantage, since we are pretending each guess is free and ignoring the key derivation work entirely.",
+      "tag": "P",
+      "text": "And that hands the attacker an absurd advantage, since we are pretending each guess is free and ignoring the key derivation work entirely."
+    },
+    {
+      "id": "2a38",
+      "markdown": "That is the “weak” version.",
+      "tag": "P",
+      "text": "That is the “weak” version."
+    },
+    {
+      "id": "2b6f",
+      "markdown": "Twenty-four words give you 2**²⁵⁶ possible entropy values**, or roughly:",
+      "tag": "P",
+      "text": "Twenty-four words give you 2²⁵⁶ possible entropy values, or roughly:"
+    },
+    {
+      "id": "a0c3",
+      "markdown": "**116,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000**",
+      "tag": "P",
+      "text": "116,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000"
+    },
+    {
+      "id": "5bd2",
+      "markdown": "Run the same absurd experiment against that space, with eight billion people each guessing a billion seeds every second for the entire 13.8-billion-year age of the universe, and you would have searched only about **0.000000000000000000000000000000000000003%** of the possibilities.",
+      "tag": "P",
+      "text": "Run the same absurd experiment against that space, with eight billion people each guessing a billion seeds every second for the entire 13.8-billion-year age of the universe, and you would have searched only about 0.000000000000000000000000000000000000003% of the possibilities."
+    },
+    {
+      "id": "bf7d",
+      "markdown": "At that point, “unlikely” has stopped being a useful word.",
+      "tag": "P",
+      "text": "At that point, “unlikely” has stopped being a useful word."
+    },
+    {
+      "id": "dec4",
+      "markdown": "Mathematics occasionally stops being quantitative and starts doing comedy.",
+      "tag": "P",
+      "text": "Mathematics occasionally stops being quantitative and starts doing comedy."
+    },
+    {
+      "id": "73d7",
+      "markdown": "**So why don’t 24 words make you dramatically safer?**",
+      "tag": "P",
+      "text": "So why don’t 24 words make you dramatically safer?"
+    },
+    {
+      "id": "59c7",
+      "markdown": "Mathematically, twenty-four words are enormously stronger.",
+      "tag": "P",
+      "text": "Mathematically, twenty-four words are enormously stronger."
+    },
+    {
+      "id": "ff08",
+      "markdown": "A twelve-word BIP39 mnemonic contains **128 bits of entropy**, giving it a search space of **2¹²⁸** possibilities.",
+      "tag": "P",
+      "text": "A twelve-word BIP39 mnemonic contains 128 bits of entropy, giving it a search space of 2¹²⁸ possibilities."
+    },
+    {
+      "id": "2eb7",
+      "markdown": "A twenty-four-word mnemonic contains **256 bits of entropy**, giving it **2²⁵⁶** possibilities.",
+      "tag": "P",
+      "text": "A twenty-four-word mnemonic contains 256 bits of entropy, giving it 2²⁵⁶ possibilities."
+    },
+    {
+      "id": "a219",
+      "markdown": "So the ratio between them is:",
+      "tag": "P",
+      "text": "So the ratio between them is:"
+    },
+    {
+      "id": "bee8",
+      "markdown": "**2²⁵⁶ / 2¹²⁸ = 2¹²⁸**",
+      "tag": "P",
+      "text": "2²⁵⁶ / 2¹²⁸ = 2¹²⁸"
+    },
+    {
+      "id": "a890",
+      "markdown": "In other words, the twenty-four-word search space is itself **2¹²⁸ times larger** than the twelve-word search space. That is roughly 340,000,000,000,000,000,000,000,000,000,000,000,000 times larger.",
+      "tag": "P",
+      "text": "In other words, the twenty-four-word search space is itself 2¹²⁸ times larger than the twelve-word search space. That is roughly 340,000,000,000,000,000,000,000,000,000,000,000,000 times larger."
+    },
+    {
+      "id": "57cb",
+      "markdown": "That is not “a little more entropy.”",
+      "tag": "P",
+      "text": "That is not “a little more entropy.”"
+    },
+    {
+      "id": "ad3e",
+      "markdown": "That is an entire twelve-word search space used as the multiplier for the first one.",
+      "tag": "P",
+      "text": "That is an entire twelve-word search space used as the multiplier for the first one."
+    },
+    {
+      "id": "f572",
+      "markdown": "And yet, for a properly generated Bitcoin wallet, the practical security gain is surprisingly small.",
+      "tag": "P",
+      "text": "And yet, for a properly generated Bitcoin wallet, the practical security gain is surprisingly small."
+    },
+    {
+      "id": "40b0",
+      "markdown": "Why?",
+      "tag": "P",
+      "text": "Why?"
+    },
+    {
+      "id": "4d15",
+      "markdown": "Because the security of a system is determined by its weakest relevant layer, not by whichever number in the architecture happens to be largest.",
+      "tag": "P",
+      "text": "Because the security of a system is determined by its weakest relevant layer, not by whichever number in the architecture happens to be largest."
+    },
+    {
+      "id": "b075",
+      "markdown": "Bitcoin uses the secp256k1 elliptic curve. Its private keys come from a space roughly 256 bits wide, but the best known generic classical attacks against the underlying elliptic-curve discrete logarithm problem do not require searching all 2²⁵⁶ possibilities. Algorithms such as Pollard’s rho can attack the problem in roughly the square root of that work:",
+      "tag": "P",
+      "text": "Bitcoin uses the secp256k1 elliptic curve. Its private keys come from a space roughly 256 bits wide, but the best known generic classical attacks against the underlying elliptic-curve discrete logarithm problem do not require searching all 2²⁵⁶ possibilities. Algorithms such as Pollard’s rho can attack the problem in roughly the square root of that work:"
+    },
+    {
+      "id": "705d",
+      "markdown": "**square root of 2²⁵⁶ = 2¹²⁸**",
+      "tag": "P",
+      "text": "square root of 2²⁵⁶ = 2¹²⁸"
+    },
+    {
+      "id": "2a5e",
+      "markdown": "That is why secp256k1 is generally described as providing roughly **128 bits of classical security**.",
+      "tag": "P",
+      "text": "That is why secp256k1 is generally described as providing roughly 128 bits of classical security."
+    },
+    {
+      "id": "a78a",
+      "markdown": "And what does a properly generated twelve-word BIP39 mnemonic provide?",
+      "tag": "P",
+      "text": "And what does a properly generated twelve-word BIP39 mnemonic provide?"
+    },
+    {
+      "id": "850f",
+      "markdown": "**128 bits of entropy.**",
+      "tag": "P",
+      "text": "128 bits of entropy."
+    },
+    {
+      "id": "dd96",
+      "markdown": "They are already playing in essentially the same security league.",
+      "tag": "P",
+      "text": "They are already playing in essentially the same security league."
+    },
+    {
+      "id": "3630",
+      "markdown": "Twenty-four words therefore make the seed-search problem fantastically harder without meaningfully raising the classical brute-force security ceiling of the Bitcoin system around it. You have strengthened a layer that was already not the practical bottleneck.",
+      "tag": "P",
+      "text": "Twenty-four words therefore make the seed-search problem fantastically harder without meaningfully raising the classical brute-force security ceiling of the Bitcoin system around it. You have strengthened a layer that was already not the practical bottleneck."
+    },
+    {
+      "id": "15a0",
+      "markdown": "Now consider the failure modes that actually happen.",
+      "tag": "P",
+      "text": "Now consider the failure modes that actually happen."
+    },
+    {
+      "id": "4c5d",
+      "markdown": "Someone steals your complete twelve-word backup: you lose.",
+      "tag": "P",
+      "text": "Someone steals your complete twelve-word backup: you lose."
+    },
+    {
+      "id": "74a9",
+      "markdown": "Someone steals your complete twenty-four-word backup: you lose.",
+      "tag": "P",
+      "text": "Someone steals your complete twenty-four-word backup: you lose."
+    },
+    {
+      "id": "e746",
+      "markdown": "You type twelve words into a phishing site: you lose.",
+      "tag": "P",
+      "text": "You type twelve words into a phishing site: you lose."
+    },
+    {
+      "id": "0ac6",
+      "markdown": "You type twenty-four words into a phishing site: you lose, with twice the typing.",
+      "tag": "P",
+      "text": "You type twenty-four words into a phishing site: you lose, with twice the typing."
+    },
+    {
+      "id": "9d78",
+      "markdown": "Your backup gets photographed, copied, exposed to malware, or handed to the wrong person: the attacker does not care whether brute-forcing it would have taken 10 billion years or 10 billion universes. You handed them the answer.",
+      "tag": "P",
+      "text": "Your backup gets photographed, copied, exposed to malware, or handed to the wrong person: the attacker does not care whether brute-forcing it would have taken 10 billion years or 10 billion universes. You handed them the answer."
+    },
+    {
+      "id": "a085",
+      "markdown": "That is the key distinction.",
+      "tag": "P",
+      "text": "That is the key distinction."
+    },
+    {
+      "id": "7dba",
+      "markdown": "**Twelve versus twenty-four words matters enormously against brute force. It matters almost not at all against disclosure.**",
+      "tag": "P",
+      "text": "Twelve versus twenty-four words matters enormously against brute force. It matters almost not at all against disclosure."
+    },
+    {
+      "id": "0f9d",
+      "markdown": "And if the twelve words were generated with genuine 128-bit randomness, brute force was already an absurd attack to begin with. The extra 128 bits mostly provide astronomical protection against an attack that was already astronomically impractical.",
+      "tag": "P",
+      "text": "And if the twelve words were generated with genuine 128-bit randomness, brute force was already an absurd attack to begin with. The extra 128 bits mostly provide astronomical protection against an attack that was already astronomically impractical."
+    },
+    {
+      "id": "1d45",
+      "markdown": "If your device generated twenty-four words, there is no reason to panic, convert it, or decide you somehow have “too much security.” Extra entropy is not bad. Twenty-four words can also provide additional margin in unusual situations where part of a backup becomes known.",
+      "tag": "P",
+      "text": "If your device generated twenty-four words, there is no reason to panic, convert it, or decide you somehow have “too much security.” Extra entropy is not bad. Twenty-four words can also provide additional margin in unusual situations where part of a backup becomes known."
+    },
+    {
+      "id": "85e2",
+      "markdown": "But the larger lesson is more important:",
+      "tag": "P",
+      "text": "But the larger lesson is more important:"
+    },
+    {
+      "id": "7d91",
+      "markdown": "*More entropy and more security are not synonyms.*",
+      "tag": "P",
+      "text": "More entropy and more security are not synonyms."
+    },
+    {
+      "id": "12e8",
+      "markdown": "Security is a property of the whole system.",
+      "tag": "P",
+      "text": "Security is a property of the whole system."
+    },
+    {
+      "id": "3d99",
+      "markdown": "**What happens after the words**",
+      "tag": "P",
+      "text": "What happens after the words"
+    },
+    {
+      "id": "28c3",
+      "markdown": "BIP39 feeds your mnemonic into PBKDF2 with HMAC-SHA512. The mnemonic is the password, the salt is the string “mnemonic” plus any optional passphrase, the process runs 2,048 iterations, and out comes a 512-bit seed. Yes, 2,048 shows up as both the wordlist size and the iteration count. Unrelated. Cryptography leaves Easter eggs by accident.",
+      "tag": "P",
+      "text": "BIP39 feeds your mnemonic into PBKDF2 with HMAC-SHA512. The mnemonic is the password, the salt is the string “mnemonic” plus any optional passphrase, the process runs 2,048 iterations, and out comes a 512-bit seed. Yes, 2,048 shows up as both the wordlist size and the iteration count. Unrelated. Cryptography leaves Easter eggs by accident."
+    },
+    {
+      "id": "f205",
+      "markdown": "BIP32 then computes HMAC-SHA512 over that seed with the key “Bitcoin seed” and splits the 512-bit result in half: master key material and master chain code. From there, hierarchical deterministic derivation fans out into an effectively unlimited tree of keys and addresses. One backup, endless accounts, no new paper every Tuesday. Math being generous.",
+      "tag": "P",
+      "text": "BIP32 then computes HMAC-SHA512 over that seed with the key “Bitcoin seed” and splits the 512-bit result in half: master key material and master chain code. From there, hierarchical deterministic derivation fans out into an effectively unlimited tree of keys and addresses. One backup, endless accounts, no new paper every Tuesday. Math being generous."
+    },
+    {
+      "id": "cc50",
+      "markdown": "The brutal symmetry: anyone else with that secret material can do exactly the same thing. No password-reset email. No fraud department. No manager who can make an exception. So a cold-storage mnemonic never gets typed into a website, photographed for convenience, pasted into a note, emailed, or synced to a cloud.",
+      "tag": "P",
+      "text": "The brutal symmetry: anyone else with that secret material can do exactly the same thing. No password-reset email. No fraud department. No manager who can make an exception. So a cold-storage mnemonic never gets typed into a website, photographed for convenience, pasted into a note, emailed, or synced to a cloud."
+    },
+    {
+      "id": "f53d",
+      "markdown": "A checksum can detect a typo. It cannot detect betrayal.",
+      "tag": "P",
+      "text": "A checksum can detect a typo. It cannot detect betrayal."
+    },
+    {
+      "id": "047e",
+      "markdown": "**The PIN: the lock on the safe, not the deed to the house**",
+      "tag": "P",
+      "text": "The PIN: the lock on the safe, not the deed to the house"
+    },
+    {
+      "id": "ad61",
+      "markdown": "A PIN protects one specific device, not the bitcoin. Someone steals the hardware, and the PIN is what stands between them and the key material inside it, backed by escalating delays, lockouts, or on some devices a full self-wipe after enough wrong guesses. The exact policy is a device property, not a Bitcoin property, and it varies by manufacturer and generation. Read the manual. Nobody reads the manual. Read the manual for your own piece of mind.",
+      "tag": "P",
+      "text": "A PIN protects one specific device, not the bitcoin. Someone steals the hardware, and the PIN is what stands between them and the key material inside it, backed by escalating delays, lockouts, or on some devices a full self-wipe after enough wrong guesses. The exact policy is a device property, not a Bitcoin property, and it varies by manufacturer and generation. Read the manual. Nobody reads the manual. Read the manual for your own piece of mind."
+    },
+    {
+      "id": "8f14",
+      "markdown": "The conceptual point is simpler, and it trips people up: the self-wipe is a feature, not a catastrophe. If a device destroys its local copy of your secrets, the blockchain does not notice. You destroyed a copy of information. Restore from backup on another compatible device and move on.",
+      "tag": "P",
+      "text": "The conceptual point is simpler, and it trips people up: the self-wipe is a feature, not a catastrophe. If a device destroys its local copy of your secrets, the blockchain does not notice. You destroyed a copy of information. Restore from backup on another compatible device and move on."
+    },
+    {
+      "id": "7678",
+      "markdown": "Keys are numbers. Numbers are unusually difficult to lose in a boating accident.",
+      "tag": "P",
+      "text": "Keys are numbers. Numbers are unusually difficult to lose in a boating accident."
+    },
+    {
+      "id": "1129",
+      "markdown": "**The passphrase: the worst-named good idea in Bitcoin**",
+      "tag": "P",
+      "text": "The passphrase: the worst-named good idea in Bitcoin"
+    },
+    {
+      "id": "4b05",
+      "markdown": "The optional BIP39 passphrase gets nicknamed the “25th word.” The nickname is wrong twice. It does not need to be a word, and it is not appended to your list. It is mixed into the salt of the PBKDF2 derivation. Change the passphrase and you change the 512-bit seed, which means an entirely different collection of keys and addresses.",
+      "tag": "P",
+      "text": "The optional BIP39 passphrase gets nicknamed the “25th word.” The nickname is wrong twice. It does not need to be a word, and it is not appended to your list. It is mixed into the salt of the PBKDF2 derivation. Change the passphrase and you change the 512-bit seed, which means an entirely different collection of keys and addresses."
+    },
+    {
+      "id": "e479",
+      "markdown": "Correct mnemonic: one wallet.",
+      "tag": "P",
+      "text": "Correct mnemonic: one wallet."
+    },
+    {
+      "id": "9d36",
+      "markdown": "Same mnemonic + SECRET A: different wallet.",
+      "tag": "P",
+      "text": "Same mnemonic + SECRET A: different wallet."
+    },
+    {
+      "id": "a733",
+      "markdown": "Same mnemonic + secret a: different wallet again.",
+      "tag": "P",
+      "text": "Same mnemonic + secret a: different wallet again."
+    },
+    {
+      "id": "676d",
+      "markdown": "Capitalization matters. Spaces matter. Everything matters.",
+      "tag": "P",
+      "text": "Capitalization matters. Spaces matter. Everything matters."
+    },
+    {
+      "id": "8b19",
+      "markdown": "Then comes the terrifyingly elegant part: there is no cryptographically wrong passphrase. Every string produces a valid derivation. Mistype it and the wallet does not flash a red warning saying “nice try.” It faithfully derives a different wallet, which will probably contain zero bitcoin. Nothing errors. You just stare at the zero balance and age five years.",
+      "tag": "P",
+      "text": "Then comes the terrifyingly elegant part: there is no cryptographically wrong passphrase. Every string produces a valid derivation. Mistype it and the wallet does not flash a red warning saying “nice try.” It faithfully derives a different wallet, which will probably contain zero bitcoin. Nothing errors. You just stare at the zero balance and age five years."
+    },
+    {
+      "id": "23b1",
+      "markdown": "That property gives the passphrase real defensive value. Someone who digs up your written mnemonic still cannot reconstruct the wallet you actually use.",
+      "tag": "P",
+      "text": "That property gives the passphrase real defensive value. Someone who digs up your written mnemonic still cannot reconstruct the wallet you actually use."
+    },
+    {
+      "id": "667f",
+      "markdown": "But flip it around. An attacker who already has your seed words can guess passphrases without your permission, and BIP39’s 2,048 PBKDF2 iterations will not magically turn a human-chosen string into 128 bits of randomness. If your passphrase is “bitcoin,” your kid’s name, your street, or your team, the attacker does not search the metaphysical infinity of possible strings. They search the things humans actually choose. A long, high-entropy passphrase can be extremely powerful. A clever-sounding passphrase can be theater.",
+      "tag": "P",
+      "text": "But flip it around. An attacker who already has your seed words can guess passphrases without your permission, and BIP39’s 2,048 PBKDF2 iterations will not magically turn a human-chosen string into 128 bits of randomness. If your passphrase is “bitcoin,” your kid’s name, your street, or your team, the attacker does not search the metaphysical infinity of possible strings. They search the things humans actually choose. A long, high-entropy passphrase can be extremely powerful. A clever-sounding passphrase can be theater."
+    },
+    {
+      "id": "8f89",
+      "markdown": "And a passphrase is not multisig. It modifies the derivation of one secret. True multisig requires multiple independent keys to satisfy a spending policy. Completely different security models, and the difference matters most for inheritance. A passphrase your heirs cannot discover is not an extra layer of security. It is a very elaborate coin burn. Satoshi described lost coins with characteristic dryness: “Think of it as a donation to everyone.” Generous of those who decide to go down that route.",
+      "tag": "P",
+      "text": "And a passphrase is not multisig. It modifies the derivation of one secret. True multisig requires multiple independent keys to satisfy a spending policy. Completely different security models, and the difference matters most for inheritance. A passphrase your heirs cannot discover is not an extra layer of security. It is a very elaborate coin burn. Satoshi described lost coins with characteristic dryness: “Think of it as a donation to everyone.” Generous of those who decide to go down that route."
+    },
+    {
+      "id": "2baf",
+      "markdown": "**The wallet password: the humble one**",
+      "tag": "P",
+      "text": "The wallet password: the humble one"
+    },
+    {
+      "id": "b703",
+      "markdown": "Software like Sparrow encrypts its wallet files and derives the encryption key from your password. What that password protects depends on what is in the file.",
+      "tag": "P",
+      "text": "Software like Sparrow encrypts its wallet files and derives the encryption key from your password. What that password protects depends on what is in the file."
+    },
+    {
+      "id": "c317",
+      "markdown": "If the file contains a software wallet’s private keys, the password guards spending secrets directly. If the software is merely coordinating a hardware wallet, the keys stay on the device and the file holds public keys, addresses, history, labels: the complete map of what you own. Cracking that password can be a privacy disaster without granting the ability to sign a single transaction.",
+      "tag": "P",
+      "text": "If the file contains a software wallet’s private keys, the password guards spending secrets directly. If the software is merely coordinating a hardware wallet, the keys stay on the device and the file holds public keys, addresses, history, labels: the complete map of what you own. Cracking that password can be a privacy disaster without granting the ability to sign a single transaction."
+    },
+    {
+      "id": "7333",
+      "markdown": "A password protects whatever is inside the file. It does not automatically mean “the password to my bitcoin.” Lose a hardware-backed wallet file and you can generally rebuild it from the signing device and public wallet information. Your lovingly maintained labels may not enjoy the same resurrection. Pour one out for “My First Bitcoin Transaction Blockheight -772327.”",
+      "tag": "P",
+      "text": "A password protects whatever is inside the file. It does not automatically mean “the password to my bitcoin.” Lose a hardware-backed wallet file and you can generally rebuild it from the signing device and public wallet information. Your lovingly maintained labels may not enjoy the same resurrection. Pour one out for “My First Bitcoin Transaction Blockheight -772327.”"
+    },
+    {
+      "id": "75b4",
+      "markdown": "**The cheat sheet**",
+      "tag": "P",
+      "text": "The cheat sheet"
+    },
+    {
+      "id": "5084",
+      "markdown": "Seed phrase = reconstruct the root wallet secret.",
+      "tag": "P",
+      "text": "Seed phrase = reconstruct the root wallet secret."
+    },
+    {
+      "id": "4611",
+      "markdown": "Passphrase = derive a different wallet from that mnemonic.",
+      "tag": "P",
+      "text": "Passphrase = derive a different wallet from that mnemonic."
+    },
+    {
+      "id": "8a0b",
+      "markdown": "PIN = unlock a specific device.",
+      "tag": "P",
+      "text": "PIN = unlock a specific device."
+    },
+    {
+      "id": "3134",
+      "markdown": "Wallet password = decrypt a particular file.",
+      "tag": "P",
+      "text": "Wallet password = decrypt a particular file."
+    },
+    {
+      "id": "7899",
+      "markdown": "Therefore: lose the PIN, restore from backup. Lose a wallet-file password, consequences depend on what the file contains. Lose the seed while the wallet still works, create a new wallet and move the funds today. Expose the seed, assume compromise and move the funds. Forget a passphrase protecting funded accounts, and the mnemonic alone cannot bring them back.",
+      "tag": "P",
+      "text": "Therefore: lose the PIN, restore from backup. Lose a wallet-file password, consequences depend on what the file contains. Lose the seed while the wallet still works, create a new wallet and move the funds today. Expose the seed, assume compromise and move the funds. Forget a passphrase protecting funded accounts, and the mnemonic alone cannot bring them back."
+    },
+    {
+      "id": "a137",
+      "markdown": "Four secrets. Four jobs. Four failure modes. If you understand the above paragraph, you are ahead of most people when it comes to understanding Bitcoin.",
+      "tag": "P",
+      "text": "Four secrets. Four jobs. Four failure modes. If you understand the above paragraph, you are ahead of most people when it comes to understanding Bitcoin."
+    },
+    {
+      "id": "a97c",
+      "markdown": "**Hot, cold, and the honest middle**",
+      "tag": "P",
+      "text": "Hot, cold, and the honest middle"
+    },
+    {
+      "id": "3eee",
+      "markdown": "A hot wallet keeps signing keys on an internet-connected, general-purpose device. That is cash in your front pocket. Nothing foolish about carrying cash in your front pocket. Foolish to keep your life savings there. Hot wallets are fantastic for Lightning, everyday spending, and amounts whose loss would be annoying rather than life-altering. They are also one malware infection away from zero, which is fine for pocket cash and deranged for savings.",
+      "tag": "P",
+      "text": "A hot wallet keeps signing keys on an internet-connected, general-purpose device. That is cash in your front pocket. Nothing foolish about carrying cash in your front pocket. Foolish to keep your life savings there. Hot wallets are fantastic for Lightning, everyday spending, and amounts whose loss would be annoying rather than life-altering. They are also one malware infection away from zero, which is fine for pocket cash and deranged for savings."
+    },
+    {
+      "id": "24b9",
+      "markdown": "Cold storage changes the threat model, and the rule for the backup is simple and unforgiving: your cold-storage seed should never need to enter a normal computer or phone. Not typed in “just once.” Not photographed “temporarily.” Not living in the camera roll beside pictures of the dog. That bell does not un-ring.",
+      "tag": "P",
+      "text": "Cold storage changes the threat model, and the rule for the backup is simple and unforgiving: your cold-storage seed should never need to enter a normal computer or phone. Not typed in “just once.” Not photographed “temporarily.” Not living in the camera roll beside pictures of the dog. That bell does not un-ring."
+    },
+    {
+      "id": "3ed7",
+      "markdown": "A dedicated signing device holds the active key material while a durable offline backup preserves your ability to recover, ideally words stamped into steel that can shrug off a house fire. Air-gapped setups go further: transaction data travels to the device by QR code or microSD card, signatures travel back the same way, and the key never meets a network in its entire life.",
+      "tag": "P",
+      "text": "A dedicated signing device holds the active key material while a durable offline backup preserves your ability to recover, ideally words stamped into steel that can shrug off a house fire. Air-gapped setups go further: transaction data travels to the device by QR code or microSD card, signatures travel back the same way, and the key never meets a network in its entire life."
+    },
+    {
+      "id": "cf68",
+      "markdown": "The transaction enters. The signature leaves. The private key stays home. That is the entire magic trick.",
+      "tag": "P",
+      "text": "The transaction enters. The signature leaves. The private key stays home. That is the entire magic trick."
+    },
+    {
+      "id": "de75",
+      "markdown": "**The trust nobody escapes**",
+      "tag": "P",
+      "text": "The trust nobody escapes"
+    },
+    {
+      "id": "ab83",
+      "markdown": "“Don’t trust, verify” is the best slogan Bitcoin ever accidentally turned into a personality trait. It ships with an asterisk.",
+      "tag": "P",
+      "text": "“Don’t trust, verify” is the best slogan Bitcoin ever accidentally turned into a personality trait. It ships with an asterisk."
+    },
+    {
+      "id": "39f7",
+      "markdown": "You trust that the entropy that created your wallet was actually random. You trust cryptographic assumptions and the implementations of them. You trust hardware, firmware, some part of a supply chain, and that the device screen displays what you think it displays. You trust yourself to have written the backup correctly. And if the plan is supposed to outlive you, you eventually trust another human being to understand what on Earth you built.",
+      "tag": "P",
+      "text": "You trust that the entropy that created your wallet was actually random. You trust cryptographic assumptions and the implementations of them. You trust hardware, firmware, some part of a supply chain, and that the device screen displays what you think it displays. You trust yourself to have written the backup correctly. And if the plan is supposed to outlive you, you eventually trust another human being to understand what on Earth you built."
+    },
+    {
+      "id": "0eba",
+      "markdown": "Open source helps enormously, but “open source” does not mean “someone definitely found every bug.” It means the source can be inspected. Reproducible builds offer a narrower, extremely useful guarantee: independent parties can check whether a shipped binary actually came from the published source. They answer “did this binary come from this code,” not “is this code perfect.” Different questions.",
+      "tag": "P",
+      "text": "Open source helps enormously, but “open source” does not mean “someone definitely found every bug.” It means the source can be inspected. Reproducible builds offer a narrower, extremely useful guarantee: independent parties can check whether a shipped binary actually came from the published source. They answer “did this binary come from this code,” not “is this code perfect.” Different questions."
+    },
+    {
+      "id": "feae",
+      "markdown": "Verification does not eliminate trust. It makes trust inspectable. That is better, and it is most of the game.",
+      "tag": "P",
+      "text": "Verification does not eliminate trust. It makes trust inspectable. That is better, and it is most of the game."
+    },
+    {
+      "id": "9f92",
+      "markdown": "**Security is eliminating catastrophic dependencies**",
+      "tag": "P",
+      "text": "Security is eliminating catastrophic dependencies"
+    },
+    {
+      "id": "100e",
+      "markdown": "The goal was never a life containing zero trust. That is impossible. The goal is to stop any one hidden assumption from being able to destroy everything.",
+      "tag": "P",
+      "text": "The goal was never a life containing zero trust. That is impossible. The goal is to stop any one hidden assumption from being able to destroy everything."
+    },
+    {
+      "id": "4b67",
+      "markdown": "If one seed backup burning in a house fire destroys your savings, that location was a catastrophic dependency. If one compromised manufacturer destroys everything, that vendor was one. If one undocumented passphrase living in one aging memory stands between your family and permanent loss, your memory is one.",
+      "tag": "P",
+      "text": "If one seed backup burning in a house fire destroys your savings, that location was a catastrophic dependency. If one compromised manufacturer destroys everything, that vendor was one. If one undocumented passphrase living in one aging memory stands between your family and permanent loss, your memory is one."
+    },
+    {
+      "id": "8e9b",
+      "markdown": "Multisig reduces single points of failure by requiring multiple independently controlled keys. Mixing hardware vendors reduces common-mode risk. Geographic separation reduces physical risk. But every improvement spends from another scarce resource: human comprehensibility. Complexity is itself an attack surface. A 2-of-3 spread across three jurisdictions, four encrypted backups, two vendors, a passphrase, and a dead-man switch may look magnificent on a whiteboard. Then you get hit by a bus and your family discovers you built the financial equivalent of the Da Vinci Code. The fortress nobody can recover from is worse than the decent safe everybody can.",
+      "tag": "P",
+      "text": "Multisig reduces single points of failure by requiring multiple independently controlled keys. Mixing hardware vendors reduces common-mode risk. Geographic separation reduces physical risk. But every improvement spends from another scarce resource: human comprehensibility. Complexity is itself an attack surface. A 2-of-3 spread across three jurisdictions, four encrypted backups, two vendors, a passphrase, and a dead-man switch may look magnificent on a whiteboard. Then you get hit by a bus and your family discovers you built the financial equivalent of the Da Vinci Code. The fortress nobody can recover from is worse than the decent safe everybody can."
+    },
+    {
+      "id": "5afe",
+      "markdown": "The best architecture is not the one with the most secrets. It is the one that survives the failures you actually care about: theft, fire, device failure, vendor failure, memory failure, your own death, and you making a stupid mistake on an otherwise ordinary Tuesday.",
+      "tag": "P",
+      "text": "The best architecture is not the one with the most secrets. It is the one that survives the failures you actually care about: theft, fire, device failure, vendor failure, memory failure, your own death, and you making a stupid mistake on an otherwise ordinary Tuesday."
+    },
+    {
+      "id": "160e",
+      "markdown": "Risk never disappears. It moves.",
+      "tag": "P",
+      "text": "Risk never disappears. It moves."
+    },
+    {
+      "id": "982b",
+      "markdown": "Self-custody is the art of deciding where you want failure to live. Some risk may live in the phone in your pocket. Some in a dedicated signing device. Some in steel hidden somewhere boring. Some can be divided across independent keys so that no single theft, fire, hardware failure, or dumb mistake becomes fatal. And some people may decide they would rather share that responsibility through a collaborative multisig setup, such as Swan Vault ([https://swan.com/vault](https://swan.com/vault)), where you retain meaningful control without making yourself the only point of failure. *Disclosure: I work at Swan.com where I love my job as I help people buy/sell/secure Bitcoin to the best of my ability while helping them reason through the tradeoffs they must make on their own journey down the Bitcoin rabbit hole.*",
+      "tag": "P",
+      "text": "Self-custody is the art of deciding where you want failure to live. Some risk may live in the phone in your pocket. Some in a dedicated signing device. Some in steel hidden somewhere boring. Some can be divided across independent keys so that no single theft, fire, hardware failure, or dumb mistake becomes fatal. And some people may decide they would rather share that responsibility through a collaborative multisig setup, such as Swan Vault (https://swan.com/vault), where you retain meaningful control without making yourself the only point of failure. Disclosure: I work at Swan.com where I love my job as I help people buy/sell/secure Bitcoin to the best of my ability while helping them reason through the tradeoffs they must make on their own journey down the Bitcoin rabbit hole."
+    },
+    {
+      "id": "a857",
+      "markdown": "There is no universally correct arrangement because there is no universally correct threat model. The person protecting $500 of spending money has a different problem from the family protecting a retirement portfolio intended to survive them.",
+      "tag": "P",
+      "text": "There is no universally correct arrangement because there is no universally correct threat model. The person protecting $500 of spending money has a different problem from the family protecting a retirement portfolio intended to survive them."
+    },
+    {
+      "id": "6c15",
+      "markdown": "So pick your tradeoffs deliberately. Ask what happens if a device dies, a backup is stolen, your house burns down, a company disappears, you forget something, or you are no longer around to explain the setup. Then build for the failures you can actually imagine surviving.",
+      "tag": "P",
+      "text": "So pick your tradeoffs deliberately. Ask what happens if a device dies, a backup is stolen, your house burns down, a company disappears, you forget something, or you are no longer around to explain the setup. Then build for the failures you can actually imagine surviving."
+    },
+    {
+      "id": "5e1b",
+      "markdown": "The math hands us astonishing raw material: twelve random words already name a space so vast that eight billion attackers guessing since the Big Bang would barely scratch it. Then mathematics hands the problem back. Can you keep the backup secret? Can you recover it? Can your family? Can one stolen object ruin you? Can one forgotten string? Do you actually understand what each secret does?",
+      "tag": "P",
+      "text": "The math hands us astonishing raw material: twelve random words already name a space so vast that eight billion attackers guessing since the Big Bang would barely scratch it. Then mathematics hands the problem back. Can you keep the backup secret? Can you recover it? Can your family? Can one stolen object ruin you? Can one forgotten string? Do you actually understand what each secret does?"
+    },
+    {
+      "id": "a084",
+      "markdown": "That is where Bitcoin security stops being cryptography and becomes engineering. And good engineering is rarely about maximizing one number. It is about designing a system whose failures you can survive.",
+      "tag": "P",
+      "text": "That is where Bitcoin security stops being cryptography and becomes engineering. And good engineering is rarely about maximizing one number. It is about designing a system whose failures you can survive."
+    },
+    {
+      "id": "bdd8",
+      "markdown": "Good self-custody is bend-don’t-break defense: the fire, the dead device, and your own forgetful future self will all get their yards, but hold the goal line every single time and the bitcoin stays yours. So study the film on your own setup, find the one play where disaster could score, and fix it. You don’t need to win a Super Bowl to pass on generational wealth. Bitcoin already plays the offense. Your only job is making sure nobody else ever scores.",
+      "tag": "P",
+      "text": "Good self-custody is bend-don’t-break defense: the fire, the dead device, and your own forgetful future self will all get their yards, but hold the goal line every single time and the bitcoin stays yours. So study the film on your own setup, find the one play where disaster could score, and fix it. You don’t need to win a Super Bowl to pass on generational wealth. Bitcoin already plays the offense. Your only job is making sure nobody else ever scores."
+    },
+    {
+      "id": "1b5a",
+      "markdown": "8/15/26",
+      "tag": "P",
+      "text": "8/15/26"
+    },
+    {
+      "id": "781a",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Atlas Bitcoined",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*YOEQBSHUBC5KPoh7djAnow.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*YOEQBSHUBC5KPoh7djAnow.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:43:35.166Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 117,
+    "capturedBlockCount": 118,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YOEQBSHUBC5KPoh7djAnow.png",
+      "file": "assets/63e900265a49e59e0e8e1a732977c20d3d4dd15015cd52633aae65f77294bbef.webp",
+      "sha256": "63e900265a49e59e0e8e1a732977c20d3d4dd15015cd52633aae65f77294bbef",
+      "bytes": 202772,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/aa1340af7855.html"
+}

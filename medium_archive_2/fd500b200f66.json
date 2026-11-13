@@ -1,0 +1,14 @@
+{
+  "id": "fd500b200f66",
+  "title": "Day 1409",
+  "createdAt": "2026-01-30 03:20:15",
+  "tags": [
+    "computers"
+  ],
+  "url": "https://chepenikconor.medium.com/day-1409-fd500b200f66",
+  "content": "# Day 1409\n\n![The time to upgrade the way we interact with machines is now. The UI will only get better from here](https://miro.medium.com/1*BQJ2qyuwTFdjZbeaEkVu2Q.png)\n\nThere's an enormous amount of alpha in meta-prompting.\n\nNot just writing prompts, but thinking about how you think with agents. Spitballing back and forth. Stress-testing ideas. Asking one model to critique another. Letting friction surface better questions instead of rushing to answers.\n\nThe risk, of course, is over-iteration. You can go back and forth so much that you stop actually reading the outputs. But the opposite risk is just as real. If you already know roughly what you're aiming for, it's easy to skim, catch the insight you needed, and immediately jump back into the chat box to refine the system. I don't think that is sloppiness. It's flow.\n\nAnd honestly, building this way is absurdly fun.\n\nI've been helping my father-in-law generate leads for his commercial real estate brokerage, and in the process I built him a CRM in a single day. It's not Salesforce and it's not trying to be. But it's solid. It tracks leads, stores research, and actually reflects how his deals move in the real world instead of how many CRMs pretend they do. What's wild is how close this already feels to something much bigger.\n\nSoon, you won't even need to meta-prompt. You'll talk to the system the way Tony Stark talks to Jarvis. \"Add this field.\" \"Rank these leads differently.\" \"That UI feels wrong.\" And the code will shift underneath you. Components, APIs, logic, all rewritten on the fly as intent, not instructions.\n\nWe're not there yet. But we're close enough that you can feel the shape of it. And once you do, it's hard not to smile and think: yeah, this is a pretty incredible time to be alive. I'm grateful!\n\n1/29/26\n\nConor Jay Chepenik",
+  "wordCount": 291,
+  "readingTime": 1.2981132075471695,
+  "claps": 0,
+  "voters": 0
+}

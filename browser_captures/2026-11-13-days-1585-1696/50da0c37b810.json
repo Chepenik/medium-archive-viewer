@@ -1,0 +1,76 @@
+{
+  "article": {
+    "content": "I have a family who loves me.\n\nI have wealth beyond my greatest dreams & I’m not just talking about capital.\n\nI have everything I could ever need inside me.\n\nGod is good.\n\n9/2/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-09-03T01:22:04Z",
+    "id": "50da0c37b810",
+    "tags": [
+      "Raise",
+      "Your",
+      "Frequency"
+    ],
+    "title": "Day 1625",
+    "url": "https://chepenikconor.medium.com/day-1625-50da0c37b810",
+    "wordCount": 37
+  },
+  "blocks": [
+    {
+      "id": "4738",
+      "markdown": "I have a family who loves me.",
+      "tag": "P",
+      "text": "I have a family who loves me."
+    },
+    {
+      "id": "ceb9",
+      "markdown": "I have wealth beyond my greatest dreams & I’m not just talking about capital.",
+      "tag": "P",
+      "text": "I have wealth beyond my greatest dreams & I’m not just talking about capital."
+    },
+    {
+      "id": "69d8",
+      "markdown": "I have everything I could ever need inside me.",
+      "tag": "P",
+      "text": "I have everything I could ever need inside me."
+    },
+    {
+      "id": "e55e",
+      "markdown": "God is good.",
+      "tag": "P",
+      "text": "God is good."
+    },
+    {
+      "id": "f7cf",
+      "markdown": "9/2/26",
+      "tag": "P",
+      "text": "9/2/26"
+    },
+    {
+      "id": "777d",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:42:11.642Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 6,
+    "capturedBlockCount": 6,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [],
+  "htmlFile": "pages/50da0c37b810.html"
+}

@@ -1,0 +1,98 @@
+{
+  "article": {
+    "content": "![https://x.com/0xCodila/status/2096255862629143034/video/1](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png)\n\n*[https://x.com/0xCodila/status/2096255862629143034/video/1](https://x.com/0xCodila/status/2096255862629143034/video/1)*\n\nI’ve been putting off watching this so I am going to watch it now. No more procrastinating I am going to learn how to leverage Grok bot to do more things.\n\nCheers!\n\n9/8/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-09-08T23:56:19Z",
+    "id": "3d6bb2b9bd1b",
+    "tags": [
+      "Lock In",
+      "Anon"
+    ],
+    "title": "Day 1631",
+    "url": "https://chepenikconor.medium.com/day-1631-3d6bb2b9bd1b",
+    "wordCount": 37
+  },
+  "blocks": [
+    {
+      "id": "93fa",
+      "markdown": "![https://x.com/0xCodila/status/2096255862629143034/video/1](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png)\n\n*[https://x.com/0xCodila/status/2096255862629143034/video/1](https://x.com/0xCodila/status/2096255862629143034/video/1)*",
+      "tag": "FIGURE",
+      "text": "https://x.com/0xCodila/status/2096255862629143034/video/1"
+    },
+    {
+      "id": "f518",
+      "markdown": "I’ve been putting off watching this so I am going to watch it now. No more procrastinating I am going to learn how to leverage Grok bot to do more things.",
+      "tag": "P",
+      "text": "I’ve been putting off watching this so I am going to watch it now. No more procrastinating I am going to learn how to leverage Grok bot to do more things."
+    },
+    {
+      "id": "4ba1",
+      "markdown": "Cheers!",
+      "tag": "P",
+      "text": "Cheers!"
+    },
+    {
+      "id": "4a40",
+      "markdown": "9/8/26",
+      "tag": "P",
+      "text": "9/8/26"
+    },
+    {
+      "id": "05e6",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "https://x.com/0xCodila/status/2096255862629143034/video/1",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*l_lAF8evStILW6RpmzKfYg.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*l_lAF8evStILW6RpmzKfYg.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:41:49.427Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 4,
+    "capturedBlockCount": 5,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*l_lAF8evStILW6RpmzKfYg.png",
+      "file": "assets/1e0cee08e54ea9c7cf530b0980b4d076ae0cdfd7c31f08ace3f332642b26680c.webp",
+      "sha256": "1e0cee08e54ea9c7cf530b0980b4d076ae0cdfd7c31f08ace3f332642b26680c",
+      "bytes": 80918,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/3d6bb2b9bd1b.html"
+}

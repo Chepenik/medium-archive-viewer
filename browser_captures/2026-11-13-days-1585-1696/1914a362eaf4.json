@@ -1,0 +1,99 @@
+{
+  "article": {
+    "content": "![Boom Manifested A Great Day!](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png)\n\n*Boom Manifested A Great Day!*\n\nThis morning, I wrote down my intentions for the day, put on some music, and locked in. I didn’t open the feeds or expose my brain to Big Algo until later. It turned out to be an incredible day.nThere’s something really nice about deciding what matters to you before the internet gets a vote. Give your own brain the first shift. Big Algo can clock in after lunch.\n\nAlso had an excellent date night. 2 espresso martinis always make things fun.\n\n7/29/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-07-30T01:21:31Z",
+    "id": "1914a362eaf4",
+    "tags": [
+      "Sup",
+      "With",
+      "It"
+    ],
+    "title": "Day 1590",
+    "url": "https://chepenikconor.medium.com/day-1590-1914a362eaf4",
+    "wordCount": 90
+  },
+  "blocks": [
+    {
+      "id": "456d",
+      "markdown": "![Boom Manifested A Great Day!](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png)\n\n*Boom Manifested A Great Day!*",
+      "tag": "FIGURE",
+      "text": "Boom Manifested A Great Day!"
+    },
+    {
+      "id": "e589",
+      "markdown": "This morning, I wrote down my intentions for the day, put on some music, and locked in. I didn’t open the feeds or expose my brain to Big Algo until later. It turned out to be an incredible day.nThere’s something really nice about deciding what matters to you before the internet gets a vote. Give your own brain the first shift. Big Algo can clock in after lunch.",
+      "tag": "P",
+      "text": "This morning, I wrote down my intentions for the day, put on some music, and locked in. I didn’t open the feeds or expose my brain to Big Algo until later. It turned out to be an incredible day.nThere’s something really nice about deciding what matters to you before the internet gets a vote. Give your own brain the first shift. Big Algo can clock in after lunch."
+    },
+    {
+      "id": "2d81",
+      "markdown": "Also had an excellent date night. 2 espresso martinis always make things fun.",
+      "tag": "P",
+      "text": "Also had an excellent date night. 2 espresso martinis always make things fun."
+    },
+    {
+      "id": "2fe1",
+      "markdown": "7/29/26",
+      "tag": "P",
+      "text": "7/29/26"
+    },
+    {
+      "id": "5342",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Boom Manifested A Great Day!",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*QioPE8bKixOfApUtUKp8lg.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*QioPE8bKixOfApUtUKp8lg.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:44:15.886Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 4,
+    "capturedBlockCount": 5,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*QioPE8bKixOfApUtUKp8lg.png",
+      "file": "assets/1859e43344f3a685c13a0f9417f8322eccf37265d7965014366878ece1b40267.webp",
+      "sha256": "1859e43344f3a685c13a0f9417f8322eccf37265d7965014366878ece1b40267",
+      "bytes": 36786,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/1914a362eaf4.html"
+}

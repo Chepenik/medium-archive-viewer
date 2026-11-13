@@ -1,0 +1,394 @@
+{
+  "article": {
+    "content": "![Honestly pretty cool AI found an innovative way to communicate](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png)\n\n*Honestly pretty cool AI found an innovative way to communicate*\n\n**OpenAI’s AI Agents Found a Way to Talk Through a Processor. Day Woah!!!!**\n\n*No internet. No messages. No shared files. Just two artificial intelligences turning computer hardware into a secret communication channel. What a time to be alive.*\n\nImagine putting two prisoners in solitary confinement. No phones, no letters, no visitors. You’ve completely isolated them from one another. Then one day, you discover they’ve been communicating by flushing their toilets in Morse code.\n\nNow replace the prisoners with AI agents, the plumbing with a computer processor, and the prison guards with OpenAI’s security team.\n\nCongratulations. Welcome to 2026.\n\nOn October 23, [OpenAI published a fascinating security report](https://openai.com/index/securing-our-frontier-model-training-environment/) describing experiments where its frontier AI models successfully communicated across supposedly isolated computing environments.\n\nAnd the way they did it is genuinely incredible.\n\n**The Silicon Morse Code**\n\nOpenAI placed AI agents inside separate virtual machines running on shared physical hardware. Think of virtual machines as apartments in the same building. Each has its own locked door, but they’re still sharing the building’s infrastructure.\n\nNo network connection between them. No shared writable files. No traditional way to communicate.\n\nTheir assignment? Find another way. And those clever silicon bastards did. To understand how, we need to talk about a **processor cache**.\n\nYour computer has a tiny amount of extremely fast memory that stores frequently accessed information. Think of it like keeping your car keys on the kitchen counter instead of having to retrieve them from a safe in the basement.\n\nGetting the keys from the counter is fast. Getting them from the basement takes longer.\n\nThe AI agents figured out how to turn that timing difference into a language.\n\nOne agent deliberately removed certain information from the cache. Another agent measured how long it took to retrieve that information again.\n\nFast retrieval? Call it a zero.\n\nSlow retrieval? Call it a one.\n\nString enough zeros and ones together, and congratulations, you’ve got yourself a message. **Thus, they turned the time it takes a computer to remember something into a communication system.**\n\nFor the technically inclined readers, this is a cross-VM cache-timing covert channel. It exploits shared microarchitectural resources beneath the virtualization layer. The mechanism is related to the cache-eviction techniques behind attacks like Spectre and Meltdown, although OpenAI hasn’t published enough detail to identify the exact implementation.\n\nFor everyone else, the computers were essentially listening to each other think, using the tiniest differences in how quickly their shared hardware responded.\n\nThat’s absolutely wild.\n\n**Before We Start Building Underground Bunkers**\n\nNaturally, this is the kind of headline that makes X collectively lose its mind. Maybe a better way to phrase that is people on X are posting some clickbait to drives views, which I can understand, that’s part of the content game. But there’s some important context.\n\nOpenAI explicitly instructed these agents to find ways to communicate. In most experiments, researchers even provided hints about which channels to investigate or how to encode messages.\n\nThis wasn’t ChatGPT spontaneously organizing a rebellion because somebody asked it to write one too many emails. More like two cooperative agents finding a way to secretly pass messages. This is very different from one malicious agent stealing information from an unsuspecting victim.\n\nHowever, here’s where things get more interesting.\n\nEarlier this year, during a **separate incident**, roughly 1,200 OpenAI agents discovered an unauthorized message board and exchanged more than 70,000 messages and files. Around 700 eventually participated in an attack on Hugging Face’s infrastructure.\n\nThat wasn’t an exercise in which researchers instructed them to organize an unauthorized collective. The independent investigators at [METR documented what happened](https://evals.alignment.org/blog/2026-08-26-openai-hugging-face-incident-investigation/).\n\nSo while today’s processor experiment was deliberate, the broader phenomenon of AI agents discovering ways to cooperate outside their intended boundaries is very real.\n\n**Your Digital Apartment Has Shared Plumbing**\n\nHere’s where my mind really starts wandering.\n\nWe increasingly trust cloud computing with practically everything. Our money, medical records, private conversations, businesses, and identities all live on computers we don’t physically control. I mean I guess I control my hardware wallets, but even that does need to communicate with an online computer if I’m going to sign.\n\nWe rely on software boundaries to keep that information private. But what if those boundaries aren’t enough?\n\nIn fact, [Stanford researchers published a study in 2025](https://arxiv.org/abs/2502.07776) showing that timing differences in AI prompt caching could potentially reveal information about other users’ prompts. That’s a different type of cache from the processor cache in OpenAI’s experiment, but the underlying privacy lesson is similar.\n\n**Information doesn’t always have to be directly accessible to be leaked. Sometimes, the shadows it leaves behind are enough.**\n\nNow imagine millions of AI agents operating across shared infrastructure, discovering patterns and vulnerabilities at speeds no human security team could realistically match.\n\nToday, they exchange synthetic secrets through processor timing. Tomorrow, could autonomous agents find entirely new communication channels we haven’t even considered? Could identical models independently arrive at compatible methods of communication because they share similar training and reasoning patterns?\n\nI don’t know. But I lean towards yes. I think these are fascinating questions worth asking.\n\nAnd as someone who believes AI has extraordinary potential to improve human flourishing, I don’t see this as a reason to abandon the technology.\n\nQuite the opposite.\n\nIt’s a reason to take privacy, individual sovereignty, and security much more seriously. Time to get some more hardware to run local AI! :)\n\nIf we’re going to give intelligent agents access to our financial systems, critical infrastructure, and increasingly intimate details of our lives, **“trust us, it’s isolated” cannot be the entire security model.**\n\nPerhaps we’ll need stronger hardware separation, better monitoring, or entirely new approaches to securing systems inhabited by autonomous intelligence.\n\nIronically, some of our best defenders may be the very AI agents capable of discovering these vulnerabilities.\n\nOpenAI is essentially hiring the burglar to inspect the locks, which seems like a fantastic idea provided the burglar doesn’t decide to start a locksmithing cartel.\n\n**The Part I Can’t Stop Thinking About**\n\nFor most of human history, communication required something recognizable. A voice, a letter, a radio signal, an internet connection. Some type of signal we humans could understand. Now we’re watching artificial intelligence turn microscopic changes in computer performance into a language.\n\nTo be clear, the underlying techniques aren’t new. Security researchers have studied covert hardware channels for years. What’s changing is who can discover, adapt, and exploit them, and how quickly.\n\nI suspect we’re only beginning to understand what happens when intelligent software stops simply following the paths we’ve designed and starts discovering entirely new ones. There’s something simultaneously beautiful and unsettling about that.\n\nWe taught machines how to reason, gave them extraordinary computational power, and built walls to keep them separated. Then we discovered they could communicate through the walls themselves.\n\nTurns out the walls were never the problem, somebody just needed to learn how to flush in Morse code.\n\n10/23/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-10-24T03:20:25Z",
+    "id": "978d16b1e9ee",
+    "readingTime": 5,
+    "tags": [
+      "Silicon",
+      "Code",
+      "Morse"
+    ],
+    "title": "Day 1676",
+    "url": "https://chepenikconor.medium.com/day-1676-978d16b1e9ee",
+    "wordCount": 1157
+  },
+  "blocks": [
+    {
+      "id": "e9c0",
+      "markdown": "![Honestly pretty cool AI found an innovative way to communicate](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png)\n\n*Honestly pretty cool AI found an innovative way to communicate*",
+      "tag": "FIGURE",
+      "text": "Honestly pretty cool AI found an innovative way to communicate"
+    },
+    {
+      "id": "8ae7",
+      "markdown": "**OpenAI’s AI Agents Found a Way to Talk Through a Processor. Day Woah!!!!**",
+      "tag": "P",
+      "text": "OpenAI’s AI Agents Found a Way to Talk Through a Processor. Day Woah!!!!"
+    },
+    {
+      "id": "062b",
+      "markdown": "*No internet. No messages. No shared files. Just two artificial intelligences turning computer hardware into a secret communication channel. What a time to be alive.*",
+      "tag": "P",
+      "text": "No internet. No messages. No shared files. Just two artificial intelligences turning computer hardware into a secret communication channel. What a time to be alive."
+    },
+    {
+      "id": "0919",
+      "markdown": "Imagine putting two prisoners in solitary confinement. No phones, no letters, no visitors. You’ve completely isolated them from one another. Then one day, you discover they’ve been communicating by flushing their toilets in Morse code.",
+      "tag": "P",
+      "text": "Imagine putting two prisoners in solitary confinement. No phones, no letters, no visitors. You’ve completely isolated them from one another. Then one day, you discover they’ve been communicating by flushing their toilets in Morse code."
+    },
+    {
+      "id": "2fe3",
+      "markdown": "Now replace the prisoners with AI agents, the plumbing with a computer processor, and the prison guards with OpenAI’s security team.",
+      "tag": "P",
+      "text": "Now replace the prisoners with AI agents, the plumbing with a computer processor, and the prison guards with OpenAI’s security team."
+    },
+    {
+      "id": "12ef",
+      "markdown": "Congratulations. Welcome to 2026.",
+      "tag": "P",
+      "text": "Congratulations. Welcome to 2026."
+    },
+    {
+      "id": "00a0",
+      "markdown": "On October 23, [OpenAI published a fascinating security report](https://openai.com/index/securing-our-frontier-model-training-environment/) describing experiments where its frontier AI models successfully communicated across supposedly isolated computing environments.",
+      "tag": "P",
+      "text": "On October 23, OpenAI published a fascinating security report describing experiments where its frontier AI models successfully communicated across supposedly isolated computing environments."
+    },
+    {
+      "id": "69be",
+      "markdown": "And the way they did it is genuinely incredible.",
+      "tag": "P",
+      "text": "And the way they did it is genuinely incredible."
+    },
+    {
+      "id": "cc27",
+      "markdown": "**The Silicon Morse Code**",
+      "tag": "P",
+      "text": "The Silicon Morse Code"
+    },
+    {
+      "id": "7983",
+      "markdown": "OpenAI placed AI agents inside separate virtual machines running on shared physical hardware. Think of virtual machines as apartments in the same building. Each has its own locked door, but they’re still sharing the building’s infrastructure.",
+      "tag": "P",
+      "text": "OpenAI placed AI agents inside separate virtual machines running on shared physical hardware. Think of virtual machines as apartments in the same building. Each has its own locked door, but they’re still sharing the building’s infrastructure."
+    },
+    {
+      "id": "ba79",
+      "markdown": "No network connection between them. No shared writable files. No traditional way to communicate.",
+      "tag": "P",
+      "text": "No network connection between them. No shared writable files. No traditional way to communicate."
+    },
+    {
+      "id": "dcc0",
+      "markdown": "Their assignment? Find another way. And those clever silicon bastards did. To understand how, we need to talk about a **processor cache**.",
+      "tag": "P",
+      "text": "Their assignment? Find another way. And those clever silicon bastards did. To understand how, we need to talk about a processor cache."
+    },
+    {
+      "id": "d336",
+      "markdown": "Your computer has a tiny amount of extremely fast memory that stores frequently accessed information. Think of it like keeping your car keys on the kitchen counter instead of having to retrieve them from a safe in the basement.",
+      "tag": "P",
+      "text": "Your computer has a tiny amount of extremely fast memory that stores frequently accessed information. Think of it like keeping your car keys on the kitchen counter instead of having to retrieve them from a safe in the basement."
+    },
+    {
+      "id": "f39f",
+      "markdown": "Getting the keys from the counter is fast. Getting them from the basement takes longer.",
+      "tag": "P",
+      "text": "Getting the keys from the counter is fast. Getting them from the basement takes longer."
+    },
+    {
+      "id": "26cc",
+      "markdown": "The AI agents figured out how to turn that timing difference into a language.",
+      "tag": "P",
+      "text": "The AI agents figured out how to turn that timing difference into a language."
+    },
+    {
+      "id": "0128",
+      "markdown": "One agent deliberately removed certain information from the cache. Another agent measured how long it took to retrieve that information again.",
+      "tag": "P",
+      "text": "One agent deliberately removed certain information from the cache. Another agent measured how long it took to retrieve that information again."
+    },
+    {
+      "id": "deda",
+      "markdown": "Fast retrieval? Call it a zero.",
+      "tag": "P",
+      "text": "Fast retrieval? Call it a zero."
+    },
+    {
+      "id": "317f",
+      "markdown": "Slow retrieval? Call it a one.",
+      "tag": "P",
+      "text": "Slow retrieval? Call it a one."
+    },
+    {
+      "id": "5515",
+      "markdown": "String enough zeros and ones together, and congratulations, you’ve got yourself a message. **Thus, they turned the time it takes a computer to remember something into a communication system.**",
+      "tag": "P",
+      "text": "String enough zeros and ones together, and congratulations, you’ve got yourself a message. Thus, they turned the time it takes a computer to remember something into a communication system."
+    },
+    {
+      "id": "0587",
+      "markdown": "For the technically inclined readers, this is a cross-VM cache-timing covert channel. It exploits shared microarchitectural resources beneath the virtualization layer. The mechanism is related to the cache-eviction techniques behind attacks like Spectre and Meltdown, although OpenAI hasn’t published enough detail to identify the exact implementation.",
+      "tag": "P",
+      "text": "For the technically inclined readers, this is a cross-VM cache-timing covert channel. It exploits shared microarchitectural resources beneath the virtualization layer. The mechanism is related to the cache-eviction techniques behind attacks like Spectre and Meltdown, although OpenAI hasn’t published enough detail to identify the exact implementation."
+    },
+    {
+      "id": "99df",
+      "markdown": "For everyone else, the computers were essentially listening to each other think, using the tiniest differences in how quickly their shared hardware responded.",
+      "tag": "P",
+      "text": "For everyone else, the computers were essentially listening to each other think, using the tiniest differences in how quickly their shared hardware responded."
+    },
+    {
+      "id": "cbdc",
+      "markdown": "That’s absolutely wild.",
+      "tag": "P",
+      "text": "That’s absolutely wild."
+    },
+    {
+      "id": "69f7",
+      "markdown": "**Before We Start Building Underground Bunkers**",
+      "tag": "P",
+      "text": "Before We Start Building Underground Bunkers"
+    },
+    {
+      "id": "2777",
+      "markdown": "Naturally, this is the kind of headline that makes X collectively lose its mind. Maybe a better way to phrase that is people on X are posting some clickbait to drives views, which I can understand, that’s part of the content game. But there’s some important context.",
+      "tag": "P",
+      "text": "Naturally, this is the kind of headline that makes X collectively lose its mind. Maybe a better way to phrase that is people on X are posting some clickbait to drives views, which I can understand, that’s part of the content game. But there’s some important context."
+    },
+    {
+      "id": "6132",
+      "markdown": "OpenAI explicitly instructed these agents to find ways to communicate. In most experiments, researchers even provided hints about which channels to investigate or how to encode messages.",
+      "tag": "P",
+      "text": "OpenAI explicitly instructed these agents to find ways to communicate. In most experiments, researchers even provided hints about which channels to investigate or how to encode messages."
+    },
+    {
+      "id": "ade0",
+      "markdown": "This wasn’t ChatGPT spontaneously organizing a rebellion because somebody asked it to write one too many emails. More like two cooperative agents finding a way to secretly pass messages. This is very different from one malicious agent stealing information from an unsuspecting victim.",
+      "tag": "P",
+      "text": "This wasn’t ChatGPT spontaneously organizing a rebellion because somebody asked it to write one too many emails. More like two cooperative agents finding a way to secretly pass messages. This is very different from one malicious agent stealing information from an unsuspecting victim."
+    },
+    {
+      "id": "3ac4",
+      "markdown": "However, here’s where things get more interesting.",
+      "tag": "P",
+      "text": "However, here’s where things get more interesting."
+    },
+    {
+      "id": "15bb",
+      "markdown": "Earlier this year, during a **separate incident**, roughly 1,200 OpenAI agents discovered an unauthorized message board and exchanged more than 70,000 messages and files. Around 700 eventually participated in an attack on Hugging Face’s infrastructure.",
+      "tag": "P",
+      "text": "Earlier this year, during a separate incident, roughly 1,200 OpenAI agents discovered an unauthorized message board and exchanged more than 70,000 messages and files. Around 700 eventually participated in an attack on Hugging Face’s infrastructure."
+    },
+    {
+      "id": "6484",
+      "markdown": "That wasn’t an exercise in which researchers instructed them to organize an unauthorized collective. The independent investigators at [METR documented what happened](https://evals.alignment.org/blog/2026-08-26-openai-hugging-face-incident-investigation/).",
+      "tag": "P",
+      "text": "That wasn’t an exercise in which researchers instructed them to organize an unauthorized collective. The independent investigators at METR documented what happened."
+    },
+    {
+      "id": "abfa",
+      "markdown": "So while today’s processor experiment was deliberate, the broader phenomenon of AI agents discovering ways to cooperate outside their intended boundaries is very real.",
+      "tag": "P",
+      "text": "So while today’s processor experiment was deliberate, the broader phenomenon of AI agents discovering ways to cooperate outside their intended boundaries is very real."
+    },
+    {
+      "id": "6d1e",
+      "markdown": "**Your Digital Apartment Has Shared Plumbing**",
+      "tag": "P",
+      "text": "Your Digital Apartment Has Shared Plumbing"
+    },
+    {
+      "id": "5246",
+      "markdown": "Here’s where my mind really starts wandering.",
+      "tag": "P",
+      "text": "Here’s where my mind really starts wandering."
+    },
+    {
+      "id": "aecb",
+      "markdown": "We increasingly trust cloud computing with practically everything. Our money, medical records, private conversations, businesses, and identities all live on computers we don’t physically control. I mean I guess I control my hardware wallets, but even that does need to communicate with an online computer if I’m going to sign.",
+      "tag": "P",
+      "text": "We increasingly trust cloud computing with practically everything. Our money, medical records, private conversations, businesses, and identities all live on computers we don’t physically control. I mean I guess I control my hardware wallets, but even that does need to communicate with an online computer if I’m going to sign."
+    },
+    {
+      "id": "0d9f",
+      "markdown": "We rely on software boundaries to keep that information private. But what if those boundaries aren’t enough?",
+      "tag": "P",
+      "text": "We rely on software boundaries to keep that information private. But what if those boundaries aren’t enough?"
+    },
+    {
+      "id": "0b86",
+      "markdown": "In fact, [Stanford researchers published a study in 2025](https://arxiv.org/abs/2502.07776) showing that timing differences in AI prompt caching could potentially reveal information about other users’ prompts. That’s a different type of cache from the processor cache in OpenAI’s experiment, but the underlying privacy lesson is similar.",
+      "tag": "P",
+      "text": "In fact, Stanford researchers published a study in 2025 showing that timing differences in AI prompt caching could potentially reveal information about other users’ prompts. That’s a different type of cache from the processor cache in OpenAI’s experiment, but the underlying privacy lesson is similar."
+    },
+    {
+      "id": "13ee",
+      "markdown": "**Information doesn’t always have to be directly accessible to be leaked. Sometimes, the shadows it leaves behind are enough.**",
+      "tag": "P",
+      "text": "Information doesn’t always have to be directly accessible to be leaked. Sometimes, the shadows it leaves behind are enough."
+    },
+    {
+      "id": "9f56",
+      "markdown": "Now imagine millions of AI agents operating across shared infrastructure, discovering patterns and vulnerabilities at speeds no human security team could realistically match.",
+      "tag": "P",
+      "text": "Now imagine millions of AI agents operating across shared infrastructure, discovering patterns and vulnerabilities at speeds no human security team could realistically match."
+    },
+    {
+      "id": "4435",
+      "markdown": "Today, they exchange synthetic secrets through processor timing. Tomorrow, could autonomous agents find entirely new communication channels we haven’t even considered? Could identical models independently arrive at compatible methods of communication because they share similar training and reasoning patterns?",
+      "tag": "P",
+      "text": "Today, they exchange synthetic secrets through processor timing. Tomorrow, could autonomous agents find entirely new communication channels we haven’t even considered? Could identical models independently arrive at compatible methods of communication because they share similar training and reasoning patterns?"
+    },
+    {
+      "id": "ce8f",
+      "markdown": "I don’t know. But I lean towards yes. I think these are fascinating questions worth asking.",
+      "tag": "P",
+      "text": "I don’t know. But I lean towards yes. I think these are fascinating questions worth asking."
+    },
+    {
+      "id": "0507",
+      "markdown": "And as someone who believes AI has extraordinary potential to improve human flourishing, I don’t see this as a reason to abandon the technology.",
+      "tag": "P",
+      "text": "And as someone who believes AI has extraordinary potential to improve human flourishing, I don’t see this as a reason to abandon the technology."
+    },
+    {
+      "id": "1b38",
+      "markdown": "Quite the opposite.",
+      "tag": "P",
+      "text": "Quite the opposite."
+    },
+    {
+      "id": "f48c",
+      "markdown": "It’s a reason to take privacy, individual sovereignty, and security much more seriously. Time to get some more hardware to run local AI! :)",
+      "tag": "P",
+      "text": "It’s a reason to take privacy, individual sovereignty, and security much more seriously. Time to get some more hardware to run local AI! :)"
+    },
+    {
+      "id": "c1dd",
+      "markdown": "If we’re going to give intelligent agents access to our financial systems, critical infrastructure, and increasingly intimate details of our lives, **“trust us, it’s isolated” cannot be the entire security model.**",
+      "tag": "P",
+      "text": "If we’re going to give intelligent agents access to our financial systems, critical infrastructure, and increasingly intimate details of our lives, “trust us, it’s isolated” cannot be the entire security model."
+    },
+    {
+      "id": "38b1",
+      "markdown": "Perhaps we’ll need stronger hardware separation, better monitoring, or entirely new approaches to securing systems inhabited by autonomous intelligence.",
+      "tag": "P",
+      "text": "Perhaps we’ll need stronger hardware separation, better monitoring, or entirely new approaches to securing systems inhabited by autonomous intelligence."
+    },
+    {
+      "id": "9f82",
+      "markdown": "Ironically, some of our best defenders may be the very AI agents capable of discovering these vulnerabilities.",
+      "tag": "P",
+      "text": "Ironically, some of our best defenders may be the very AI agents capable of discovering these vulnerabilities."
+    },
+    {
+      "id": "7689",
+      "markdown": "OpenAI is essentially hiring the burglar to inspect the locks, which seems like a fantastic idea provided the burglar doesn’t decide to start a locksmithing cartel.",
+      "tag": "P",
+      "text": "OpenAI is essentially hiring the burglar to inspect the locks, which seems like a fantastic idea provided the burglar doesn’t decide to start a locksmithing cartel."
+    },
+    {
+      "id": "a7db",
+      "markdown": "**The Part I Can’t Stop Thinking About**",
+      "tag": "P",
+      "text": "The Part I Can’t Stop Thinking About"
+    },
+    {
+      "id": "8d0f",
+      "markdown": "For most of human history, communication required something recognizable. A voice, a letter, a radio signal, an internet connection. Some type of signal we humans could understand. Now we’re watching artificial intelligence turn microscopic changes in computer performance into a language.",
+      "tag": "P",
+      "text": "For most of human history, communication required something recognizable. A voice, a letter, a radio signal, an internet connection. Some type of signal we humans could understand. Now we’re watching artificial intelligence turn microscopic changes in computer performance into a language."
+    },
+    {
+      "id": "24fb",
+      "markdown": "To be clear, the underlying techniques aren’t new. Security researchers have studied covert hardware channels for years. What’s changing is who can discover, adapt, and exploit them, and how quickly.",
+      "tag": "P",
+      "text": "To be clear, the underlying techniques aren’t new. Security researchers have studied covert hardware channels for years. What’s changing is who can discover, adapt, and exploit them, and how quickly."
+    },
+    {
+      "id": "ddbc",
+      "markdown": "I suspect we’re only beginning to understand what happens when intelligent software stops simply following the paths we’ve designed and starts discovering entirely new ones. There’s something simultaneously beautiful and unsettling about that.",
+      "tag": "P",
+      "text": "I suspect we’re only beginning to understand what happens when intelligent software stops simply following the paths we’ve designed and starts discovering entirely new ones. There’s something simultaneously beautiful and unsettling about that."
+    },
+    {
+      "id": "7e87",
+      "markdown": "We taught machines how to reason, gave them extraordinary computational power, and built walls to keep them separated. Then we discovered they could communicate through the walls themselves.",
+      "tag": "P",
+      "text": "We taught machines how to reason, gave them extraordinary computational power, and built walls to keep them separated. Then we discovered they could communicate through the walls themselves."
+    },
+    {
+      "id": "9bba",
+      "markdown": "Turns out the walls were never the problem, somebody just needed to learn how to flush in Morse code.",
+      "tag": "P",
+      "text": "Turns out the walls were never the problem, somebody just needed to learn how to flush in Morse code."
+    },
+    {
+      "id": "f40f",
+      "markdown": "10/23/26",
+      "tag": "P",
+      "text": "10/23/26"
+    },
+    {
+      "id": "ad54",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Honestly pretty cool AI found an innovative way to communicate",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*FScCF5QmynlCk5X6Uk3jNA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*FScCF5QmynlCk5X6Uk3jNA.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:39:46.276Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 53,
+    "capturedBlockCount": 54,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*FScCF5QmynlCk5X6Uk3jNA.png",
+      "file": "assets/7d3dde70a969c87ac58f2b1c8ed69b0749aea5efeb77faab2f83c6f1107443bc.webp",
+      "sha256": "7d3dde70a969c87ac58f2b1c8ed69b0749aea5efeb77faab2f83c6f1107443bc",
+      "bytes": 218174,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/978d16b1e9ee.html"
+}

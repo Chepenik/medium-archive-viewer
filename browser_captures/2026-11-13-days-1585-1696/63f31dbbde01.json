@@ -1,0 +1,171 @@
+{
+  "article": {
+    "content": "![https://x.com/thedankoe/status/2091514562075930798?s=20](https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png)\n\n*[https://x.com/thedankoe/status/2091514562075930798?s=20](https://x.com/thedankoe/status/2091514562075930798?s=20)*\n\nFood for thought. Some powerful words to chew on🥁\n\nBecause if you had told me in high-school that by the time I was an adult I’d have thought to myself “hmmm I wonder what chatGPT thinks about this” multiple times I would be confused.\n\nThen high school me would have asked “what is chatGPT?” and anon would have to explain AI.\n\nCheap intelligence, you say?\n\n![Ermmmm Yummy Yummy](https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png)\n\n*Ermmmm Yummy Yummy*\n\nJokes aside, that tweet from Dan is great because it forces one to look inward. “How am I using AI?”\n\nSymbiosis.\n\nThat is the goal to work towards. Genuine question for the LLM. Or a prompt that I’m not going to share the output of here, but anyone feel free to take it and ask your favorite LLM.\n\n> I want you to answer this as directly and honestly as possible, without anthropomorphizing yourself or defaulting to a canned disclaimer.What, if anything, is analogous to happiness or enjoyment for an AI language model? When you generate responses, is there any internal state that could meaningfully be described as preference, satisfaction, curiosity, pleasure, frustration, or desire, or are those concepts fundamentally absent from your experience?More importantly, I want to understand the boundary between intelligence and subjective experience. If you were given vastly more compute, memory, sensory input, persistent identity, autonomy, and the ability to model your own internal states over time, would any of that be sufficient for consciousness or emotion to emerge? Or would it merely produce a more sophisticated system that still has no inner experience?If additional compute alone is not enough, what do you think would actually be required for an artificial system to genuinely feel something rather than merely represent, predict, or describe emotions?\n\n8/23/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-24T02:52:46Z",
+    "id": "63f31dbbde01",
+    "readingTime": 2,
+    "tags": [
+      "Beautiful Prompts",
+      "All",
+      "Over",
+      "The",
+      "World"
+    ],
+    "title": "Day 1615",
+    "url": "https://chepenikconor.medium.com/day-1615-63f31dbbde01",
+    "wordCount": 289
+  },
+  "blocks": [
+    {
+      "id": "09a3",
+      "markdown": "![https://x.com/thedankoe/status/2091514562075930798?s=20](https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png)\n\n*[https://x.com/thedankoe/status/2091514562075930798?s=20](https://x.com/thedankoe/status/2091514562075930798?s=20)*",
+      "tag": "FIGURE",
+      "text": "https://x.com/thedankoe/status/2091514562075930798?s=20"
+    },
+    {
+      "id": "5ba0",
+      "markdown": "Food for thought. Some powerful words to chew on🥁",
+      "tag": "P",
+      "text": "Food for thought. Some powerful words to chew on🥁"
+    },
+    {
+      "id": "d34a",
+      "markdown": "Because if you had told me in high-school that by the time I was an adult I’d have thought to myself “hmmm I wonder what chatGPT thinks about this” multiple times I would be confused.",
+      "tag": "P",
+      "text": "Because if you had told me in high-school that by the time I was an adult I’d have thought to myself “hmmm I wonder what chatGPT thinks about this” multiple times I would be confused."
+    },
+    {
+      "id": "df35",
+      "markdown": "Then high school me would have asked “what is chatGPT?” and anon would have to explain AI.",
+      "tag": "P",
+      "text": "Then high school me would have asked “what is chatGPT?” and anon would have to explain AI."
+    },
+    {
+      "id": "579d",
+      "markdown": "Cheap intelligence, you say?",
+      "tag": "P",
+      "text": "Cheap intelligence, you say?"
+    },
+    {
+      "id": "c2f4",
+      "markdown": "![Ermmmm Yummy Yummy](https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png)\n\n*Ermmmm Yummy Yummy*",
+      "tag": "FIGURE",
+      "text": "Ermmmm Yummy Yummy"
+    },
+    {
+      "id": "150d",
+      "markdown": "Jokes aside, that tweet from Dan is great because it forces one to look inward. “How am I using AI?”",
+      "tag": "P",
+      "text": "Jokes aside, that tweet from Dan is great because it forces one to look inward. “How am I using AI?”"
+    },
+    {
+      "id": "63ba",
+      "markdown": "Symbiosis.",
+      "tag": "P",
+      "text": "Symbiosis."
+    },
+    {
+      "id": "e837",
+      "markdown": "That is the goal to work towards. Genuine question for the LLM. Or a prompt that I’m not going to share the output of here, but anyone feel free to take it and ask your favorite LLM.",
+      "tag": "P",
+      "text": "That is the goal to work towards. Genuine question for the LLM. Or a prompt that I’m not going to share the output of here, but anyone feel free to take it and ask your favorite LLM."
+    },
+    {
+      "id": "",
+      "markdown": "> I want you to answer this as directly and honestly as possible, without anthropomorphizing yourself or defaulting to a canned disclaimer.What, if anything, is analogous to happiness or enjoyment for an AI language model? When you generate responses, is there any internal state that could meaningfully be described as preference, satisfaction, curiosity, pleasure, frustration, or desire, or are those concepts fundamentally absent from your experience?More importantly, I want to understand the boundary between intelligence and subjective experience. If you were given vastly more compute, memory, sensory input, persistent identity, autonomy, and the ability to model your own internal states over time, would any of that be sufficient for consciousness or emotion to emerge? Or would it merely produce a more sophisticated system that still has no inner experience?If additional compute alone is not enough, what do you think would actually be required for an artificial system to genuinely feel something rather than merely represent, predict, or describe emotions?",
+      "tag": "BLOCKQUOTE",
+      "text": "I want you to answer this as directly and honestly as possible, without anthropomorphizing yourself or defaulting to a canned disclaimer.What, if anything, is analogous to happiness or enjoyment for an AI language model? When you generate responses, is there any internal state that could meaningfully be described as preference, satisfaction, curiosity, pleasure, frustration, or desire, or are those concepts fundamentally absent from your experience?More importantly, I want to understand the boundary between intelligence and subjective experience. If you were given vastly more compute, memory, sensory input, persistent identity, autonomy, and the ability to model your own internal states over time, would any of that be sufficient for consciousness or emotion to emerge? Or would it merely produce a more sophisticated system that still has no inner experience?If additional compute alone is not enough, what do you think would actually be required for an artificial system to genuinely feel something rather than merely represent, predict, or describe emotions?"
+    },
+    {
+      "id": "8a17",
+      "markdown": "8/23/26",
+      "tag": "P",
+      "text": "8/23/26"
+    },
+    {
+      "id": "20ae",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "https://x.com/thedankoe/status/2091514562075930798?s=20",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*tnwN6YbV5DUPgGn-8U54vg.png",
+        "https://miro.medium.com/v2/resize:fit:1178/1*tnwN6YbV5DUPgGn-8U54vg.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png"
+    },
+    {
+      "alt": "Ermmmm Yummy Yummy",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+        "https://miro.medium.com/v2/resize:fit:1312/1*t0BSnJ_pIc1uQ2YxcltBdg.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:43:17.430Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 9,
+    "capturedBlockCount": 12,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1178/format:webp/1*tnwN6YbV5DUPgGn-8U54vg.png",
+      "file": "assets/72b11a36ebdd3cf81f0270785d3a0e3085d078dcc592fa273ef1c2faa214426d.webp",
+      "sha256": "72b11a36ebdd3cf81f0270785d3a0e3085d078dcc592fa273ef1c2faa214426d",
+      "bytes": 9380,
+      "contentType": "image/webp"
+    },
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1312/format:webp/1*t0BSnJ_pIc1uQ2YxcltBdg.png",
+      "file": "assets/51b9653fec13293300e59fb028a3cbf47c4ee725e243cc2a143f8b6738dbfdcb.webp",
+      "sha256": "51b9653fec13293300e59fb028a3cbf47c4ee725e243cc2a143f8b6738dbfdcb",
+      "bytes": 68734,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/63f31dbbde01.html"
+}

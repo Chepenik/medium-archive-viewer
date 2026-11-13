@@ -1,0 +1,60 @@
+{
+  "article": {
+    "content": "Get Behind Me Satan. You already lost & Christ is King.\n\n10/13/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-10-14T01:23:44Z",
+    "id": "961d0f60c80c",
+    "tags": [
+      "There",
+      "Is",
+      "Power",
+      "In",
+      "Numbers"
+    ],
+    "title": "Day 1666",
+    "url": "https://chepenikconor.medium.com/day-1666-961d0f60c80c",
+    "wordCount": 15
+  },
+  "blocks": [
+    {
+      "id": "cbdd",
+      "markdown": "Get Behind Me Satan. You already lost & Christ is King.",
+      "tag": "P",
+      "text": "Get Behind Me Satan. You already lost & Christ is King."
+    },
+    {
+      "id": "9c1e",
+      "markdown": "10/13/26",
+      "tag": "P",
+      "text": "10/13/26"
+    },
+    {
+      "id": "8283",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:40:17.913Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 3,
+    "capturedBlockCount": 3,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [],
+  "htmlFile": "pages/961d0f60c80c.html"
+}

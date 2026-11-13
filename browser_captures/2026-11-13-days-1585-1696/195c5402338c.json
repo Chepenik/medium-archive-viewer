@@ -1,0 +1,848 @@
+{
+  "article": {
+    "content": "![Binmucker in paradise](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png)\n\n*Binmucker in paradise*\n\n**Cursive Was My First Cipher**\n\n*How a second-grade handwriting lesson led me down a cryptography rabbit hole on a Thursday night in October.*\n\nTonight, an AI agent told me something that stuck: **“LLMs are switches.”**\n\nI had asked it for a TL;DR of an article, and somewhere in its explanation, it described large language models as switches. Give them instructions, point them in a direction, and watch what happens.\n\nI liked that analogy. The more I thought about it, the more I realized how much of learning comes down to finding the right mental switch. Sometimes an idea that seemed impossibly complicated becomes almost obvious once somebody explains it in a language your brain already understands.\n\nWhich brings me to cursive handwriting, cryptography, Bitcoin, and a rather unexpected appreciation for my second-grade teacher.\n\nBear with me.\n\n**My First Brush With Cryptography Was in Second Grade**\n\nI came across a post today about somebody struggling to read Angelina Jolie’s cursive handwriting. My immediate thought was that I learned cursive in second grade, and to this day, I actually find it easier to write that way.\n\nSpeaking from experience, a surprising number of people can’t read it.\n\nThat got me thinking. Cursive is almost like a primitive form of cryptography. The underlying information hasn’t changed. It’s still English, with the same letters, words, and sentences. But change how those letters are represented, and suddenly something perfectly legible to one person looks like ancient hieroglyphics to another.\n\nNow, before a cryptographer comes after me, I understand that cursive isn’t actually encryption. There’s no secret key, no mathematical security, and certainly nothing stopping a sufficiently motivated person from figuring it out.\n\nBut as an analogy for how information can be represented differently depending on what the reader knows, I think it works beautifully.\n\nWe encounter little versions of this everywhere. Inside jokes that make absolutely no sense to outsiders. Nicknames whose origins have been lost to history. Family shorthand that sounds like complete nonsense to anyone who wasn’t there when it originated.\n\nThe information is sitting right in front of you. Whether you understand it depends on what you already know.\n\nAnd that was enough to send me down the rabbit hole.\n\nOne thing I’ve been appreciating more as I get older is just how much easier learning becomes when you find an analogy that connects something unfamiliar to something you already understand.\n\nMath, in particular, can feel painfully stale when you approach it cold. Symbols, formulas, proofs, definitions. Your eyes glaze over before you’ve even figured out why you should care.\n\nBut give me a good analogy first? Now we’re talking.\n\nIt’s like getting a little dopamine hit before climbing onto the treadmill. Once you understand why something is interesting, you’re much more willing to put in the work required to understand how it actually works.\n\nSo tonight, I asked AI for some fascinating facts about cryptography.\n\nThree stood out.\n\n**1. Proving You Know Something Without Revealing What You Know**\n\nThis one genuinely blows my mind. Imagine being able to prove you know a secret without ever telling anyone what that secret is.\n\nThat is the central idea behind a **zero-knowledge proof**.\n\nThe classic analogy involves something called the Ali Baba cave.\n\nImagine a circular cave with two paths, one going left and one going right. Deep inside, the paths connect through a magical locked door that opens only when someone speaks a secret password.\n\nYou tell me you know the password. Naturally, I’m skeptical.\n\nBut instead of asking you to reveal it, we play a game.\n\nYou enter the cave while I remain outside, unable to see which path you’ve chosen. Then I walk to the entrance and randomly shout which side I want you to emerge from.\n\nIf you know the password, no problem. You can open the secret door and move between the two paths, emerging from whichever side I request.\n\nBut if you’re bluffing, you’re stuck wherever you originally went. You’ll have a 50% chance of choosing correctly.\n\nWe repeat the experiment.\n\nAnd repeat it again.\n\nAfter twenty successful rounds, the probability of someone without the password passing every challenge by pure luck is approximately one in a million.\n\nAt that point, I’m pretty convinced you know the password.\n\n**And I still have absolutely no idea what it is.**\n\nHow cool is that?\n\nAnother analogy I love involves *Where’s Waldo?*\n\nImagine I challenge you to find Waldo in one of those absurdly crowded illustrations. You find him, but you don’t want to reveal where he is on the page.\n\nSo you take a massive sheet of paper, cut a tiny hole in it, and position that hole directly over Waldo’s face. I can see that you’ve found him. But because the surrounding page is completely covered, I can’t tell where he was hiding.\n\nYou’ve demonstrated knowledge without giving away the information you wanted to protect. The Waldo example isn’t a complete cryptographic protocol, but it captures the underlying intuition.\n\nAnd think about the implications. We live in a world where proving something about yourself often means surrendering far more information than necessary. Want to prove you’re old enough to enter a bar? Show somebody an ID containing your name, birthday, address, and potentially other personal information.\n\nWant to prove you have sufficient funds for a transaction? Depending on the system, you might have to reveal far more about your finances than the other party actually needs to know.\n\nBut what if you could prove you’re over 21 without revealing your birthday?\n\nWhat if you could demonstrate that you control sufficient funds without exposing your entire financial history?\n\nThis is where the mathematics becomes genuinely exciting. With the right cryptographic protocols and credentials, statements like these can be verified while revealing remarkably little about the underlying private information.\n\nOf course, the details matter. Not every zero-knowledge system provides the same privacy guarantees, and the technology doesn’t automatically eliminate every possible information leak.\n\nBut the underlying principle is powerful.\n\n**You shouldn’t have to surrender everything you know simply to prove one thing is true.**\n\nAs somebody who loves Bitcoin, privacy, and individual liberty, that idea resonates with me. Verification and privacy should not be enemies.\n\n**2. Two Keys That Never Have to Meet**\n\nThe second concept was public-key cryptography.\n\nThis one I was already somewhat familiar with because of Bitcoin, but I realized how much I still have to learn.\n\nImagine you could create a special lock and key. You keep the key private, but you manufacture unlimited copies of the lock and distribute them to anybody who wants one. Someone you’ve never met can take one of those locks, place a message inside a box, lock it, and send the box to you.\n\nOnly you possess the key capable of opening it.\n\nThe remarkable part is that you never had to meet beforehand to exchange a secret password. That’s the intuition behind public-key encryption. In practice, the mathematics involves a public key and a corresponding private key. Modern secure communication systems often use public-key techniques to establish shared secrets, then use faster symmetric encryption to protect the actual conversation.\n\nAnd the same broad family of mathematics gives us another extraordinary tool: digital signatures.\n\nInstead of using your private key to unlock a message, you can use it to produce a signature that someone else can verify using your public key.\n\nThat is especially important for Bitcoin.\n\nWhen I receive Bitcoin, I don’t need to know or trust the person sending it. And when I eventually spend those coins, the network doesn’t need to call my bank, verify my identity with a customer service rep, or ask some institution for permission.\n\nI create a valid cryptographic signature. Bitcoin’s consensus rules determine whether the transaction is authorized. The mathematics does the heavy lifting.\n\nObviously, there is more to Bitcoin than signatures. The network still needs consensus rules, proof of work, and a mechanism for determining which coins have already been spent.\n\nBut the ability to prove authorization without revealing a private key is fundamental to the entire system. And I think that’s incredible. Consider how much human coordination traditionally depended on intermediaries, personal relationships, institutional trust, and physical proximity.\n\nNow we have mathematical systems that allow two strangers on opposite sides of the planet to exchange and verify information without ever having met.\n\nFor much of human history, that would have sounded like sorcery. Today, we use versions of this technology every time we interact with secure websites, authenticate software, or transact on Bitcoin.\n\nThere is also a lesson here that I to like to remind myself of often: **Your private key isn’t merely another password. It’s the cryptographic authority to spend your money.**\n\nLose control of it, and you can lose control of your Bitcoin. Lose access to it without a backup or alternative recovery mechanism, and there may be nobody who can restore that access.\n\nNo password reset button. No manager to escalate your ticket to. No institution that can simply reverse the mathematics.\n\nThat responsibility is part of what makes self-custody so extraordinary. Freedom and responsibility tend to travel together.\n\n**3. The Unbreakable Cipher That Humans Made Impractical**\n\nThe third idea might be my favorite purely because of the irony.\n\nThere is a form of encryption called the **one-time pad** that, when implemented correctly, provides perfect secrecy.\n\nNot *very difficult to break*.\n\nNot *would take a supercomputer a million years*.\n\nMathematically perfect secrecy.\n\nImagine Alice wants to send Bob a message. They first obtain identical copies of a completely random sequence of bits, at least as long as the message itself. Alice combines her message with that randomness using a simple mathematical operation called XOR. Bob reverses the operation using his copy of the same random sequence.\n\nTo anyone intercepting the encrypted message, every possible plaintext of the appropriate length is consistent with some possible key.\n\nWithout the key, the ciphertext reveals nothing about which message was originally sent.\n\nEven unlimited computing power doesn’t solve that information problem.\n\nBut there’s a catch.\n\nActually, several catches.\n\nThe key must be truly random. It must be at least as long as the message. It has to remain secret. And perhaps most importantly, **it can never be reused**. Break those conditions, and the mathematical guarantees can fall apart.\n\nNow imagine wanting to send someone a thousand-page document. You’d need at least a thousand pages’ worth of perfectly random key material, securely delivered to the recipient beforehand. Want to send another thousand pages? Better have another thousand pages of randomness.\n\nSuddenly, the encryption isn’t the difficult part. The logistics are. Human beings discovered a mathematically perfect way to hide information, only to run headfirst into the much more ordinary problem of getting the secret key to the correct person.\n\nIt’s like inventing an indestructible vault and realizing your biggest challenge is figuring out how to ship the keys without somebody stealing them.\n\nThere is something wonderfully humbling about that.\n\nIt also helps explain why public-key cryptography was such an important breakthrough. Public-key systems don’t provide the same information-theoretic secrecy as a correctly implemented one-time pad. Their security generally depends on computational assumptions.\n\nBut they help solve an enormous practical problem: allowing people to establish secure communication without distributing a giant secret key ahead of time.\n\nSometimes the most useful invention isn’t the theoretically strongest one. It’s the one human beings can actually deploy. That lesson extends well beyond cryptography.\n\nA perfect system that nobody can use is often less valuable than a sufficiently secure system that billions of people can. There is a fascinating distinction between mathematics and engineering. Mathematics asks whether something can be proven. Engineering asks whether we can make it work in the physical world.\n\nMagic happens when the two cooperate.\n\n**LLMs Are Switches. Learn How to Flip Them.**\n\nWhich brings me back to the AI agent that started this whole train of thought.\n\n“LLMs are switches.”\n\nStrictly speaking, that’s a metaphor, not a complete description of how language models work. But I’ve been thinking about it as a useful way to understand the increasingly powerful tools we have at our fingertips. True/False, Yes/No, On/Off\n\nYou don’t need to reconstruct the intelligence inside a model every time you want it to do something. You need to learn how to direct it.\n\nAsk a better question. Supply relevant context. Give it useful tools. Let it explore something you don’t yet understand. Challenge its answers. Ask it to explain the same concept using a different analogy.\n\nEach interaction can reveal another way to use the machine.\n\nAnd when you start connecting these tools to software, APIs, and other tools, the possibilities become even more interesting. What struck me tonight is that learning itself works in a similar fashion.\n\nSometimes your brain already possesses most of the information needed to understand something, but the connection between two ideas hasn’t been made.\n\nThen somebody explains cryptography using a cave. Or a children’s puzzle book. Or a lock and key. Suddenly, an intimidating mathematical concept becomes something you can actually picture.\n\nA switch flips.\n\nThe analogy isn’t the complete understanding, of course. At some point, you still have to learn the mathematics. The analogy gets you through the door, but it doesn’t eliminate the staircase waiting on the other side.\n\nThat’s fine with me.\n\nI’d rather understand an idea imperfectly and become curious enough to investigate it than dismiss the entire subject because the first explanation went over my head.\n\nAnd that’s what I appreciate so much about AI as a learning tool.\n\nI can approach a subject from almost any angle, ask incredibly basic questions without embarrassment, and keep exploring until something clicks.\n\nI can ask for the children’s version, the engineer’s version, the mathematical version, and then challenge the model to tell me where all three explanations break down.\n\nThe important thing is remembering that AI can also be confidently wrong. Understanding doesn’t come from blindly accepting whatever it says. Use the tool to sharpen your own thinking, then check what you’ve learned against reality.\n\nAmplify your own curiosity.\n\n**The More I Learn, the More I Want to Learn**\n\nThere’s a particular kind of happiness I get from understanding something today that I didn’t understand yesterday. It doesn’t need to make me money. It doesn’t need to become a business. It doesn’t even need to have an immediately obvious practical application.\n\nSometimes it’s enough to sit there and think, *Holy shiitake mushrooms, that’s how that works?!*\n\nI think we underestimate how much joy there is in that feeling. We spend so much of our lives learning because we’re required to. To pass a test. Get a grade. Earn a degree. Qualify for a job.\n\nBut learning for the sheer pleasure of discovering something is a different animal. Nobody assigned me cryptography homework tonight. Nobody demanded that I understand zero-knowledge proofs before bed. I was simply curious, and now I understand three fascinating ideas even better.\n\nThat’s a pretty good return on an evening.\n\nI’m also grateful that Bitcoin pulled me into this world in the first place. Before Bitcoin, I had relatively little reason to think deeply about public and private keys, digital signatures, or the mathematics that enables strangers to transact without a trusted intermediary.\n\nBitcoin gave those ideas real consequences. Suddenly, cryptography wasn’t some abstract field reserved for mathematicians. It was a technology that could help protect property rights and individual sovereignty.\n\nNow AI is helping me explore the mathematics beneath it. And the deeper I go, the more I realize just how much there is left to understand. I suspect that feeling will never go away.\n\nAsk one good question & you will often find ten more.\n\nThat’s the real gift of curiosity. The more you discover, the more doors appear. And instead of becoming discouraged by how much you don’t know, you start getting excited about how much there still is to learn.\n\nTonight, all of this started with somebody struggling to read Angelina Jolie’s handwriting.\n\nA little detour through second grade. A magical cave. Waldo hiding behind a sheet of paper. Some impossible-to-break encryption. And a few thoughts about artificial intelligence.\n\nNow here I am, grateful to God for another day of learning, for the technology that makes it so accessible, and for the curiosity to keep exploring.\n\nAnd especially grateful to my second-grade teacher, who apparently had me practicing cryptographic-adjacent information encoding decades before I knew what a private key was.\n\nTurns out those cursive worksheets were more useful than I gave them credit for. Back then, my teacher held the key and I was learning to read the cipher. Tonight it felt like I finally got handed the key to a few more.\n\n10/15/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-10-16T02:29:01Z",
+    "id": "195c5402338c",
+    "readingTime": 11,
+    "tags": [
+      "Cipher"
+    ],
+    "title": "Day 1668",
+    "url": "https://chepenikconor.medium.com/day-1668-195c5402338c",
+    "wordCount": 2794
+  },
+  "blocks": [
+    {
+      "id": "cf0b",
+      "markdown": "![Binmucker in paradise](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png)\n\n*Binmucker in paradise*",
+      "tag": "FIGURE",
+      "text": "Binmucker in paradise"
+    },
+    {
+      "id": "190b",
+      "markdown": "**Cursive Was My First Cipher**",
+      "tag": "P",
+      "text": "Cursive Was My First Cipher"
+    },
+    {
+      "id": "9ada",
+      "markdown": "*How a second-grade handwriting lesson led me down a cryptography rabbit hole on a Thursday night in October.*",
+      "tag": "P",
+      "text": "How a second-grade handwriting lesson led me down a cryptography rabbit hole on a Thursday night in October."
+    },
+    {
+      "id": "7981",
+      "markdown": "Tonight, an AI agent told me something that stuck: **“LLMs are switches.”**",
+      "tag": "P",
+      "text": "Tonight, an AI agent told me something that stuck: “LLMs are switches.”"
+    },
+    {
+      "id": "857a",
+      "markdown": "I had asked it for a TL;DR of an article, and somewhere in its explanation, it described large language models as switches. Give them instructions, point them in a direction, and watch what happens.",
+      "tag": "P",
+      "text": "I had asked it for a TL;DR of an article, and somewhere in its explanation, it described large language models as switches. Give them instructions, point them in a direction, and watch what happens."
+    },
+    {
+      "id": "5046",
+      "markdown": "I liked that analogy. The more I thought about it, the more I realized how much of learning comes down to finding the right mental switch. Sometimes an idea that seemed impossibly complicated becomes almost obvious once somebody explains it in a language your brain already understands.",
+      "tag": "P",
+      "text": "I liked that analogy. The more I thought about it, the more I realized how much of learning comes down to finding the right mental switch. Sometimes an idea that seemed impossibly complicated becomes almost obvious once somebody explains it in a language your brain already understands."
+    },
+    {
+      "id": "c2e9",
+      "markdown": "Which brings me to cursive handwriting, cryptography, Bitcoin, and a rather unexpected appreciation for my second-grade teacher.",
+      "tag": "P",
+      "text": "Which brings me to cursive handwriting, cryptography, Bitcoin, and a rather unexpected appreciation for my second-grade teacher."
+    },
+    {
+      "id": "3f39",
+      "markdown": "Bear with me.",
+      "tag": "P",
+      "text": "Bear with me."
+    },
+    {
+      "id": "0734",
+      "markdown": "**My First Brush With Cryptography Was in Second Grade**",
+      "tag": "P",
+      "text": "My First Brush With Cryptography Was in Second Grade"
+    },
+    {
+      "id": "08ec",
+      "markdown": "I came across a post today about somebody struggling to read Angelina Jolie’s cursive handwriting. My immediate thought was that I learned cursive in second grade, and to this day, I actually find it easier to write that way.",
+      "tag": "P",
+      "text": "I came across a post today about somebody struggling to read Angelina Jolie’s cursive handwriting. My immediate thought was that I learned cursive in second grade, and to this day, I actually find it easier to write that way."
+    },
+    {
+      "id": "0548",
+      "markdown": "Speaking from experience, a surprising number of people can’t read it.",
+      "tag": "P",
+      "text": "Speaking from experience, a surprising number of people can’t read it."
+    },
+    {
+      "id": "415a",
+      "markdown": "That got me thinking. Cursive is almost like a primitive form of cryptography. The underlying information hasn’t changed. It’s still English, with the same letters, words, and sentences. But change how those letters are represented, and suddenly something perfectly legible to one person looks like ancient hieroglyphics to another.",
+      "tag": "P",
+      "text": "That got me thinking. Cursive is almost like a primitive form of cryptography. The underlying information hasn’t changed. It’s still English, with the same letters, words, and sentences. But change how those letters are represented, and suddenly something perfectly legible to one person looks like ancient hieroglyphics to another."
+    },
+    {
+      "id": "1a4a",
+      "markdown": "Now, before a cryptographer comes after me, I understand that cursive isn’t actually encryption. There’s no secret key, no mathematical security, and certainly nothing stopping a sufficiently motivated person from figuring it out.",
+      "tag": "P",
+      "text": "Now, before a cryptographer comes after me, I understand that cursive isn’t actually encryption. There’s no secret key, no mathematical security, and certainly nothing stopping a sufficiently motivated person from figuring it out."
+    },
+    {
+      "id": "d1e3",
+      "markdown": "But as an analogy for how information can be represented differently depending on what the reader knows, I think it works beautifully.",
+      "tag": "P",
+      "text": "But as an analogy for how information can be represented differently depending on what the reader knows, I think it works beautifully."
+    },
+    {
+      "id": "43c8",
+      "markdown": "We encounter little versions of this everywhere. Inside jokes that make absolutely no sense to outsiders. Nicknames whose origins have been lost to history. Family shorthand that sounds like complete nonsense to anyone who wasn’t there when it originated.",
+      "tag": "P",
+      "text": "We encounter little versions of this everywhere. Inside jokes that make absolutely no sense to outsiders. Nicknames whose origins have been lost to history. Family shorthand that sounds like complete nonsense to anyone who wasn’t there when it originated."
+    },
+    {
+      "id": "bc0e",
+      "markdown": "The information is sitting right in front of you. Whether you understand it depends on what you already know.",
+      "tag": "P",
+      "text": "The information is sitting right in front of you. Whether you understand it depends on what you already know."
+    },
+    {
+      "id": "6bab",
+      "markdown": "And that was enough to send me down the rabbit hole.",
+      "tag": "P",
+      "text": "And that was enough to send me down the rabbit hole."
+    },
+    {
+      "id": "edde",
+      "markdown": "One thing I’ve been appreciating more as I get older is just how much easier learning becomes when you find an analogy that connects something unfamiliar to something you already understand.",
+      "tag": "P",
+      "text": "One thing I’ve been appreciating more as I get older is just how much easier learning becomes when you find an analogy that connects something unfamiliar to something you already understand."
+    },
+    {
+      "id": "0ba5",
+      "markdown": "Math, in particular, can feel painfully stale when you approach it cold. Symbols, formulas, proofs, definitions. Your eyes glaze over before you’ve even figured out why you should care.",
+      "tag": "P",
+      "text": "Math, in particular, can feel painfully stale when you approach it cold. Symbols, formulas, proofs, definitions. Your eyes glaze over before you’ve even figured out why you should care."
+    },
+    {
+      "id": "eb90",
+      "markdown": "But give me a good analogy first? Now we’re talking.",
+      "tag": "P",
+      "text": "But give me a good analogy first? Now we’re talking."
+    },
+    {
+      "id": "a845",
+      "markdown": "It’s like getting a little dopamine hit before climbing onto the treadmill. Once you understand why something is interesting, you’re much more willing to put in the work required to understand how it actually works.",
+      "tag": "P",
+      "text": "It’s like getting a little dopamine hit before climbing onto the treadmill. Once you understand why something is interesting, you’re much more willing to put in the work required to understand how it actually works."
+    },
+    {
+      "id": "946f",
+      "markdown": "So tonight, I asked AI for some fascinating facts about cryptography.",
+      "tag": "P",
+      "text": "So tonight, I asked AI for some fascinating facts about cryptography."
+    },
+    {
+      "id": "8e30",
+      "markdown": "Three stood out.",
+      "tag": "P",
+      "text": "Three stood out."
+    },
+    {
+      "id": "6038",
+      "markdown": "**1. Proving You Know Something Without Revealing What You Know**",
+      "tag": "P",
+      "text": "1. Proving You Know Something Without Revealing What You Know"
+    },
+    {
+      "id": "3193",
+      "markdown": "This one genuinely blows my mind. Imagine being able to prove you know a secret without ever telling anyone what that secret is.",
+      "tag": "P",
+      "text": "This one genuinely blows my mind. Imagine being able to prove you know a secret without ever telling anyone what that secret is."
+    },
+    {
+      "id": "0605",
+      "markdown": "That is the central idea behind a **zero-knowledge proof**.",
+      "tag": "P",
+      "text": "That is the central idea behind a zero-knowledge proof."
+    },
+    {
+      "id": "c0d1",
+      "markdown": "The classic analogy involves something called the Ali Baba cave.",
+      "tag": "P",
+      "text": "The classic analogy involves something called the Ali Baba cave."
+    },
+    {
+      "id": "934f",
+      "markdown": "Imagine a circular cave with two paths, one going left and one going right. Deep inside, the paths connect through a magical locked door that opens only when someone speaks a secret password.",
+      "tag": "P",
+      "text": "Imagine a circular cave with two paths, one going left and one going right. Deep inside, the paths connect through a magical locked door that opens only when someone speaks a secret password."
+    },
+    {
+      "id": "37e3",
+      "markdown": "You tell me you know the password. Naturally, I’m skeptical.",
+      "tag": "P",
+      "text": "You tell me you know the password. Naturally, I’m skeptical."
+    },
+    {
+      "id": "c94c",
+      "markdown": "But instead of asking you to reveal it, we play a game.",
+      "tag": "P",
+      "text": "But instead of asking you to reveal it, we play a game."
+    },
+    {
+      "id": "5a7e",
+      "markdown": "You enter the cave while I remain outside, unable to see which path you’ve chosen. Then I walk to the entrance and randomly shout which side I want you to emerge from.",
+      "tag": "P",
+      "text": "You enter the cave while I remain outside, unable to see which path you’ve chosen. Then I walk to the entrance and randomly shout which side I want you to emerge from."
+    },
+    {
+      "id": "5e84",
+      "markdown": "If you know the password, no problem. You can open the secret door and move between the two paths, emerging from whichever side I request.",
+      "tag": "P",
+      "text": "If you know the password, no problem. You can open the secret door and move between the two paths, emerging from whichever side I request."
+    },
+    {
+      "id": "2fcf",
+      "markdown": "But if you’re bluffing, you’re stuck wherever you originally went. You’ll have a 50% chance of choosing correctly.",
+      "tag": "P",
+      "text": "But if you’re bluffing, you’re stuck wherever you originally went. You’ll have a 50% chance of choosing correctly."
+    },
+    {
+      "id": "afce",
+      "markdown": "We repeat the experiment.",
+      "tag": "P",
+      "text": "We repeat the experiment."
+    },
+    {
+      "id": "5e54",
+      "markdown": "And repeat it again.",
+      "tag": "P",
+      "text": "And repeat it again."
+    },
+    {
+      "id": "cefc",
+      "markdown": "After twenty successful rounds, the probability of someone without the password passing every challenge by pure luck is approximately one in a million.",
+      "tag": "P",
+      "text": "After twenty successful rounds, the probability of someone without the password passing every challenge by pure luck is approximately one in a million."
+    },
+    {
+      "id": "214a",
+      "markdown": "At that point, I’m pretty convinced you know the password.",
+      "tag": "P",
+      "text": "At that point, I’m pretty convinced you know the password."
+    },
+    {
+      "id": "5fe6",
+      "markdown": "**And I still have absolutely no idea what it is.**",
+      "tag": "P",
+      "text": "And I still have absolutely no idea what it is."
+    },
+    {
+      "id": "f180",
+      "markdown": "How cool is that?",
+      "tag": "P",
+      "text": "How cool is that?"
+    },
+    {
+      "id": "9ef9",
+      "markdown": "Another analogy I love involves *Where’s Waldo?*",
+      "tag": "P",
+      "text": "Another analogy I love involves Where’s Waldo?"
+    },
+    {
+      "id": "bcb7",
+      "markdown": "Imagine I challenge you to find Waldo in one of those absurdly crowded illustrations. You find him, but you don’t want to reveal where he is on the page.",
+      "tag": "P",
+      "text": "Imagine I challenge you to find Waldo in one of those absurdly crowded illustrations. You find him, but you don’t want to reveal where he is on the page."
+    },
+    {
+      "id": "e960",
+      "markdown": "So you take a massive sheet of paper, cut a tiny hole in it, and position that hole directly over Waldo’s face. I can see that you’ve found him. But because the surrounding page is completely covered, I can’t tell where he was hiding.",
+      "tag": "P",
+      "text": "So you take a massive sheet of paper, cut a tiny hole in it, and position that hole directly over Waldo’s face. I can see that you’ve found him. But because the surrounding page is completely covered, I can’t tell where he was hiding."
+    },
+    {
+      "id": "19b2",
+      "markdown": "You’ve demonstrated knowledge without giving away the information you wanted to protect. The Waldo example isn’t a complete cryptographic protocol, but it captures the underlying intuition.",
+      "tag": "P",
+      "text": "You’ve demonstrated knowledge without giving away the information you wanted to protect. The Waldo example isn’t a complete cryptographic protocol, but it captures the underlying intuition."
+    },
+    {
+      "id": "ab64",
+      "markdown": "And think about the implications. We live in a world where proving something about yourself often means surrendering far more information than necessary. Want to prove you’re old enough to enter a bar? Show somebody an ID containing your name, birthday, address, and potentially other personal information.",
+      "tag": "P",
+      "text": "And think about the implications. We live in a world where proving something about yourself often means surrendering far more information than necessary. Want to prove you’re old enough to enter a bar? Show somebody an ID containing your name, birthday, address, and potentially other personal information."
+    },
+    {
+      "id": "2e88",
+      "markdown": "Want to prove you have sufficient funds for a transaction? Depending on the system, you might have to reveal far more about your finances than the other party actually needs to know.",
+      "tag": "P",
+      "text": "Want to prove you have sufficient funds for a transaction? Depending on the system, you might have to reveal far more about your finances than the other party actually needs to know."
+    },
+    {
+      "id": "9887",
+      "markdown": "But what if you could prove you’re over 21 without revealing your birthday?",
+      "tag": "P",
+      "text": "But what if you could prove you’re over 21 without revealing your birthday?"
+    },
+    {
+      "id": "c4bd",
+      "markdown": "What if you could demonstrate that you control sufficient funds without exposing your entire financial history?",
+      "tag": "P",
+      "text": "What if you could demonstrate that you control sufficient funds without exposing your entire financial history?"
+    },
+    {
+      "id": "334c",
+      "markdown": "This is where the mathematics becomes genuinely exciting. With the right cryptographic protocols and credentials, statements like these can be verified while revealing remarkably little about the underlying private information.",
+      "tag": "P",
+      "text": "This is where the mathematics becomes genuinely exciting. With the right cryptographic protocols and credentials, statements like these can be verified while revealing remarkably little about the underlying private information."
+    },
+    {
+      "id": "3fe1",
+      "markdown": "Of course, the details matter. Not every zero-knowledge system provides the same privacy guarantees, and the technology doesn’t automatically eliminate every possible information leak.",
+      "tag": "P",
+      "text": "Of course, the details matter. Not every zero-knowledge system provides the same privacy guarantees, and the technology doesn’t automatically eliminate every possible information leak."
+    },
+    {
+      "id": "2663",
+      "markdown": "But the underlying principle is powerful.",
+      "tag": "P",
+      "text": "But the underlying principle is powerful."
+    },
+    {
+      "id": "daf3",
+      "markdown": "**You shouldn’t have to surrender everything you know simply to prove one thing is true.**",
+      "tag": "P",
+      "text": "You shouldn’t have to surrender everything you know simply to prove one thing is true."
+    },
+    {
+      "id": "2af9",
+      "markdown": "As somebody who loves Bitcoin, privacy, and individual liberty, that idea resonates with me. Verification and privacy should not be enemies.",
+      "tag": "P",
+      "text": "As somebody who loves Bitcoin, privacy, and individual liberty, that idea resonates with me. Verification and privacy should not be enemies."
+    },
+    {
+      "id": "80c9",
+      "markdown": "**2. Two Keys That Never Have to Meet**",
+      "tag": "P",
+      "text": "2. Two Keys That Never Have to Meet"
+    },
+    {
+      "id": "4ae9",
+      "markdown": "The second concept was public-key cryptography.",
+      "tag": "P",
+      "text": "The second concept was public-key cryptography."
+    },
+    {
+      "id": "8815",
+      "markdown": "This one I was already somewhat familiar with because of Bitcoin, but I realized how much I still have to learn.",
+      "tag": "P",
+      "text": "This one I was already somewhat familiar with because of Bitcoin, but I realized how much I still have to learn."
+    },
+    {
+      "id": "7f54",
+      "markdown": "Imagine you could create a special lock and key. You keep the key private, but you manufacture unlimited copies of the lock and distribute them to anybody who wants one. Someone you’ve never met can take one of those locks, place a message inside a box, lock it, and send the box to you.",
+      "tag": "P",
+      "text": "Imagine you could create a special lock and key. You keep the key private, but you manufacture unlimited copies of the lock and distribute them to anybody who wants one. Someone you’ve never met can take one of those locks, place a message inside a box, lock it, and send the box to you."
+    },
+    {
+      "id": "1901",
+      "markdown": "Only you possess the key capable of opening it.",
+      "tag": "P",
+      "text": "Only you possess the key capable of opening it."
+    },
+    {
+      "id": "8a09",
+      "markdown": "The remarkable part is that you never had to meet beforehand to exchange a secret password. That’s the intuition behind public-key encryption. In practice, the mathematics involves a public key and a corresponding private key. Modern secure communication systems often use public-key techniques to establish shared secrets, then use faster symmetric encryption to protect the actual conversation.",
+      "tag": "P",
+      "text": "The remarkable part is that you never had to meet beforehand to exchange a secret password. That’s the intuition behind public-key encryption. In practice, the mathematics involves a public key and a corresponding private key. Modern secure communication systems often use public-key techniques to establish shared secrets, then use faster symmetric encryption to protect the actual conversation."
+    },
+    {
+      "id": "0a6b",
+      "markdown": "And the same broad family of mathematics gives us another extraordinary tool: digital signatures.",
+      "tag": "P",
+      "text": "And the same broad family of mathematics gives us another extraordinary tool: digital signatures."
+    },
+    {
+      "id": "0d39",
+      "markdown": "Instead of using your private key to unlock a message, you can use it to produce a signature that someone else can verify using your public key.",
+      "tag": "P",
+      "text": "Instead of using your private key to unlock a message, you can use it to produce a signature that someone else can verify using your public key."
+    },
+    {
+      "id": "342f",
+      "markdown": "That is especially important for Bitcoin.",
+      "tag": "P",
+      "text": "That is especially important for Bitcoin."
+    },
+    {
+      "id": "f335",
+      "markdown": "When I receive Bitcoin, I don’t need to know or trust the person sending it. And when I eventually spend those coins, the network doesn’t need to call my bank, verify my identity with a customer service rep, or ask some institution for permission.",
+      "tag": "P",
+      "text": "When I receive Bitcoin, I don’t need to know or trust the person sending it. And when I eventually spend those coins, the network doesn’t need to call my bank, verify my identity with a customer service rep, or ask some institution for permission."
+    },
+    {
+      "id": "5cf1",
+      "markdown": "I create a valid cryptographic signature. Bitcoin’s consensus rules determine whether the transaction is authorized. The mathematics does the heavy lifting.",
+      "tag": "P",
+      "text": "I create a valid cryptographic signature. Bitcoin’s consensus rules determine whether the transaction is authorized. The mathematics does the heavy lifting."
+    },
+    {
+      "id": "f391",
+      "markdown": "Obviously, there is more to Bitcoin than signatures. The network still needs consensus rules, proof of work, and a mechanism for determining which coins have already been spent.",
+      "tag": "P",
+      "text": "Obviously, there is more to Bitcoin than signatures. The network still needs consensus rules, proof of work, and a mechanism for determining which coins have already been spent."
+    },
+    {
+      "id": "7910",
+      "markdown": "But the ability to prove authorization without revealing a private key is fundamental to the entire system. And I think that’s incredible. Consider how much human coordination traditionally depended on intermediaries, personal relationships, institutional trust, and physical proximity.",
+      "tag": "P",
+      "text": "But the ability to prove authorization without revealing a private key is fundamental to the entire system. And I think that’s incredible. Consider how much human coordination traditionally depended on intermediaries, personal relationships, institutional trust, and physical proximity."
+    },
+    {
+      "id": "051b",
+      "markdown": "Now we have mathematical systems that allow two strangers on opposite sides of the planet to exchange and verify information without ever having met.",
+      "tag": "P",
+      "text": "Now we have mathematical systems that allow two strangers on opposite sides of the planet to exchange and verify information without ever having met."
+    },
+    {
+      "id": "15e2",
+      "markdown": "For much of human history, that would have sounded like sorcery. Today, we use versions of this technology every time we interact with secure websites, authenticate software, or transact on Bitcoin.",
+      "tag": "P",
+      "text": "For much of human history, that would have sounded like sorcery. Today, we use versions of this technology every time we interact with secure websites, authenticate software, or transact on Bitcoin."
+    },
+    {
+      "id": "e764",
+      "markdown": "There is also a lesson here that I to like to remind myself of often: **Your private key isn’t merely another password. It’s the cryptographic authority to spend your money.**",
+      "tag": "P",
+      "text": "There is also a lesson here that I to like to remind myself of often: Your private key isn’t merely another password. It’s the cryptographic authority to spend your money."
+    },
+    {
+      "id": "8910",
+      "markdown": "Lose control of it, and you can lose control of your Bitcoin. Lose access to it without a backup or alternative recovery mechanism, and there may be nobody who can restore that access.",
+      "tag": "P",
+      "text": "Lose control of it, and you can lose control of your Bitcoin. Lose access to it without a backup or alternative recovery mechanism, and there may be nobody who can restore that access."
+    },
+    {
+      "id": "001a",
+      "markdown": "No password reset button. No manager to escalate your ticket to. No institution that can simply reverse the mathematics.",
+      "tag": "P",
+      "text": "No password reset button. No manager to escalate your ticket to. No institution that can simply reverse the mathematics."
+    },
+    {
+      "id": "382e",
+      "markdown": "That responsibility is part of what makes self-custody so extraordinary. Freedom and responsibility tend to travel together.",
+      "tag": "P",
+      "text": "That responsibility is part of what makes self-custody so extraordinary. Freedom and responsibility tend to travel together."
+    },
+    {
+      "id": "f47c",
+      "markdown": "**3. The Unbreakable Cipher That Humans Made Impractical**",
+      "tag": "P",
+      "text": "3. The Unbreakable Cipher That Humans Made Impractical"
+    },
+    {
+      "id": "3daa",
+      "markdown": "The third idea might be my favorite purely because of the irony.",
+      "tag": "P",
+      "text": "The third idea might be my favorite purely because of the irony."
+    },
+    {
+      "id": "3896",
+      "markdown": "There is a form of encryption called the **one-time pad** that, when implemented correctly, provides perfect secrecy.",
+      "tag": "P",
+      "text": "There is a form of encryption called the one-time pad that, when implemented correctly, provides perfect secrecy."
+    },
+    {
+      "id": "5ffb",
+      "markdown": "Not *very difficult to break*.",
+      "tag": "P",
+      "text": "Not very difficult to break."
+    },
+    {
+      "id": "e8c9",
+      "markdown": "Not *would take a supercomputer a million years*.",
+      "tag": "P",
+      "text": "Not would take a supercomputer a million years."
+    },
+    {
+      "id": "cf31",
+      "markdown": "Mathematically perfect secrecy.",
+      "tag": "P",
+      "text": "Mathematically perfect secrecy."
+    },
+    {
+      "id": "ed5c",
+      "markdown": "Imagine Alice wants to send Bob a message. They first obtain identical copies of a completely random sequence of bits, at least as long as the message itself. Alice combines her message with that randomness using a simple mathematical operation called XOR. Bob reverses the operation using his copy of the same random sequence.",
+      "tag": "P",
+      "text": "Imagine Alice wants to send Bob a message. They first obtain identical copies of a completely random sequence of bits, at least as long as the message itself. Alice combines her message with that randomness using a simple mathematical operation called XOR. Bob reverses the operation using his copy of the same random sequence."
+    },
+    {
+      "id": "1b80",
+      "markdown": "To anyone intercepting the encrypted message, every possible plaintext of the appropriate length is consistent with some possible key.",
+      "tag": "P",
+      "text": "To anyone intercepting the encrypted message, every possible plaintext of the appropriate length is consistent with some possible key."
+    },
+    {
+      "id": "6f5f",
+      "markdown": "Without the key, the ciphertext reveals nothing about which message was originally sent.",
+      "tag": "P",
+      "text": "Without the key, the ciphertext reveals nothing about which message was originally sent."
+    },
+    {
+      "id": "9079",
+      "markdown": "Even unlimited computing power doesn’t solve that information problem.",
+      "tag": "P",
+      "text": "Even unlimited computing power doesn’t solve that information problem."
+    },
+    {
+      "id": "4da3",
+      "markdown": "But there’s a catch.",
+      "tag": "P",
+      "text": "But there’s a catch."
+    },
+    {
+      "id": "ca3e",
+      "markdown": "Actually, several catches.",
+      "tag": "P",
+      "text": "Actually, several catches."
+    },
+    {
+      "id": "592f",
+      "markdown": "The key must be truly random. It must be at least as long as the message. It has to remain secret. And perhaps most importantly, **it can never be reused**. Break those conditions, and the mathematical guarantees can fall apart.",
+      "tag": "P",
+      "text": "The key must be truly random. It must be at least as long as the message. It has to remain secret. And perhaps most importantly, it can never be reused. Break those conditions, and the mathematical guarantees can fall apart."
+    },
+    {
+      "id": "0a9c",
+      "markdown": "Now imagine wanting to send someone a thousand-page document. You’d need at least a thousand pages’ worth of perfectly random key material, securely delivered to the recipient beforehand. Want to send another thousand pages? Better have another thousand pages of randomness.",
+      "tag": "P",
+      "text": "Now imagine wanting to send someone a thousand-page document. You’d need at least a thousand pages’ worth of perfectly random key material, securely delivered to the recipient beforehand. Want to send another thousand pages? Better have another thousand pages of randomness."
+    },
+    {
+      "id": "a0aa",
+      "markdown": "Suddenly, the encryption isn’t the difficult part. The logistics are. Human beings discovered a mathematically perfect way to hide information, only to run headfirst into the much more ordinary problem of getting the secret key to the correct person.",
+      "tag": "P",
+      "text": "Suddenly, the encryption isn’t the difficult part. The logistics are. Human beings discovered a mathematically perfect way to hide information, only to run headfirst into the much more ordinary problem of getting the secret key to the correct person."
+    },
+    {
+      "id": "9997",
+      "markdown": "It’s like inventing an indestructible vault and realizing your biggest challenge is figuring out how to ship the keys without somebody stealing them.",
+      "tag": "P",
+      "text": "It’s like inventing an indestructible vault and realizing your biggest challenge is figuring out how to ship the keys without somebody stealing them."
+    },
+    {
+      "id": "3368",
+      "markdown": "There is something wonderfully humbling about that.",
+      "tag": "P",
+      "text": "There is something wonderfully humbling about that."
+    },
+    {
+      "id": "1f7b",
+      "markdown": "It also helps explain why public-key cryptography was such an important breakthrough. Public-key systems don’t provide the same information-theoretic secrecy as a correctly implemented one-time pad. Their security generally depends on computational assumptions.",
+      "tag": "P",
+      "text": "It also helps explain why public-key cryptography was such an important breakthrough. Public-key systems don’t provide the same information-theoretic secrecy as a correctly implemented one-time pad. Their security generally depends on computational assumptions."
+    },
+    {
+      "id": "4547",
+      "markdown": "But they help solve an enormous practical problem: allowing people to establish secure communication without distributing a giant secret key ahead of time.",
+      "tag": "P",
+      "text": "But they help solve an enormous practical problem: allowing people to establish secure communication without distributing a giant secret key ahead of time."
+    },
+    {
+      "id": "40b3",
+      "markdown": "Sometimes the most useful invention isn’t the theoretically strongest one. It’s the one human beings can actually deploy. That lesson extends well beyond cryptography.",
+      "tag": "P",
+      "text": "Sometimes the most useful invention isn’t the theoretically strongest one. It’s the one human beings can actually deploy. That lesson extends well beyond cryptography."
+    },
+    {
+      "id": "50e6",
+      "markdown": "A perfect system that nobody can use is often less valuable than a sufficiently secure system that billions of people can. There is a fascinating distinction between mathematics and engineering. Mathematics asks whether something can be proven. Engineering asks whether we can make it work in the physical world.",
+      "tag": "P",
+      "text": "A perfect system that nobody can use is often less valuable than a sufficiently secure system that billions of people can. There is a fascinating distinction between mathematics and engineering. Mathematics asks whether something can be proven. Engineering asks whether we can make it work in the physical world."
+    },
+    {
+      "id": "2a14",
+      "markdown": "Magic happens when the two cooperate.",
+      "tag": "P",
+      "text": "Magic happens when the two cooperate."
+    },
+    {
+      "id": "5c53",
+      "markdown": "**LLMs Are Switches. Learn How to Flip Them.**",
+      "tag": "P",
+      "text": "LLMs Are Switches. Learn How to Flip Them."
+    },
+    {
+      "id": "7246",
+      "markdown": "Which brings me back to the AI agent that started this whole train of thought.",
+      "tag": "P",
+      "text": "Which brings me back to the AI agent that started this whole train of thought."
+    },
+    {
+      "id": "1c79",
+      "markdown": "“LLMs are switches.”",
+      "tag": "P",
+      "text": "“LLMs are switches.”"
+    },
+    {
+      "id": "7199",
+      "markdown": "Strictly speaking, that’s a metaphor, not a complete description of how language models work. But I’ve been thinking about it as a useful way to understand the increasingly powerful tools we have at our fingertips. True/False, Yes/No, On/Off",
+      "tag": "P",
+      "text": "Strictly speaking, that’s a metaphor, not a complete description of how language models work. But I’ve been thinking about it as a useful way to understand the increasingly powerful tools we have at our fingertips. True/False, Yes/No, On/Off"
+    },
+    {
+      "id": "bfb4",
+      "markdown": "You don’t need to reconstruct the intelligence inside a model every time you want it to do something. You need to learn how to direct it.",
+      "tag": "P",
+      "text": "You don’t need to reconstruct the intelligence inside a model every time you want it to do something. You need to learn how to direct it."
+    },
+    {
+      "id": "fe48",
+      "markdown": "Ask a better question. Supply relevant context. Give it useful tools. Let it explore something you don’t yet understand. Challenge its answers. Ask it to explain the same concept using a different analogy.",
+      "tag": "P",
+      "text": "Ask a better question. Supply relevant context. Give it useful tools. Let it explore something you don’t yet understand. Challenge its answers. Ask it to explain the same concept using a different analogy."
+    },
+    {
+      "id": "1659",
+      "markdown": "Each interaction can reveal another way to use the machine.",
+      "tag": "P",
+      "text": "Each interaction can reveal another way to use the machine."
+    },
+    {
+      "id": "ab7e",
+      "markdown": "And when you start connecting these tools to software, APIs, and other tools, the possibilities become even more interesting. What struck me tonight is that learning itself works in a similar fashion.",
+      "tag": "P",
+      "text": "And when you start connecting these tools to software, APIs, and other tools, the possibilities become even more interesting. What struck me tonight is that learning itself works in a similar fashion."
+    },
+    {
+      "id": "333e",
+      "markdown": "Sometimes your brain already possesses most of the information needed to understand something, but the connection between two ideas hasn’t been made.",
+      "tag": "P",
+      "text": "Sometimes your brain already possesses most of the information needed to understand something, but the connection between two ideas hasn’t been made."
+    },
+    {
+      "id": "c9b2",
+      "markdown": "Then somebody explains cryptography using a cave. Or a children’s puzzle book. Or a lock and key. Suddenly, an intimidating mathematical concept becomes something you can actually picture.",
+      "tag": "P",
+      "text": "Then somebody explains cryptography using a cave. Or a children’s puzzle book. Or a lock and key. Suddenly, an intimidating mathematical concept becomes something you can actually picture."
+    },
+    {
+      "id": "ac3a",
+      "markdown": "A switch flips.",
+      "tag": "P",
+      "text": "A switch flips."
+    },
+    {
+      "id": "ecf8",
+      "markdown": "The analogy isn’t the complete understanding, of course. At some point, you still have to learn the mathematics. The analogy gets you through the door, but it doesn’t eliminate the staircase waiting on the other side.",
+      "tag": "P",
+      "text": "The analogy isn’t the complete understanding, of course. At some point, you still have to learn the mathematics. The analogy gets you through the door, but it doesn’t eliminate the staircase waiting on the other side."
+    },
+    {
+      "id": "8ddb",
+      "markdown": "That’s fine with me.",
+      "tag": "P",
+      "text": "That’s fine with me."
+    },
+    {
+      "id": "758f",
+      "markdown": "I’d rather understand an idea imperfectly and become curious enough to investigate it than dismiss the entire subject because the first explanation went over my head.",
+      "tag": "P",
+      "text": "I’d rather understand an idea imperfectly and become curious enough to investigate it than dismiss the entire subject because the first explanation went over my head."
+    },
+    {
+      "id": "8197",
+      "markdown": "And that’s what I appreciate so much about AI as a learning tool.",
+      "tag": "P",
+      "text": "And that’s what I appreciate so much about AI as a learning tool."
+    },
+    {
+      "id": "1b0c",
+      "markdown": "I can approach a subject from almost any angle, ask incredibly basic questions without embarrassment, and keep exploring until something clicks.",
+      "tag": "P",
+      "text": "I can approach a subject from almost any angle, ask incredibly basic questions without embarrassment, and keep exploring until something clicks."
+    },
+    {
+      "id": "d779",
+      "markdown": "I can ask for the children’s version, the engineer’s version, the mathematical version, and then challenge the model to tell me where all three explanations break down.",
+      "tag": "P",
+      "text": "I can ask for the children’s version, the engineer’s version, the mathematical version, and then challenge the model to tell me where all three explanations break down."
+    },
+    {
+      "id": "7269",
+      "markdown": "The important thing is remembering that AI can also be confidently wrong. Understanding doesn’t come from blindly accepting whatever it says. Use the tool to sharpen your own thinking, then check what you’ve learned against reality.",
+      "tag": "P",
+      "text": "The important thing is remembering that AI can also be confidently wrong. Understanding doesn’t come from blindly accepting whatever it says. Use the tool to sharpen your own thinking, then check what you’ve learned against reality."
+    },
+    {
+      "id": "d6ae",
+      "markdown": "Amplify your own curiosity.",
+      "tag": "P",
+      "text": "Amplify your own curiosity."
+    },
+    {
+      "id": "cdcd",
+      "markdown": "**The More I Learn, the More I Want to Learn**",
+      "tag": "P",
+      "text": "The More I Learn, the More I Want to Learn"
+    },
+    {
+      "id": "6a53",
+      "markdown": "There’s a particular kind of happiness I get from understanding something today that I didn’t understand yesterday. It doesn’t need to make me money. It doesn’t need to become a business. It doesn’t even need to have an immediately obvious practical application.",
+      "tag": "P",
+      "text": "There’s a particular kind of happiness I get from understanding something today that I didn’t understand yesterday. It doesn’t need to make me money. It doesn’t need to become a business. It doesn’t even need to have an immediately obvious practical application."
+    },
+    {
+      "id": "951c",
+      "markdown": "Sometimes it’s enough to sit there and think, *Holy shiitake mushrooms, that’s how that works?!*",
+      "tag": "P",
+      "text": "Sometimes it’s enough to sit there and think, Holy shiitake mushrooms, that’s how that works?!"
+    },
+    {
+      "id": "7efa",
+      "markdown": "I think we underestimate how much joy there is in that feeling. We spend so much of our lives learning because we’re required to. To pass a test. Get a grade. Earn a degree. Qualify for a job.",
+      "tag": "P",
+      "text": "I think we underestimate how much joy there is in that feeling. We spend so much of our lives learning because we’re required to. To pass a test. Get a grade. Earn a degree. Qualify for a job."
+    },
+    {
+      "id": "56c0",
+      "markdown": "But learning for the sheer pleasure of discovering something is a different animal. Nobody assigned me cryptography homework tonight. Nobody demanded that I understand zero-knowledge proofs before bed. I was simply curious, and now I understand three fascinating ideas even better.",
+      "tag": "P",
+      "text": "But learning for the sheer pleasure of discovering something is a different animal. Nobody assigned me cryptography homework tonight. Nobody demanded that I understand zero-knowledge proofs before bed. I was simply curious, and now I understand three fascinating ideas even better."
+    },
+    {
+      "id": "ef80",
+      "markdown": "That’s a pretty good return on an evening.",
+      "tag": "P",
+      "text": "That’s a pretty good return on an evening."
+    },
+    {
+      "id": "94c7",
+      "markdown": "I’m also grateful that Bitcoin pulled me into this world in the first place. Before Bitcoin, I had relatively little reason to think deeply about public and private keys, digital signatures, or the mathematics that enables strangers to transact without a trusted intermediary.",
+      "tag": "P",
+      "text": "I’m also grateful that Bitcoin pulled me into this world in the first place. Before Bitcoin, I had relatively little reason to think deeply about public and private keys, digital signatures, or the mathematics that enables strangers to transact without a trusted intermediary."
+    },
+    {
+      "id": "05ff",
+      "markdown": "Bitcoin gave those ideas real consequences. Suddenly, cryptography wasn’t some abstract field reserved for mathematicians. It was a technology that could help protect property rights and individual sovereignty.",
+      "tag": "P",
+      "text": "Bitcoin gave those ideas real consequences. Suddenly, cryptography wasn’t some abstract field reserved for mathematicians. It was a technology that could help protect property rights and individual sovereignty."
+    },
+    {
+      "id": "ca15",
+      "markdown": "Now AI is helping me explore the mathematics beneath it. And the deeper I go, the more I realize just how much there is left to understand. I suspect that feeling will never go away.",
+      "tag": "P",
+      "text": "Now AI is helping me explore the mathematics beneath it. And the deeper I go, the more I realize just how much there is left to understand. I suspect that feeling will never go away."
+    },
+    {
+      "id": "d872",
+      "markdown": "Ask one good question & you will often find ten more.",
+      "tag": "P",
+      "text": "Ask one good question & you will often find ten more."
+    },
+    {
+      "id": "0b40",
+      "markdown": "That’s the real gift of curiosity. The more you discover, the more doors appear. And instead of becoming discouraged by how much you don’t know, you start getting excited about how much there still is to learn.",
+      "tag": "P",
+      "text": "That’s the real gift of curiosity. The more you discover, the more doors appear. And instead of becoming discouraged by how much you don’t know, you start getting excited about how much there still is to learn."
+    },
+    {
+      "id": "1ef2",
+      "markdown": "Tonight, all of this started with somebody struggling to read Angelina Jolie’s handwriting.",
+      "tag": "P",
+      "text": "Tonight, all of this started with somebody struggling to read Angelina Jolie’s handwriting."
+    },
+    {
+      "id": "4cbf",
+      "markdown": "A little detour through second grade. A magical cave. Waldo hiding behind a sheet of paper. Some impossible-to-break encryption. And a few thoughts about artificial intelligence.",
+      "tag": "P",
+      "text": "A little detour through second grade. A magical cave. Waldo hiding behind a sheet of paper. Some impossible-to-break encryption. And a few thoughts about artificial intelligence."
+    },
+    {
+      "id": "c643",
+      "markdown": "Now here I am, grateful to God for another day of learning, for the technology that makes it so accessible, and for the curiosity to keep exploring.",
+      "tag": "P",
+      "text": "Now here I am, grateful to God for another day of learning, for the technology that makes it so accessible, and for the curiosity to keep exploring."
+    },
+    {
+      "id": "d357",
+      "markdown": "And especially grateful to my second-grade teacher, who apparently had me practicing cryptographic-adjacent information encoding decades before I knew what a private key was.",
+      "tag": "P",
+      "text": "And especially grateful to my second-grade teacher, who apparently had me practicing cryptographic-adjacent information encoding decades before I knew what a private key was."
+    },
+    {
+      "id": "0ea4",
+      "markdown": "Turns out those cursive worksheets were more useful than I gave them credit for. Back then, my teacher held the key and I was learning to read the cipher. Tonight it felt like I finally got handed the key to a few more.",
+      "tag": "P",
+      "text": "Turns out those cursive worksheets were more useful than I gave them credit for. Back then, my teacher held the key and I was learning to read the cipher. Tonight it felt like I finally got handed the key to a few more."
+    },
+    {
+      "id": "09d2",
+      "markdown": "10/15/26",
+      "tag": "P",
+      "text": "10/15/26"
+    },
+    {
+      "id": "5456",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Binmucker in paradise",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*LtbI-1dGq6T2nmBLzyVi-Q.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:40:01.277Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 129,
+    "capturedBlockCount": 130,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LtbI-1dGq6T2nmBLzyVi-Q.png",
+      "file": "assets/ebee8c4e4536e8c335b1721a07d6d4eb9bfa0c1165aa6922473c556dd40b8268.webp",
+      "sha256": "ebee8c4e4536e8c335b1721a07d6d4eb9bfa0c1165aa6922473c556dd40b8268",
+      "bytes": 197628,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/195c5402338c.html"
+}

@@ -1,0 +1,101 @@
+{
+  "article": {
+    "content": "Golf is somehow both the most frustrating sport ever invented and the most addictive. You hit a great shot and immediately want to hit another one. You shank one into the wrong fairway and think, “Alright, the next one will be better.” And somehow, you’re always right just often enough to keep coming back.\n\nAnyways, great day today.\n\n![Me & The Boys!](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png)\n\n*Me & The Boys!*\n\n8/29/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-30T01:20:52Z",
+    "id": "cdf4a68c9aa3",
+    "tags": [
+      "One",
+      "Day",
+      "I Will",
+      "Break",
+      "100"
+    ],
+    "title": "Day 1621",
+    "url": "https://chepenikconor.medium.com/day-1621-cdf4a68c9aa3",
+    "wordCount": 66
+  },
+  "blocks": [
+    {
+      "id": "dcd9",
+      "markdown": "Golf is somehow both the most frustrating sport ever invented and the most addictive. You hit a great shot and immediately want to hit another one. You shank one into the wrong fairway and think, “Alright, the next one will be better.” And somehow, you’re always right just often enough to keep coming back.",
+      "tag": "P",
+      "text": "Golf is somehow both the most frustrating sport ever invented and the most addictive. You hit a great shot and immediately want to hit another one. You shank one into the wrong fairway and think, “Alright, the next one will be better.” And somehow, you’re always right just often enough to keep coming back."
+    },
+    {
+      "id": "c567",
+      "markdown": "Anyways, great day today.",
+      "tag": "P",
+      "text": "Anyways, great day today."
+    },
+    {
+      "id": "983e",
+      "markdown": "![Me & The Boys!](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png)\n\n*Me & The Boys!*",
+      "tag": "FIGURE",
+      "text": "Me & The Boys!"
+    },
+    {
+      "id": "9b48",
+      "markdown": "8/29/26",
+      "tag": "P",
+      "text": "8/29/26"
+    },
+    {
+      "id": "adba",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Me & The Boys!",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*YGKK7z3AbtWzB5_sEfbcpA.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:42:31.363Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 4,
+    "capturedBlockCount": 5,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*YGKK7z3AbtWzB5_sEfbcpA.png",
+      "file": "assets/4da4d4db88ace287b088986d11a4a64a2c81b00139ee4a0c1fa389e6978d744c.webp",
+      "sha256": "4da4d4db88ace287b088986d11a4a64a2c81b00139ee4a0c1fa389e6978d744c",
+      "bytes": 290144,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/cdf4a68c9aa3.html"
+}

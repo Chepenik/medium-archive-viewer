@@ -1,0 +1,89 @@
+{
+  "article": {
+    "content": "Today is the day the boys actualized. Feels good.\n\n![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg)\n\n9/11/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-09-12T14:02:59Z",
+    "id": "2b01b57e8006",
+    "tags": [],
+    "title": "Day 1634",
+    "url": "https://chepenikconor.medium.com/day-1634-2b01b57e8006",
+    "wordCount": 13
+  },
+  "blocks": [
+    {
+      "id": "3977",
+      "markdown": "Today is the day the boys actualized. Feels good.",
+      "tag": "P",
+      "text": "Today is the day the boys actualized. Feels good."
+    },
+    {
+      "id": "1e45",
+      "markdown": "![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg)",
+      "tag": "FIGURE",
+      "text": ""
+    },
+    {
+      "id": "90c1",
+      "markdown": "9/11/26",
+      "tag": "P",
+      "text": "9/11/26"
+    },
+    {
+      "id": "2b4e",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:640/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:720/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:750/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:786/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:828/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:1100/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+        "https://miro.medium.com/v2/resize:fit:1400/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:41:43.972Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 3,
+    "capturedBlockCount": 4,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*19obOT7AreXcoZGt3XrxrQ@2x.jpeg",
+      "file": "assets/df58f5e69adc077e9981701432123f8a30a863b574deba423f9ccfb24d133129.webp",
+      "sha256": "df58f5e69adc077e9981701432123f8a30a863b574deba423f9ccfb24d133129",
+      "bytes": 140132,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/2b01b57e8006.html"
+}

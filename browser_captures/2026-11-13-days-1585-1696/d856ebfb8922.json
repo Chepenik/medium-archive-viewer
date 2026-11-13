@@ -1,0 +1,91 @@
+{
+  "article": {
+    "content": "![https://x.com/ConorChepenik/status/2106871149854687273](https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png)\n\n*[https://x.com/ConorChepenik/status/2106871149854687273](https://x.com/ConorChepenik/status/2106871149854687273?s=20)*\n\nGreat Sunday hitting the links with mis amigos. Had one almost hole out from about ~130. Can’t ever complain about a tap in birdie, but man that was close to an eagle. One day!\n\n10/4/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-10-05T00:34:36Z",
+    "id": "d856ebfb8922",
+    "tags": [
+      "Golf"
+    ],
+    "title": "Day 1657",
+    "url": "https://chepenikconor.medium.com/day-1657-d856ebfb8922",
+    "wordCount": 39
+  },
+  "blocks": [
+    {
+      "id": "1277",
+      "markdown": "![https://x.com/ConorChepenik/status/2106871149854687273](https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png)\n\n*[https://x.com/ConorChepenik/status/2106871149854687273](https://x.com/ConorChepenik/status/2106871149854687273?s=20)*",
+      "tag": "FIGURE",
+      "text": "https://x.com/ConorChepenik/status/2106871149854687273"
+    },
+    {
+      "id": "3d3c",
+      "markdown": "Great Sunday hitting the links with mis amigos. Had one almost hole out from about ~130. Can’t ever complain about a tap in birdie, but man that was close to an eagle. One day!",
+      "tag": "P",
+      "text": "Great Sunday hitting the links with mis amigos. Had one almost hole out from about ~130. Can’t ever complain about a tap in birdie, but man that was close to an eagle. One day!"
+    },
+    {
+      "id": "fc2a",
+      "markdown": "10/4/26",
+      "tag": "P",
+      "text": "10/4/26"
+    },
+    {
+      "id": "a5dd",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "https://x.com/ConorChepenik/status/2106871149854687273",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1164/1*-eLpZ9LLwQIZBclYa3zHXQ.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:40:34.998Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 3,
+    "capturedBlockCount": 4,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1164/format:webp/1*-eLpZ9LLwQIZBclYa3zHXQ.png",
+      "file": "assets/fbab4e27eff6f8f368a5d19d9469763cbd98f7400ac67d9c5b5558c079e9d516.webp",
+      "sha256": "fbab4e27eff6f8f368a5d19d9469763cbd98f7400ac67d9c5b5558c079e9d516",
+      "bytes": 54178,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/d856ebfb8922.html"
+}

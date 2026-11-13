@@ -1,0 +1,1152 @@
+{
+  "article": {
+    "content": "![Oh Hello Entropy](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png)\n\n*Oh Hello Entropy*\n\n**How Bitcoin Actually Works: A First Principles Guide**\n\n*From randomness to the 21 million cap: the machinery underneath Bitcoin, explained simply enough for anyone to follow and precisely enough to trust your own understanding.*\n\nAsk ten people how Bitcoin works and you will get ten slogans.\n\nDigital gold. Money without banks. An immutable ledger. A hedge against inflation.\n\nEach contains a fragment of the truth. None of them explains the machine. And the machine is where durable conviction lives.\n\nThat matters because Bitcoin asks something unusual of you. It offers the ability to hold money without asking anyone’s permission. In exchange, it hands you more responsibility for understanding exactly what you are trusting.\n\nIn January 2009, days after the network launched, cryptographer Hal Finney posted two words: “Running bitcoin.” A second computer was now receiving the same information as the first and independently checking it against the same rules. Seventeen years later, that is still the entire point.\n\nBitcoin does not work because everyone agrees with one another. It works because thousands of independent machines can receive the same data, check it against the same rules, and reject anything that fails.\n\nThat distinction, trust versus verification, is the thread running through everything that follows.\n\nWe are going to build the machine from the bottom up: randomness, keys, hashes, transactions, proof of work, nodes, consensus, and finally the 21 million supply cap. No price commentary. No hand-waving.\n\nOnce you can see the pieces, Bitcoin stops looking like financial magic.\n\nIt starts looking like a machine.\n\n**Bitcoin Does Not Have Accounts**\n\nThe easiest place to begin is with something Bitcoin does **not** have.\n\nAccounts.\n\nWhen your banking app shows $4,000, somewhere inside the bank’s systems is a database row saying you are entitled to $4,000. When money moves, the institution edits the row. That is a natural mental model, and it is also the single largest source of confusion about Bitcoin, because the Bitcoin protocol contains no accounts at all.\n\nWhat the protocol tracks are **unspent transaction outputs**, usually shortened to UTXOs: discrete pieces of bitcoin, each created by an earlier transaction and each locked by a spending condition that describes what must happen before it can be spent.\n\nA transaction consumes old outputs and creates new ones. Every output can be spent exactly once. Your wallet’s displayed “balance” is a presentation layer: software scanning the ledger for outputs its keys can unlock and adding them up. The protocol itself maintains no account under your name.\n\nSpending works like physical cash. Hand a cashier a hundred dollar bill for a thirty dollar purchase and you get change back. The bill does not get shaved down to seventy dollars. It is consumed.\n\nBitcoin works the same way. Suppose your wallet controls a UTXO worth 100,000 satoshis and you want to pay someone 30,000 sats. The old 100,000-sat output is spent completely. Your transaction creates a new 30,000-sat output for the recipient, a 69,000-sat output returning change to a fresh address your own wallet controls, and leaves the remaining 1,000 sats as a fee for the miner who includes your transaction in a block.\n\nThat one idea explains a surprising amount of Bitcoin. It also helps separate three jobs that are constantly blurred together.\n\nA **wallet** manages keys, finds the outputs you can spend, and constructs and signs transactions.\n\nA **miner** assembles transactions into a candidate block and performs proof of work in an attempt to add that block to the chain.\n\nA **fully validating node** checks every transaction and every block against Bitcoin’s rules and rejects anything that fails, no matter how much computational work is attached.\n\nThose are different powers. A miner can propose a block. A node decides whether that block is valid. No amount of mining power can make an invalid transaction valid to a node enforcing the rules.\n\nSearch the protocol for a variable called “your balance” and you will come up empty. What exists is a shared set of unspent outputs and a body of rules governing how they may be spent. Everything else is presentation.\n\nThat is our first important lesson:\n\nBitcoin is not a ledger that someone else has to maintain for you. It is a set of rules that anyone can independently check.\n\n“Anyone” is the operative word, and it deserves an honest footnote. Most people never check for themselves. They trust a wallet, an exchange, or a custodian to do it, the same way they trust a bank. That can be a reasonable choice, and we will return to the trade-offs later.\n\nThe difference is what kind of choice it is. A bank’s ledger can only ever be the bank’s. Bitcoin’s ledger can become yours the moment you run the software that checks it. The door stays open whether or not you ever walk through it.\n\n**Entropy: Where Bitcoin Security Begins**\n\nEvery satoshi you will ever control is guarded by a secret number. The entire security question compresses into one sentence: how unpredictable was that number at the moment it was created?\n\nCryptographers have a word for unpredictability: **entropy**.\n\nThe concept comes from information theory, a field effectively founded by Claude Shannon in 1948. Shannon’s insight was that uncertainty itself can be measured, the way distance can be measured in meters. His unit of measurement was the bit.\n\nYou do not need his math to understand the idea.\n\nFlip a perfectly fair coin. Before it lands, there are two equally likely outcomes. That flip carries one full bit of uncertainty.\n\nNow flip a terrible coin that lands heads 99 times out of 100. There are technically still two outcomes, but almost no uncertainty. Guess “heads” every time and you will almost always be right.\n\nThat difference is entropy: uncertainty an attacker cannot cheaply remove.\n\nHere is the trap that has emptied real wallets. A 256-bit key is a container. Entropy is what fills it. If the process generating your key can only ever produce numbers from a relatively small set, an attacker does not need to search the enormous theoretical universe of 256-bit numbers.\n\nThe attacker never brute-forces the front door. The attacker simply replays the broken machine that built your key.\n\nThis is not hypothetical.\n\nIn 2013, [a flaw in Android’s random number generation caused values that should never repeat to repeat](https://www.welivesecurity.com/2013/08/12/bitcoin-wallets-at-risk-due-to-android-security-flaw/), and Bitcoin wallets built on it produced vulnerable keys and signatures. Attackers recovered private keys and swept funds. The keys looked perfect. The process that created them was broken.\n\nThe lesson repeated itself at devastating scale in July 2026, when Coinkite disclosed that a firmware routing error had caused several generations of its COLDCARD hardware wallet to generate seeds using a software pseudorandom generator called Yasmarang instead of the device’s dedicated hardware randomness chip. The chip was physically present and fully functional the entire time. The code simply never asked it for a number.\n\nSeeds that looked perfect carried a small fraction of their advertised unpredictability, and researchers estimate attackers swept more than $100 million in bitcoin from vulnerable wallets before the flaw was identified. As of August 2026, those sweeps are still happening, even as many owners race to move their funds. Coinkite shipped corrected firmware and advised affected users to generate new seeds and migrate immediately. Protections like independent dice-roll entropy at setup or a strong BIP39 passphrase raise the attacker’s cost, but the only fully safe response is a fresh seed generated from a new wallet, with funds moved to it. A firmware update cannot repair a seed that was already born weak.\n\nIf you hold bitcoin on a potentially affected COLDCARD and are unsure what to do, do not wait. Reach out to our team at swan.com/support and we will help you work through a safe migration.\n\nIn both incidents, the cryptographic algorithms were never the weak point. The process creating the secret was. That gives us one of the most useful principles in all of Bitcoin security:\n\n**A secret is only as strong as the process that created it.**\n\nDone properly, the numbers become effectively untouchable. An honestly generated 256-bit secret defines a search space roughly 78 digits wide. No computer that could physically exist searches that space. This is why serious wallets draw randomness from dedicated hardware and combine multiple sources of unpredictability, and why some users add their own dice rolls on top. Everything downstream depends on this one step.\n\nThe difficulty is creating a number that actually is unpredictable. Without that it’s just a matter of time before the UTXO is stolen.\n\n**SHA-256: Easy to Check, Extremely Hard to Reverse**\n\nThe next building block is the cryptographic hash function. Bitcoin leans heavily on one called SHA-256.\n\nGive SHA-256 any input, the complete works of Shakespeare or a single comma, and it returns a fixed 256-bit result called a hash, or digest. Think of it as a compact fingerprint of exact data. Working backward from the fingerprint to the data is designed to be computationally infeasible. So is finding two different inputs that share a fingerprint.\n\nOne behavior makes this vivid. Capitalize a single letter in a message and roughly half the output bits flip. The new fingerprint looks statistically unrelated to the old one. Cryptographers call this the avalanche effect.\n\nThat gives Bitcoin something extremely useful: **commitments**.\n\nShow me a document today along with its hash. Ten years from now, show me the document again. I can hash it myself, and if the result matches, I have extremely strong evidence the data is identical down to the last character. Cheap to check. Hopeless to forge.\n\nBitcoin deploys this idea everywhere.\n\nTransactions are hashed into identifiers. Those identifiers are combined, pair by pair, into a single value called a Merkle root, which commits to the exact set and ordering of every transaction in a block. The Merkle root goes into the block header. The header also contains the hash of the previous block’s header, which contains the hash of the one before it.\n\nThat is the “chain” in blockchain.\n\nAlter one transaction from 2015 and its hash changes. That changes the Merkle root, which changes the block header, which breaks every header built on top of it. The modification no longer fits the history constructed after it.\n\nThe chain does not make tampering impossible. It makes tampering obvious.\n\nTwo clarifications keep this honest.\n\nFirst, a hash proves that data matches a commitment. Whether the data was valid in the first place is a separate question, answered by Bitcoin’s validation rules.\n\nSecond, hashing is not encryption. Encryption is designed to be reversed by someone holding the correct key. A cryptographic hash is designed to be irreversible by everyone, forever.\n\nHold onto that asymmetry: expensive to produce, cheap to verify. Bitcoin is about to build its entire security model on it.\n\n**Seed Phrases, Private Keys, and Addresses Are Different Things**\n\nBitcoin terminology gets messy fast. Seed phrase. Private key. Public key. Address. Signature. These objects are related, frequently confused, and never interchangeable.\n\nFor most modern wallets, the pipeline runs in one direction:\n\n**randomness → recovery words → seed → many private keys → public keys → addresses**\n\nOnly the first step involves chance. Everything after it is deterministic, meaning the same inputs always produce the same outputs.\n\nUnder the widely used BIP39 standard, twelve recovery words represent 128 bits of underlying entropy plus a built-in checksum. Twenty-four words represent 256 bits. Those words, together with an optional passphrase, are processed into a seed. A companion standard called BIP32 then grows that seed into an entire family tree of keys: one master secret deterministically producing effectively unlimited children.\n\nThis is one of the great usability breakthroughs of modern Bitcoin. Instead of separately backing up every key your wallet will ever create, you protect one recovery secret from which everything else can be recreated. Twelve words on paper can restore a wallet containing thousands of addresses.\n\nIt also concentrates responsibility enormously.\n\nAnyone who obtains your recovery words may be able to reconstruct your wallet. Lose them, and you may lose the ability to reconstruct it yourself.\n\n**What does a BIP39 passphrase actually do?**\n\nBIP39 allows an optional passphrase, sometimes confusingly called a “25th word.”\n\nIt does not password-protect the same wallet. It changes the seed that gets derived.\n\nEvery passphrase, including a mistyped one, produces a mathematically valid seed and therefore a valid wallet. Enter one wrong character during recovery and no error message appears anywhere. You simply open a different, empty wallet.\n\nThat behavior enables powerful setups, including a second factor that lives only in your head. It has also stranded fortunes behind typos nobody could reconstruct.\n\nThe operational rule is simple. If you use a passphrase, back it up as carefully as the words themselves. And whatever custody method you choose, test the complete recovery process with a small amount before trusting it with a meaningful one.\n\nA backup you have never tested is an assumption.\n\n**What a Private Key Actually Does**\n\nA private key gives you exactly one power: the ability to produce valid cryptographic signatures.\n\nBitcoin uses an elliptic curve called secp256k1. From a private key, software can efficiently derive a corresponding public key. Reversing that process, recovering the private key from the public key, is considered computationally infeasible. Historically Bitcoin used ECDSA signatures; since the Taproot upgrade activated in November 2021, it also supports Schnorr signatures. The names matter less than the property they share.\n\nA signature proves a transaction was authorized by the correct key, and it proves this without exposing the key.\n\nThis is how the network can answer the question that matters:\n\n**Was the required spending authority demonstrated?**\n\nwithout ever needing to know:\n\n**What is the spender’s secret?**\n\nNotice what signatures do *not* provide. They do not make Bitcoin private. The base ledger is public, and confidentiality was never part of the base-layer promise. Privacy on Bitcoin depends on how addresses, coins, and transactions are used, and it requires deliberate technique.\n\nOne final correction to the folk model. Bitcoin does not place coins “inside” an address. An address is closer to an instruction than a location: it tells a sender how to construct a lock your keys can open. Coins never travel into an address and never sit inside one.\n\nYour wallet holds keys. The blockchain records outputs. The relationship between the two is what gives you spending control.\n\n**How a Bitcoin Transaction Actually Works**\n\nStrip a transaction to its skeleton and a single identity remains: the value coming in must equal the value going out plus the fee.\n\nEach input references a specific existing output and supplies whatever satisfies its spending condition, usually a signature. Each output carries an amount and a fresh lock. The fee appears nowhere as a field. It is the silence between the numbers: the gap between inputs and outputs, which the winning miner is permitted to keep.\n\nReturn to our earlier example. Your wallet spends a 100,000-sat output and creates two new ones: 30,000 sats for the person you are paying and 69,000 sats of change back to itself. The missing 1,000 sats become the fee.\n\nChange is what makes the arithmetic balance, and forgetting it is catastrophic. If your wallet failed to create that 69,000-sat change output, those sats would not quietly stay yours. The entire leftover would become the fee. Careless software has donated life-changing sums to miners in exactly this way.\n\nA validating node checks far more than the arithmetic. It checks that the outputs being spent exist. That they have not already been spent. That the scripts and signatures satisfy the spending conditions. That amounts stay within permitted ranges.\n\nAt no point does the node trust the wallet that built the transaction, the company whose logo is on that wallet, or the peer that relayed it. It checks.\n\nTwo more separations keep the picture sharp.\n\nValidity is separate from confirmation. A perfectly valid transaction can sit unconfirmed, waiting for a miner to include it in a block. Confirmation means a valid transaction has been placed into Bitcoin’s proof-of-work history, and every additional block on top increases the work that would have to be redone to replace that history.\n\nValidity is also separate from privacy. Which coins you select and where your change lands are visible on a public ledger. The protocol grades your arithmetic. Discretion is your job.\n\n**Proof of Work: Hard to Produce, Easy to Check**\n\nNow we reach the mechanism people usually mean when they say “mining.” Here is the actual rule, stated precisely, because the popular version is wrong in an instructive way.\n\nA miner constructs a candidate block. The block’s 80-byte header contains, among other things, the previous block’s hash, the Merkle root committing to the block’s transactions, a timestamp, the current difficulty target in encoded form, and a field the miner can freely change.\n\nHash that header twice with SHA-256. Read the result as one enormous number. If that number is at or below the network’s current target, the proof of work is valid. Above the target, the block is worthless.\n\nPeople often describe this as “finding a hash with enough leading zeros.” Useful picture. The real rule is a numerical comparison against a target.\n\nWhy is mining expensive? Because SHA-256 cannot be steered. There is no way to calculate a winning answer directly. Miners adjust the candidate header, hash, compare, and repeat. Each attempt is another lottery ticket, and the lottery has no memory. A failed attempt brings the next one no closer to success.\n\nModern mining machines each perform hundreds of trillions of attempts per second. Across the whole network, the number has no everyday name.\n\nEventually someone wins. And here is the beautiful asymmetry:\n\n**Finding a valid proof may require an industrial facility running around the clock. Checking it requires one calculation. Your phone verifies in microseconds what a warehouse full of machines spent enormous energy finding.**\n\nBitcoin exploits this over and over: expensive to produce, cheap to verify.\n\nEvery 2,016 blocks, roughly every two weeks, the network recalculates the target based on how quickly the previous stretch was mined, aiming to keep blocks arriving about every ten minutes on average. Difficulty behaves like a thermostat for block production. If enormous amounts of hardware join, blocks briefly arrive faster and difficulty rises. If hardware leaves, difficulty eventually falls.\n\nNotice what this means for money creation. Mining competition changes the difficulty of winning. It does not rewrite the monetary rules. Buying more machines earns a miner a larger share of the same schedule, never a faster schedule.\n\nWork also settles the question of competing histories. When two valid chains exist, nodes follow the one carrying the greatest cumulative proof of work. Rewriting an old block means redoing its work plus the work of every block above it, while honest miners keep extending the tip. The cost of that race compounds with every confirmation.\n\n**Proof of Work Does Not Let Miners Change Bitcoin’s Rules**\n\nThis point deserves its own section, because most explainers miss it.\n\nA miner could spend staggering amounts of energy producing a block with flawless proof of work that contains one invalid transaction. Every validating node on earth rejects it. All that energy, wasted.\n\nProof of work answers one question: among competing valid histories, which one carries the most work? Validation answers another: is this history allowed by the rules at all?\n\nWork buys a block a place in line. Validation decides whether it deserves the place. Without proof of work, Bitcoin would have no objective way to order competing histories. Without validation, proof of work would become raw computational authority.\n\nBitcoin requires both, and neither can substitute for the other.\n\n**Consensus Without a Referee**\n\nPeople say things like “the network decided.” The phrase hides its own mechanism, because there is no computer called *the Bitcoin network* issuing verdicts. No CEO. No central server. No quorum call. Ordinary block validation involves no voting at all.\n\nYour node receives data from its peers and evaluates it locally. Are the transactions valid? Is the proof of work sufficient? Does the block create too much bitcoin? Is anything double-spent? If something fails, your node rejects it and moves on.\n\nTens of thousands of other nodes are independently doing the same thing.\n\nWhen nodes enforce compatible rules and see the same valid chains, they converge on the valid chain with the most accumulated work. That is Bitcoin consensus in its most useful sense. Consensus here does not mean universal agreement. It means independent verification producing convergence.\n\nPower in this system is deliberately divided.\n\nMiners choose transaction ordering and spend energy proposing blocks. Nodes accept or reject those blocks against the consensus rules. And economic actors, meaning the users, businesses, and holders, decide which rule set defines the asset they will accept, a decision expressed through the software they run and the payments they honor. Each power checks the others. None commands the others.\n\nOne more distinction for readers going deeper: **consensus rules and policy rules are not the same thing.**\n\nConsensus rules determine what may exist in the blockchain at all. Policy rules determine what an individual node is willing to relay or hold in its mempool before confirmation. A transaction can be perfectly valid under consensus rules and still be declined by the default relay policy of some nodes.\n\nOnly the first layer defines Bitcoin. The second is a local choice.\n\n**What Happens When People Disagree About the Rules?**\n\nSoftware is text. Anyone can edit their copy. So what stops a developer, a miner, or a government from simply changing Bitcoin?\n\nNothing stops them from changing their copy. And changing your copy does not change mine.\n\nSuppose someone modifies the software so a miner can create twice as much bitcoin per block. The modified software considers those blocks valid. Every unmodified node considers them invalid and rejects them. The two rule sets stop agreeing about which blocks belong to Bitcoin, and the result is a fork: two networks, two assets.\n\nThis is not theoretical. In 2017, a faction that wanted larger blocks split off as Bitcoin Cash. The market immediately priced the two assets very differently, and the chain enforcing the existing rules kept the name, the liquidity, and the economic weight. Nothing about that outcome was automatic. It was verification plus choice, exercised at scale. This is one of the deepest ideas in the system:\n\n**You do not need permission to change Bitcoin’s code. You also do not have the power to force everyone else to accept your change.** To dig deeper into this topic check out Swan’s CTO, Yan Pritzker’s [recent article.](https://www.swanbitcoin.com/education/a-brief-history-of-bitcoin-forks/)\n\n**The 21 Million Cap Is Something Your Node Enforces**\n\nWe can now understand Bitcoin’s monetary policy without mythology.\n\nThe first transaction in every block is special. It is called the **coinbase transaction**, and unlike every other transaction, it spends no existing outputs. It is where new bitcoin enters the world. It allows the miner to claim the block subsidy permitted at that height, plus the fees from the block’s transactions.\n\nThe miner does not get to choose the number. Every validating node independently computes the maximum reward allowed at that block height. A coinbase claiming even one satoshi more makes the entire block invalid.\n\nBitcoin’s monetary policy is exactly this: an arithmetic check performed continuously, all over the world, by machines that answer only to their operators.\n\nThe subsidy began at 50 BTC per block in January 2009 and cuts in half every 210,000 blocks, roughly every four years. It fell to 25 in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The next halving is expected in 2028.\n\nBecause Bitcoin counts value in whole satoshis, you cannot halve the subsidy forever. Around the year 2140, it rounds down to zero. Sum the entire schedule and the theoretical ceiling lands at 20,999,999.9769 BTC, which is why everyone simply says 21 million. The number of coins actually available is lower still, since some have been provably destroyed or permanently lost.\n\nAfter the final halving, miners will earn transaction fees and no subsidy. That incentive transition will play out over more than a century, and it is a question serious observers watch rather than wave away.\n\n**Could the 21 million cap change?**\n\nThis deserves a careful, honest answer.\n\nThe code could change trivially. A fork with 42 million coins compiles this afternoon. But the moment it diverges from the rules the economic majority enforces, it becomes a different asset, while the existing one continues untouched on every node still checking.\n\nChanging Bitcoin’s supply therefore requires convincing the very people whose wealth depends on the cap to abandon it. Simultaneously. In public. Against their own interests.\n\nSo call the cap what it is. It is not a law of physics, and honest observers should say so. It is an openly published rule backed by verification so cheap that machines around the world perform it continuously. That makes it stronger than any promise, because promises require trusting the promiser. And it remains durable for exactly as long as its users keep verifying, which is the best guarantee available anywhere in monetary history.\n\nYou do not have to trust anyone’s word that miners followed the supply schedule. Your node can check.\n\n**What a Full Node Actually Gives You**\n\nThis brings us to the practical meaning of “Don’t trust, verify.”\n\nStart with what a full node does *not* do. It does not make your private keys secure. It does not stop you from sending bitcoin to the wrong person. It does not verify that the computer it runs on is uncompromised.\n\nWhat it does is specific and valuable:\n\n**It lets you personally enforce Bitcoin’s rules instead of asking somebody else’s server what Bitcoin’s ledger says.**\n\nWithout your own node, your wallet asks someone else’s infrastructure the important questions. Which transactions exist? Has mine confirmed? Which chain is current? A reputable provider will usually answer honestly. But you are trusting the provider.\n\nRunning your own node moves that trust boundary back toward you.\n\nAnd this reveals something important about Bitcoin. Verification is not binary. It is a spectrum of responsibilities.\n\nYou might generate your own keys but use someone else’s node. You might run your own node but trust the hardware it runs on. You might use a hardware signer but trust the manufacturer’s firmware. You might use multisignature and spread signing authority across several devices. You might use collaborative custody and deliberately outsource part of the operational burden.\n\nNone of these choices can be evaluated with a slogan.\n\n**Every custody architecture moves trust somewhere. The goal is to know where you moved it.**\n\n**The Whole Machine**\n\nPut it all together.\n\nEntropy makes keys unguessable. Hashes turn any data into fingerprints anyone can check in microseconds. Signatures prove authorization while revealing nothing. Transactions consume old outputs and create new ones under an arithmetic identity no participant can fudge. Proof of work makes writing history expensive, rewriting it more expensive, and verifying it nearly free. Nodes check everything and defer to no one. The subsidy schedule caps supply at 21 million, and anyone can audit that cap on hardware costing less than a new iPhone.\n\nWhat remains to be trusted shrinks to mathematics, open source code you are free to read, and the incentives of strangers you will never meet. Everything else, you can verify.\n\nBitcoin does not reduce every trust assumption to zero. You still rely on software, hardware, cryptographic assumptions, your own operational security, the integrity of your backups, and, unless you personally audit every component, work performed by other people. The COLDCARD incident was a powerful reminder that the hidden assumptions are the ones that can hurt the most.\n\nWhat Bitcoin offers is something previous monetary systems rarely did: the ability to keep pulling those assumptions apart and asking, can I verify this myself?\n\nAnd when the answer is no: whom am I trusting, what exactly am I trusting them to do, and what happens if they fail?\n\nThat is the honest reading of “Don’t trust, verify.” It was never “trust nobody.”\n\n**Know what you are trusting. Verify what matters. Understand the trade-offs when you cannot.**\n\nThat is what began when a second computer, Hal Finney’s, started checking the rules in January 2009. [“Running bitcoin”](https://x.com/halfin/status/1110302988) described a machine. It also quietly described a philosophy: money whose promises you can audit yourself.\n\n**Why This Matters for How You Hold Bitcoin**\n\nOnce you understand Bitcoin mechanically, custody stops being a matter of slogans and becomes a matter of trade-offs.\n\nLeaving bitcoin with a custodian means trusting that institution to safeguard keys and honor your claim. Withdrawing to your own wallet transfers that responsibility to you. A hardware wallet isolates signing keys from an internet-connected computer, and it creates new responsibilities around seed generation, backups, firmware, and physical security. Multisignature reduces dependence on any single key and adds coordination and recovery complexity. Collaborative custody distributes those responsibilities between you and a service provider.\n\nThere is no custody architecture with zero trade-offs. There are only architectures whose trade-offs you understand and architectures whose trade-offs you do not.\n\nThat is why education has to come before product selection, and it is why Swan is a Bitcoin-only company by design. Conviction built on mechanism outlasts conviction built on price. Investors who understand what a node verifies hold differently through drawdowns, plan custody more deliberately, and think in decades instead of quarters.\n\nEverything Swan offers maps to a different point on that responsibility spectrum: automated recurring purchases for steady accumulation, the Swan IRA for tax-advantaged exposure, Swan Vault for resilient self-custody, and Swan Generations so you can make sure your children are gifted the hardest money known to man. None of it changes the underlying principle. The more clearly you understand Bitcoin’s trust boundaries, the more deliberately you can decide which responsibilities to keep and which to delegate. Read the mechanism. Understand the trade-offs. Verify what you can.\n\nThen choose the architecture that fits the risks you actually face.\n\n8/17/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-18T03:05:45Z",
+    "id": "57f8e93c01ed",
+    "readingTime": 20,
+    "tags": [],
+    "title": "Day 1609",
+    "url": "https://chepenikconor.medium.com/day-1609-57f8e93c01ed",
+    "wordCount": 4998
+  },
+  "blocks": [
+    {
+      "id": "a88e",
+      "markdown": "![Oh Hello Entropy](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png)\n\n*Oh Hello Entropy*",
+      "tag": "FIGURE",
+      "text": "Oh Hello Entropy"
+    },
+    {
+      "id": "32ef",
+      "markdown": "**How Bitcoin Actually Works: A First Principles Guide**",
+      "tag": "P",
+      "text": "How Bitcoin Actually Works: A First Principles Guide"
+    },
+    {
+      "id": "f914",
+      "markdown": "*From randomness to the 21 million cap: the machinery underneath Bitcoin, explained simply enough for anyone to follow and precisely enough to trust your own understanding.*",
+      "tag": "P",
+      "text": "From randomness to the 21 million cap: the machinery underneath Bitcoin, explained simply enough for anyone to follow and precisely enough to trust your own understanding."
+    },
+    {
+      "id": "3ed4",
+      "markdown": "Ask ten people how Bitcoin works and you will get ten slogans.",
+      "tag": "P",
+      "text": "Ask ten people how Bitcoin works and you will get ten slogans."
+    },
+    {
+      "id": "2f06",
+      "markdown": "Digital gold. Money without banks. An immutable ledger. A hedge against inflation.",
+      "tag": "P",
+      "text": "Digital gold. Money without banks. An immutable ledger. A hedge against inflation."
+    },
+    {
+      "id": "9280",
+      "markdown": "Each contains a fragment of the truth. None of them explains the machine. And the machine is where durable conviction lives.",
+      "tag": "P",
+      "text": "Each contains a fragment of the truth. None of them explains the machine. And the machine is where durable conviction lives."
+    },
+    {
+      "id": "61cc",
+      "markdown": "That matters because Bitcoin asks something unusual of you. It offers the ability to hold money without asking anyone’s permission. In exchange, it hands you more responsibility for understanding exactly what you are trusting.",
+      "tag": "P",
+      "text": "That matters because Bitcoin asks something unusual of you. It offers the ability to hold money without asking anyone’s permission. In exchange, it hands you more responsibility for understanding exactly what you are trusting."
+    },
+    {
+      "id": "e84e",
+      "markdown": "In January 2009, days after the network launched, cryptographer Hal Finney posted two words: “Running bitcoin.” A second computer was now receiving the same information as the first and independently checking it against the same rules. Seventeen years later, that is still the entire point.",
+      "tag": "P",
+      "text": "In January 2009, days after the network launched, cryptographer Hal Finney posted two words: “Running bitcoin.” A second computer was now receiving the same information as the first and independently checking it against the same rules. Seventeen years later, that is still the entire point."
+    },
+    {
+      "id": "fe90",
+      "markdown": "Bitcoin does not work because everyone agrees with one another. It works because thousands of independent machines can receive the same data, check it against the same rules, and reject anything that fails.",
+      "tag": "P",
+      "text": "Bitcoin does not work because everyone agrees with one another. It works because thousands of independent machines can receive the same data, check it against the same rules, and reject anything that fails."
+    },
+    {
+      "id": "5c8b",
+      "markdown": "That distinction, trust versus verification, is the thread running through everything that follows.",
+      "tag": "P",
+      "text": "That distinction, trust versus verification, is the thread running through everything that follows."
+    },
+    {
+      "id": "0d0f",
+      "markdown": "We are going to build the machine from the bottom up: randomness, keys, hashes, transactions, proof of work, nodes, consensus, and finally the 21 million supply cap. No price commentary. No hand-waving.",
+      "tag": "P",
+      "text": "We are going to build the machine from the bottom up: randomness, keys, hashes, transactions, proof of work, nodes, consensus, and finally the 21 million supply cap. No price commentary. No hand-waving."
+    },
+    {
+      "id": "57ce",
+      "markdown": "Once you can see the pieces, Bitcoin stops looking like financial magic.",
+      "tag": "P",
+      "text": "Once you can see the pieces, Bitcoin stops looking like financial magic."
+    },
+    {
+      "id": "fe1c",
+      "markdown": "It starts looking like a machine.",
+      "tag": "P",
+      "text": "It starts looking like a machine."
+    },
+    {
+      "id": "9985",
+      "markdown": "**Bitcoin Does Not Have Accounts**",
+      "tag": "P",
+      "text": "Bitcoin Does Not Have Accounts"
+    },
+    {
+      "id": "0899",
+      "markdown": "The easiest place to begin is with something Bitcoin does **not** have.",
+      "tag": "P",
+      "text": "The easiest place to begin is with something Bitcoin does not have."
+    },
+    {
+      "id": "8442",
+      "markdown": "Accounts.",
+      "tag": "P",
+      "text": "Accounts."
+    },
+    {
+      "id": "daa3",
+      "markdown": "When your banking app shows $4,000, somewhere inside the bank’s systems is a database row saying you are entitled to $4,000. When money moves, the institution edits the row. That is a natural mental model, and it is also the single largest source of confusion about Bitcoin, because the Bitcoin protocol contains no accounts at all.",
+      "tag": "P",
+      "text": "When your banking app shows $4,000, somewhere inside the bank’s systems is a database row saying you are entitled to $4,000. When money moves, the institution edits the row. That is a natural mental model, and it is also the single largest source of confusion about Bitcoin, because the Bitcoin protocol contains no accounts at all."
+    },
+    {
+      "id": "46da",
+      "markdown": "What the protocol tracks are **unspent transaction outputs**, usually shortened to UTXOs: discrete pieces of bitcoin, each created by an earlier transaction and each locked by a spending condition that describes what must happen before it can be spent.",
+      "tag": "P",
+      "text": "What the protocol tracks are unspent transaction outputs, usually shortened to UTXOs: discrete pieces of bitcoin, each created by an earlier transaction and each locked by a spending condition that describes what must happen before it can be spent."
+    },
+    {
+      "id": "ce78",
+      "markdown": "A transaction consumes old outputs and creates new ones. Every output can be spent exactly once. Your wallet’s displayed “balance” is a presentation layer: software scanning the ledger for outputs its keys can unlock and adding them up. The protocol itself maintains no account under your name.",
+      "tag": "P",
+      "text": "A transaction consumes old outputs and creates new ones. Every output can be spent exactly once. Your wallet’s displayed “balance” is a presentation layer: software scanning the ledger for outputs its keys can unlock and adding them up. The protocol itself maintains no account under your name."
+    },
+    {
+      "id": "f235",
+      "markdown": "Spending works like physical cash. Hand a cashier a hundred dollar bill for a thirty dollar purchase and you get change back. The bill does not get shaved down to seventy dollars. It is consumed.",
+      "tag": "P",
+      "text": "Spending works like physical cash. Hand a cashier a hundred dollar bill for a thirty dollar purchase and you get change back. The bill does not get shaved down to seventy dollars. It is consumed."
+    },
+    {
+      "id": "4a54",
+      "markdown": "Bitcoin works the same way. Suppose your wallet controls a UTXO worth 100,000 satoshis and you want to pay someone 30,000 sats. The old 100,000-sat output is spent completely. Your transaction creates a new 30,000-sat output for the recipient, a 69,000-sat output returning change to a fresh address your own wallet controls, and leaves the remaining 1,000 sats as a fee for the miner who includes your transaction in a block.",
+      "tag": "P",
+      "text": "Bitcoin works the same way. Suppose your wallet controls a UTXO worth 100,000 satoshis and you want to pay someone 30,000 sats. The old 100,000-sat output is spent completely. Your transaction creates a new 30,000-sat output for the recipient, a 69,000-sat output returning change to a fresh address your own wallet controls, and leaves the remaining 1,000 sats as a fee for the miner who includes your transaction in a block."
+    },
+    {
+      "id": "f740",
+      "markdown": "That one idea explains a surprising amount of Bitcoin. It also helps separate three jobs that are constantly blurred together.",
+      "tag": "P",
+      "text": "That one idea explains a surprising amount of Bitcoin. It also helps separate three jobs that are constantly blurred together."
+    },
+    {
+      "id": "042c",
+      "markdown": "A **wallet** manages keys, finds the outputs you can spend, and constructs and signs transactions.",
+      "tag": "P",
+      "text": "A wallet manages keys, finds the outputs you can spend, and constructs and signs transactions."
+    },
+    {
+      "id": "22b8",
+      "markdown": "A **miner** assembles transactions into a candidate block and performs proof of work in an attempt to add that block to the chain.",
+      "tag": "P",
+      "text": "A miner assembles transactions into a candidate block and performs proof of work in an attempt to add that block to the chain."
+    },
+    {
+      "id": "9128",
+      "markdown": "A **fully validating node** checks every transaction and every block against Bitcoin’s rules and rejects anything that fails, no matter how much computational work is attached.",
+      "tag": "P",
+      "text": "A fully validating node checks every transaction and every block against Bitcoin’s rules and rejects anything that fails, no matter how much computational work is attached."
+    },
+    {
+      "id": "7b27",
+      "markdown": "Those are different powers. A miner can propose a block. A node decides whether that block is valid. No amount of mining power can make an invalid transaction valid to a node enforcing the rules.",
+      "tag": "P",
+      "text": "Those are different powers. A miner can propose a block. A node decides whether that block is valid. No amount of mining power can make an invalid transaction valid to a node enforcing the rules."
+    },
+    {
+      "id": "ad55",
+      "markdown": "Search the protocol for a variable called “your balance” and you will come up empty. What exists is a shared set of unspent outputs and a body of rules governing how they may be spent. Everything else is presentation.",
+      "tag": "P",
+      "text": "Search the protocol for a variable called “your balance” and you will come up empty. What exists is a shared set of unspent outputs and a body of rules governing how they may be spent. Everything else is presentation."
+    },
+    {
+      "id": "3998",
+      "markdown": "That is our first important lesson:",
+      "tag": "P",
+      "text": "That is our first important lesson:"
+    },
+    {
+      "id": "a2bc",
+      "markdown": "Bitcoin is not a ledger that someone else has to maintain for you. It is a set of rules that anyone can independently check.",
+      "tag": "P",
+      "text": "Bitcoin is not a ledger that someone else has to maintain for you. It is a set of rules that anyone can independently check."
+    },
+    {
+      "id": "a42d",
+      "markdown": "“Anyone” is the operative word, and it deserves an honest footnote. Most people never check for themselves. They trust a wallet, an exchange, or a custodian to do it, the same way they trust a bank. That can be a reasonable choice, and we will return to the trade-offs later.",
+      "tag": "P",
+      "text": "“Anyone” is the operative word, and it deserves an honest footnote. Most people never check for themselves. They trust a wallet, an exchange, or a custodian to do it, the same way they trust a bank. That can be a reasonable choice, and we will return to the trade-offs later."
+    },
+    {
+      "id": "a1b7",
+      "markdown": "The difference is what kind of choice it is. A bank’s ledger can only ever be the bank’s. Bitcoin’s ledger can become yours the moment you run the software that checks it. The door stays open whether or not you ever walk through it.",
+      "tag": "P",
+      "text": "The difference is what kind of choice it is. A bank’s ledger can only ever be the bank’s. Bitcoin’s ledger can become yours the moment you run the software that checks it. The door stays open whether or not you ever walk through it."
+    },
+    {
+      "id": "8ed9",
+      "markdown": "**Entropy: Where Bitcoin Security Begins**",
+      "tag": "P",
+      "text": "Entropy: Where Bitcoin Security Begins"
+    },
+    {
+      "id": "2c2f",
+      "markdown": "Every satoshi you will ever control is guarded by a secret number. The entire security question compresses into one sentence: how unpredictable was that number at the moment it was created?",
+      "tag": "P",
+      "text": "Every satoshi you will ever control is guarded by a secret number. The entire security question compresses into one sentence: how unpredictable was that number at the moment it was created?"
+    },
+    {
+      "id": "b7cd",
+      "markdown": "Cryptographers have a word for unpredictability: **entropy**.",
+      "tag": "P",
+      "text": "Cryptographers have a word for unpredictability: entropy."
+    },
+    {
+      "id": "25db",
+      "markdown": "The concept comes from information theory, a field effectively founded by Claude Shannon in 1948. Shannon’s insight was that uncertainty itself can be measured, the way distance can be measured in meters. His unit of measurement was the bit.",
+      "tag": "P",
+      "text": "The concept comes from information theory, a field effectively founded by Claude Shannon in 1948. Shannon’s insight was that uncertainty itself can be measured, the way distance can be measured in meters. His unit of measurement was the bit."
+    },
+    {
+      "id": "78e6",
+      "markdown": "You do not need his math to understand the idea.",
+      "tag": "P",
+      "text": "You do not need his math to understand the idea."
+    },
+    {
+      "id": "a37d",
+      "markdown": "Flip a perfectly fair coin. Before it lands, there are two equally likely outcomes. That flip carries one full bit of uncertainty.",
+      "tag": "P",
+      "text": "Flip a perfectly fair coin. Before it lands, there are two equally likely outcomes. That flip carries one full bit of uncertainty."
+    },
+    {
+      "id": "cd41",
+      "markdown": "Now flip a terrible coin that lands heads 99 times out of 100. There are technically still two outcomes, but almost no uncertainty. Guess “heads” every time and you will almost always be right.",
+      "tag": "P",
+      "text": "Now flip a terrible coin that lands heads 99 times out of 100. There are technically still two outcomes, but almost no uncertainty. Guess “heads” every time and you will almost always be right."
+    },
+    {
+      "id": "ad7e",
+      "markdown": "That difference is entropy: uncertainty an attacker cannot cheaply remove.",
+      "tag": "P",
+      "text": "That difference is entropy: uncertainty an attacker cannot cheaply remove."
+    },
+    {
+      "id": "6ae1",
+      "markdown": "Here is the trap that has emptied real wallets. A 256-bit key is a container. Entropy is what fills it. If the process generating your key can only ever produce numbers from a relatively small set, an attacker does not need to search the enormous theoretical universe of 256-bit numbers.",
+      "tag": "P",
+      "text": "Here is the trap that has emptied real wallets. A 256-bit key is a container. Entropy is what fills it. If the process generating your key can only ever produce numbers from a relatively small set, an attacker does not need to search the enormous theoretical universe of 256-bit numbers."
+    },
+    {
+      "id": "07d8",
+      "markdown": "The attacker never brute-forces the front door. The attacker simply replays the broken machine that built your key.",
+      "tag": "P",
+      "text": "The attacker never brute-forces the front door. The attacker simply replays the broken machine that built your key."
+    },
+    {
+      "id": "5545",
+      "markdown": "This is not hypothetical.",
+      "tag": "P",
+      "text": "This is not hypothetical."
+    },
+    {
+      "id": "7f06",
+      "markdown": "In 2013, [a flaw in Android’s random number generation caused values that should never repeat to repeat](https://www.welivesecurity.com/2013/08/12/bitcoin-wallets-at-risk-due-to-android-security-flaw/), and Bitcoin wallets built on it produced vulnerable keys and signatures. Attackers recovered private keys and swept funds. The keys looked perfect. The process that created them was broken.",
+      "tag": "P",
+      "text": "In 2013, a flaw in Android’s random number generation caused values that should never repeat to repeat, and Bitcoin wallets built on it produced vulnerable keys and signatures. Attackers recovered private keys and swept funds. The keys looked perfect. The process that created them was broken."
+    },
+    {
+      "id": "e693",
+      "markdown": "The lesson repeated itself at devastating scale in July 2026, when Coinkite disclosed that a firmware routing error had caused several generations of its COLDCARD hardware wallet to generate seeds using a software pseudorandom generator called Yasmarang instead of the device’s dedicated hardware randomness chip. The chip was physically present and fully functional the entire time. The code simply never asked it for a number.",
+      "tag": "P",
+      "text": "The lesson repeated itself at devastating scale in July 2026, when Coinkite disclosed that a firmware routing error had caused several generations of its COLDCARD hardware wallet to generate seeds using a software pseudorandom generator called Yasmarang instead of the device’s dedicated hardware randomness chip. The chip was physically present and fully functional the entire time. The code simply never asked it for a number."
+    },
+    {
+      "id": "e244",
+      "markdown": "Seeds that looked perfect carried a small fraction of their advertised unpredictability, and researchers estimate attackers swept more than $100 million in bitcoin from vulnerable wallets before the flaw was identified. As of August 2026, those sweeps are still happening, even as many owners race to move their funds. Coinkite shipped corrected firmware and advised affected users to generate new seeds and migrate immediately. Protections like independent dice-roll entropy at setup or a strong BIP39 passphrase raise the attacker’s cost, but the only fully safe response is a fresh seed generated from a new wallet, with funds moved to it. A firmware update cannot repair a seed that was already born weak.",
+      "tag": "P",
+      "text": "Seeds that looked perfect carried a small fraction of their advertised unpredictability, and researchers estimate attackers swept more than $100 million in bitcoin from vulnerable wallets before the flaw was identified. As of August 2026, those sweeps are still happening, even as many owners race to move their funds. Coinkite shipped corrected firmware and advised affected users to generate new seeds and migrate immediately. Protections like independent dice-roll entropy at setup or a strong BIP39 passphrase raise the attacker’s cost, but the only fully safe response is a fresh seed generated from a new wallet, with funds moved to it. A firmware update cannot repair a seed that was already born weak."
+    },
+    {
+      "id": "4552",
+      "markdown": "If you hold bitcoin on a potentially affected COLDCARD and are unsure what to do, do not wait. Reach out to our team at swan.com/support and we will help you work through a safe migration.",
+      "tag": "P",
+      "text": "If you hold bitcoin on a potentially affected COLDCARD and are unsure what to do, do not wait. Reach out to our team at swan.com/support and we will help you work through a safe migration."
+    },
+    {
+      "id": "87c3",
+      "markdown": "In both incidents, the cryptographic algorithms were never the weak point. The process creating the secret was. That gives us one of the most useful principles in all of Bitcoin security:",
+      "tag": "P",
+      "text": "In both incidents, the cryptographic algorithms were never the weak point. The process creating the secret was. That gives us one of the most useful principles in all of Bitcoin security:"
+    },
+    {
+      "id": "1ea2",
+      "markdown": "**A secret is only as strong as the process that created it.**",
+      "tag": "P",
+      "text": "A secret is only as strong as the process that created it."
+    },
+    {
+      "id": "3b41",
+      "markdown": "Done properly, the numbers become effectively untouchable. An honestly generated 256-bit secret defines a search space roughly 78 digits wide. No computer that could physically exist searches that space. This is why serious wallets draw randomness from dedicated hardware and combine multiple sources of unpredictability, and why some users add their own dice rolls on top. Everything downstream depends on this one step.",
+      "tag": "P",
+      "text": "Done properly, the numbers become effectively untouchable. An honestly generated 256-bit secret defines a search space roughly 78 digits wide. No computer that could physically exist searches that space. This is why serious wallets draw randomness from dedicated hardware and combine multiple sources of unpredictability, and why some users add their own dice rolls on top. Everything downstream depends on this one step."
+    },
+    {
+      "id": "e7f0",
+      "markdown": "The difficulty is creating a number that actually is unpredictable. Without that it’s just a matter of time before the UTXO is stolen.",
+      "tag": "P",
+      "text": "The difficulty is creating a number that actually is unpredictable. Without that it’s just a matter of time before the UTXO is stolen."
+    },
+    {
+      "id": "9399",
+      "markdown": "**SHA-256: Easy to Check, Extremely Hard to Reverse**",
+      "tag": "P",
+      "text": "SHA-256: Easy to Check, Extremely Hard to Reverse"
+    },
+    {
+      "id": "9983",
+      "markdown": "The next building block is the cryptographic hash function. Bitcoin leans heavily on one called SHA-256.",
+      "tag": "P",
+      "text": "The next building block is the cryptographic hash function. Bitcoin leans heavily on one called SHA-256."
+    },
+    {
+      "id": "4f9a",
+      "markdown": "Give SHA-256 any input, the complete works of Shakespeare or a single comma, and it returns a fixed 256-bit result called a hash, or digest. Think of it as a compact fingerprint of exact data. Working backward from the fingerprint to the data is designed to be computationally infeasible. So is finding two different inputs that share a fingerprint.",
+      "tag": "P",
+      "text": "Give SHA-256 any input, the complete works of Shakespeare or a single comma, and it returns a fixed 256-bit result called a hash, or digest. Think of it as a compact fingerprint of exact data. Working backward from the fingerprint to the data is designed to be computationally infeasible. So is finding two different inputs that share a fingerprint."
+    },
+    {
+      "id": "0ec6",
+      "markdown": "One behavior makes this vivid. Capitalize a single letter in a message and roughly half the output bits flip. The new fingerprint looks statistically unrelated to the old one. Cryptographers call this the avalanche effect.",
+      "tag": "P",
+      "text": "One behavior makes this vivid. Capitalize a single letter in a message and roughly half the output bits flip. The new fingerprint looks statistically unrelated to the old one. Cryptographers call this the avalanche effect."
+    },
+    {
+      "id": "dcf6",
+      "markdown": "That gives Bitcoin something extremely useful: **commitments**.",
+      "tag": "P",
+      "text": "That gives Bitcoin something extremely useful: commitments."
+    },
+    {
+      "id": "4ba4",
+      "markdown": "Show me a document today along with its hash. Ten years from now, show me the document again. I can hash it myself, and if the result matches, I have extremely strong evidence the data is identical down to the last character. Cheap to check. Hopeless to forge.",
+      "tag": "P",
+      "text": "Show me a document today along with its hash. Ten years from now, show me the document again. I can hash it myself, and if the result matches, I have extremely strong evidence the data is identical down to the last character. Cheap to check. Hopeless to forge."
+    },
+    {
+      "id": "6816",
+      "markdown": "Bitcoin deploys this idea everywhere.",
+      "tag": "P",
+      "text": "Bitcoin deploys this idea everywhere."
+    },
+    {
+      "id": "0f98",
+      "markdown": "Transactions are hashed into identifiers. Those identifiers are combined, pair by pair, into a single value called a Merkle root, which commits to the exact set and ordering of every transaction in a block. The Merkle root goes into the block header. The header also contains the hash of the previous block’s header, which contains the hash of the one before it.",
+      "tag": "P",
+      "text": "Transactions are hashed into identifiers. Those identifiers are combined, pair by pair, into a single value called a Merkle root, which commits to the exact set and ordering of every transaction in a block. The Merkle root goes into the block header. The header also contains the hash of the previous block’s header, which contains the hash of the one before it."
+    },
+    {
+      "id": "1517",
+      "markdown": "That is the “chain” in blockchain.",
+      "tag": "P",
+      "text": "That is the “chain” in blockchain."
+    },
+    {
+      "id": "58dd",
+      "markdown": "Alter one transaction from 2015 and its hash changes. That changes the Merkle root, which changes the block header, which breaks every header built on top of it. The modification no longer fits the history constructed after it.",
+      "tag": "P",
+      "text": "Alter one transaction from 2015 and its hash changes. That changes the Merkle root, which changes the block header, which breaks every header built on top of it. The modification no longer fits the history constructed after it."
+    },
+    {
+      "id": "f443",
+      "markdown": "The chain does not make tampering impossible. It makes tampering obvious.",
+      "tag": "P",
+      "text": "The chain does not make tampering impossible. It makes tampering obvious."
+    },
+    {
+      "id": "45fc",
+      "markdown": "Two clarifications keep this honest.",
+      "tag": "P",
+      "text": "Two clarifications keep this honest."
+    },
+    {
+      "id": "c898",
+      "markdown": "First, a hash proves that data matches a commitment. Whether the data was valid in the first place is a separate question, answered by Bitcoin’s validation rules.",
+      "tag": "P",
+      "text": "First, a hash proves that data matches a commitment. Whether the data was valid in the first place is a separate question, answered by Bitcoin’s validation rules."
+    },
+    {
+      "id": "83cb",
+      "markdown": "Second, hashing is not encryption. Encryption is designed to be reversed by someone holding the correct key. A cryptographic hash is designed to be irreversible by everyone, forever.",
+      "tag": "P",
+      "text": "Second, hashing is not encryption. Encryption is designed to be reversed by someone holding the correct key. A cryptographic hash is designed to be irreversible by everyone, forever."
+    },
+    {
+      "id": "04aa",
+      "markdown": "Hold onto that asymmetry: expensive to produce, cheap to verify. Bitcoin is about to build its entire security model on it.",
+      "tag": "P",
+      "text": "Hold onto that asymmetry: expensive to produce, cheap to verify. Bitcoin is about to build its entire security model on it."
+    },
+    {
+      "id": "8c2b",
+      "markdown": "**Seed Phrases, Private Keys, and Addresses Are Different Things**",
+      "tag": "P",
+      "text": "Seed Phrases, Private Keys, and Addresses Are Different Things"
+    },
+    {
+      "id": "ac3b",
+      "markdown": "Bitcoin terminology gets messy fast. Seed phrase. Private key. Public key. Address. Signature. These objects are related, frequently confused, and never interchangeable.",
+      "tag": "P",
+      "text": "Bitcoin terminology gets messy fast. Seed phrase. Private key. Public key. Address. Signature. These objects are related, frequently confused, and never interchangeable."
+    },
+    {
+      "id": "9c23",
+      "markdown": "For most modern wallets, the pipeline runs in one direction:",
+      "tag": "P",
+      "text": "For most modern wallets, the pipeline runs in one direction:"
+    },
+    {
+      "id": "1c6d",
+      "markdown": "**randomness → recovery words → seed → many private keys → public keys → addresses**",
+      "tag": "P",
+      "text": "randomness → recovery words → seed → many private keys → public keys → addresses"
+    },
+    {
+      "id": "a40b",
+      "markdown": "Only the first step involves chance. Everything after it is deterministic, meaning the same inputs always produce the same outputs.",
+      "tag": "P",
+      "text": "Only the first step involves chance. Everything after it is deterministic, meaning the same inputs always produce the same outputs."
+    },
+    {
+      "id": "ef84",
+      "markdown": "Under the widely used BIP39 standard, twelve recovery words represent 128 bits of underlying entropy plus a built-in checksum. Twenty-four words represent 256 bits. Those words, together with an optional passphrase, are processed into a seed. A companion standard called BIP32 then grows that seed into an entire family tree of keys: one master secret deterministically producing effectively unlimited children.",
+      "tag": "P",
+      "text": "Under the widely used BIP39 standard, twelve recovery words represent 128 bits of underlying entropy plus a built-in checksum. Twenty-four words represent 256 bits. Those words, together with an optional passphrase, are processed into a seed. A companion standard called BIP32 then grows that seed into an entire family tree of keys: one master secret deterministically producing effectively unlimited children."
+    },
+    {
+      "id": "abe2",
+      "markdown": "This is one of the great usability breakthroughs of modern Bitcoin. Instead of separately backing up every key your wallet will ever create, you protect one recovery secret from which everything else can be recreated. Twelve words on paper can restore a wallet containing thousands of addresses.",
+      "tag": "P",
+      "text": "This is one of the great usability breakthroughs of modern Bitcoin. Instead of separately backing up every key your wallet will ever create, you protect one recovery secret from which everything else can be recreated. Twelve words on paper can restore a wallet containing thousands of addresses."
+    },
+    {
+      "id": "e25d",
+      "markdown": "It also concentrates responsibility enormously.",
+      "tag": "P",
+      "text": "It also concentrates responsibility enormously."
+    },
+    {
+      "id": "481d",
+      "markdown": "Anyone who obtains your recovery words may be able to reconstruct your wallet. Lose them, and you may lose the ability to reconstruct it yourself.",
+      "tag": "P",
+      "text": "Anyone who obtains your recovery words may be able to reconstruct your wallet. Lose them, and you may lose the ability to reconstruct it yourself."
+    },
+    {
+      "id": "482e",
+      "markdown": "**What does a BIP39 passphrase actually do?**",
+      "tag": "P",
+      "text": "What does a BIP39 passphrase actually do?"
+    },
+    {
+      "id": "91d1",
+      "markdown": "BIP39 allows an optional passphrase, sometimes confusingly called a “25th word.”",
+      "tag": "P",
+      "text": "BIP39 allows an optional passphrase, sometimes confusingly called a “25th word.”"
+    },
+    {
+      "id": "bd20",
+      "markdown": "It does not password-protect the same wallet. It changes the seed that gets derived.",
+      "tag": "P",
+      "text": "It does not password-protect the same wallet. It changes the seed that gets derived."
+    },
+    {
+      "id": "389f",
+      "markdown": "Every passphrase, including a mistyped one, produces a mathematically valid seed and therefore a valid wallet. Enter one wrong character during recovery and no error message appears anywhere. You simply open a different, empty wallet.",
+      "tag": "P",
+      "text": "Every passphrase, including a mistyped one, produces a mathematically valid seed and therefore a valid wallet. Enter one wrong character during recovery and no error message appears anywhere. You simply open a different, empty wallet."
+    },
+    {
+      "id": "e86e",
+      "markdown": "That behavior enables powerful setups, including a second factor that lives only in your head. It has also stranded fortunes behind typos nobody could reconstruct.",
+      "tag": "P",
+      "text": "That behavior enables powerful setups, including a second factor that lives only in your head. It has also stranded fortunes behind typos nobody could reconstruct."
+    },
+    {
+      "id": "8e29",
+      "markdown": "The operational rule is simple. If you use a passphrase, back it up as carefully as the words themselves. And whatever custody method you choose, test the complete recovery process with a small amount before trusting it with a meaningful one.",
+      "tag": "P",
+      "text": "The operational rule is simple. If you use a passphrase, back it up as carefully as the words themselves. And whatever custody method you choose, test the complete recovery process with a small amount before trusting it with a meaningful one."
+    },
+    {
+      "id": "9c85",
+      "markdown": "A backup you have never tested is an assumption.",
+      "tag": "P",
+      "text": "A backup you have never tested is an assumption."
+    },
+    {
+      "id": "4b18",
+      "markdown": "**What a Private Key Actually Does**",
+      "tag": "P",
+      "text": "What a Private Key Actually Does"
+    },
+    {
+      "id": "022d",
+      "markdown": "A private key gives you exactly one power: the ability to produce valid cryptographic signatures.",
+      "tag": "P",
+      "text": "A private key gives you exactly one power: the ability to produce valid cryptographic signatures."
+    },
+    {
+      "id": "55f7",
+      "markdown": "Bitcoin uses an elliptic curve called secp256k1. From a private key, software can efficiently derive a corresponding public key. Reversing that process, recovering the private key from the public key, is considered computationally infeasible. Historically Bitcoin used ECDSA signatures; since the Taproot upgrade activated in November 2021, it also supports Schnorr signatures. The names matter less than the property they share.",
+      "tag": "P",
+      "text": "Bitcoin uses an elliptic curve called secp256k1. From a private key, software can efficiently derive a corresponding public key. Reversing that process, recovering the private key from the public key, is considered computationally infeasible. Historically Bitcoin used ECDSA signatures; since the Taproot upgrade activated in November 2021, it also supports Schnorr signatures. The names matter less than the property they share."
+    },
+    {
+      "id": "95a0",
+      "markdown": "A signature proves a transaction was authorized by the correct key, and it proves this without exposing the key.",
+      "tag": "P",
+      "text": "A signature proves a transaction was authorized by the correct key, and it proves this without exposing the key."
+    },
+    {
+      "id": "729f",
+      "markdown": "This is how the network can answer the question that matters:",
+      "tag": "P",
+      "text": "This is how the network can answer the question that matters:"
+    },
+    {
+      "id": "b1fe",
+      "markdown": "**Was the required spending authority demonstrated?**",
+      "tag": "P",
+      "text": "Was the required spending authority demonstrated?"
+    },
+    {
+      "id": "e047",
+      "markdown": "without ever needing to know:",
+      "tag": "P",
+      "text": "without ever needing to know:"
+    },
+    {
+      "id": "f6af",
+      "markdown": "**What is the spender’s secret?**",
+      "tag": "P",
+      "text": "What is the spender’s secret?"
+    },
+    {
+      "id": "e741",
+      "markdown": "Notice what signatures do *not* provide. They do not make Bitcoin private. The base ledger is public, and confidentiality was never part of the base-layer promise. Privacy on Bitcoin depends on how addresses, coins, and transactions are used, and it requires deliberate technique.",
+      "tag": "P",
+      "text": "Notice what signatures do not provide. They do not make Bitcoin private. The base ledger is public, and confidentiality was never part of the base-layer promise. Privacy on Bitcoin depends on how addresses, coins, and transactions are used, and it requires deliberate technique."
+    },
+    {
+      "id": "2cf8",
+      "markdown": "One final correction to the folk model. Bitcoin does not place coins “inside” an address. An address is closer to an instruction than a location: it tells a sender how to construct a lock your keys can open. Coins never travel into an address and never sit inside one.",
+      "tag": "P",
+      "text": "One final correction to the folk model. Bitcoin does not place coins “inside” an address. An address is closer to an instruction than a location: it tells a sender how to construct a lock your keys can open. Coins never travel into an address and never sit inside one."
+    },
+    {
+      "id": "ef2a",
+      "markdown": "Your wallet holds keys. The blockchain records outputs. The relationship between the two is what gives you spending control.",
+      "tag": "P",
+      "text": "Your wallet holds keys. The blockchain records outputs. The relationship between the two is what gives you spending control."
+    },
+    {
+      "id": "6929",
+      "markdown": "**How a Bitcoin Transaction Actually Works**",
+      "tag": "P",
+      "text": "How a Bitcoin Transaction Actually Works"
+    },
+    {
+      "id": "e1c3",
+      "markdown": "Strip a transaction to its skeleton and a single identity remains: the value coming in must equal the value going out plus the fee.",
+      "tag": "P",
+      "text": "Strip a transaction to its skeleton and a single identity remains: the value coming in must equal the value going out plus the fee."
+    },
+    {
+      "id": "77a5",
+      "markdown": "Each input references a specific existing output and supplies whatever satisfies its spending condition, usually a signature. Each output carries an amount and a fresh lock. The fee appears nowhere as a field. It is the silence between the numbers: the gap between inputs and outputs, which the winning miner is permitted to keep.",
+      "tag": "P",
+      "text": "Each input references a specific existing output and supplies whatever satisfies its spending condition, usually a signature. Each output carries an amount and a fresh lock. The fee appears nowhere as a field. It is the silence between the numbers: the gap between inputs and outputs, which the winning miner is permitted to keep."
+    },
+    {
+      "id": "e003",
+      "markdown": "Return to our earlier example. Your wallet spends a 100,000-sat output and creates two new ones: 30,000 sats for the person you are paying and 69,000 sats of change back to itself. The missing 1,000 sats become the fee.",
+      "tag": "P",
+      "text": "Return to our earlier example. Your wallet spends a 100,000-sat output and creates two new ones: 30,000 sats for the person you are paying and 69,000 sats of change back to itself. The missing 1,000 sats become the fee."
+    },
+    {
+      "id": "81e3",
+      "markdown": "Change is what makes the arithmetic balance, and forgetting it is catastrophic. If your wallet failed to create that 69,000-sat change output, those sats would not quietly stay yours. The entire leftover would become the fee. Careless software has donated life-changing sums to miners in exactly this way.",
+      "tag": "P",
+      "text": "Change is what makes the arithmetic balance, and forgetting it is catastrophic. If your wallet failed to create that 69,000-sat change output, those sats would not quietly stay yours. The entire leftover would become the fee. Careless software has donated life-changing sums to miners in exactly this way."
+    },
+    {
+      "id": "d9f9",
+      "markdown": "A validating node checks far more than the arithmetic. It checks that the outputs being spent exist. That they have not already been spent. That the scripts and signatures satisfy the spending conditions. That amounts stay within permitted ranges.",
+      "tag": "P",
+      "text": "A validating node checks far more than the arithmetic. It checks that the outputs being spent exist. That they have not already been spent. That the scripts and signatures satisfy the spending conditions. That amounts stay within permitted ranges."
+    },
+    {
+      "id": "0e48",
+      "markdown": "At no point does the node trust the wallet that built the transaction, the company whose logo is on that wallet, or the peer that relayed it. It checks.",
+      "tag": "P",
+      "text": "At no point does the node trust the wallet that built the transaction, the company whose logo is on that wallet, or the peer that relayed it. It checks."
+    },
+    {
+      "id": "7d2a",
+      "markdown": "Two more separations keep the picture sharp.",
+      "tag": "P",
+      "text": "Two more separations keep the picture sharp."
+    },
+    {
+      "id": "784a",
+      "markdown": "Validity is separate from confirmation. A perfectly valid transaction can sit unconfirmed, waiting for a miner to include it in a block. Confirmation means a valid transaction has been placed into Bitcoin’s proof-of-work history, and every additional block on top increases the work that would have to be redone to replace that history.",
+      "tag": "P",
+      "text": "Validity is separate from confirmation. A perfectly valid transaction can sit unconfirmed, waiting for a miner to include it in a block. Confirmation means a valid transaction has been placed into Bitcoin’s proof-of-work history, and every additional block on top increases the work that would have to be redone to replace that history."
+    },
+    {
+      "id": "b708",
+      "markdown": "Validity is also separate from privacy. Which coins you select and where your change lands are visible on a public ledger. The protocol grades your arithmetic. Discretion is your job.",
+      "tag": "P",
+      "text": "Validity is also separate from privacy. Which coins you select and where your change lands are visible on a public ledger. The protocol grades your arithmetic. Discretion is your job."
+    },
+    {
+      "id": "b353",
+      "markdown": "**Proof of Work: Hard to Produce, Easy to Check**",
+      "tag": "P",
+      "text": "Proof of Work: Hard to Produce, Easy to Check"
+    },
+    {
+      "id": "7a42",
+      "markdown": "Now we reach the mechanism people usually mean when they say “mining.” Here is the actual rule, stated precisely, because the popular version is wrong in an instructive way.",
+      "tag": "P",
+      "text": "Now we reach the mechanism people usually mean when they say “mining.” Here is the actual rule, stated precisely, because the popular version is wrong in an instructive way."
+    },
+    {
+      "id": "71ac",
+      "markdown": "A miner constructs a candidate block. The block’s 80-byte header contains, among other things, the previous block’s hash, the Merkle root committing to the block’s transactions, a timestamp, the current difficulty target in encoded form, and a field the miner can freely change.",
+      "tag": "P",
+      "text": "A miner constructs a candidate block. The block’s 80-byte header contains, among other things, the previous block’s hash, the Merkle root committing to the block’s transactions, a timestamp, the current difficulty target in encoded form, and a field the miner can freely change."
+    },
+    {
+      "id": "4fc4",
+      "markdown": "Hash that header twice with SHA-256. Read the result as one enormous number. If that number is at or below the network’s current target, the proof of work is valid. Above the target, the block is worthless.",
+      "tag": "P",
+      "text": "Hash that header twice with SHA-256. Read the result as one enormous number. If that number is at or below the network’s current target, the proof of work is valid. Above the target, the block is worthless."
+    },
+    {
+      "id": "d4b1",
+      "markdown": "People often describe this as “finding a hash with enough leading zeros.” Useful picture. The real rule is a numerical comparison against a target.",
+      "tag": "P",
+      "text": "People often describe this as “finding a hash with enough leading zeros.” Useful picture. The real rule is a numerical comparison against a target."
+    },
+    {
+      "id": "8059",
+      "markdown": "Why is mining expensive? Because SHA-256 cannot be steered. There is no way to calculate a winning answer directly. Miners adjust the candidate header, hash, compare, and repeat. Each attempt is another lottery ticket, and the lottery has no memory. A failed attempt brings the next one no closer to success.",
+      "tag": "P",
+      "text": "Why is mining expensive? Because SHA-256 cannot be steered. There is no way to calculate a winning answer directly. Miners adjust the candidate header, hash, compare, and repeat. Each attempt is another lottery ticket, and the lottery has no memory. A failed attempt brings the next one no closer to success."
+    },
+    {
+      "id": "ae90",
+      "markdown": "Modern mining machines each perform hundreds of trillions of attempts per second. Across the whole network, the number has no everyday name.",
+      "tag": "P",
+      "text": "Modern mining machines each perform hundreds of trillions of attempts per second. Across the whole network, the number has no everyday name."
+    },
+    {
+      "id": "602b",
+      "markdown": "Eventually someone wins. And here is the beautiful asymmetry:",
+      "tag": "P",
+      "text": "Eventually someone wins. And here is the beautiful asymmetry:"
+    },
+    {
+      "id": "0325",
+      "markdown": "**Finding a valid proof may require an industrial facility running around the clock. Checking it requires one calculation. Your phone verifies in microseconds what a warehouse full of machines spent enormous energy finding.**",
+      "tag": "P",
+      "text": "Finding a valid proof may require an industrial facility running around the clock. Checking it requires one calculation. Your phone verifies in microseconds what a warehouse full of machines spent enormous energy finding."
+    },
+    {
+      "id": "c88a",
+      "markdown": "Bitcoin exploits this over and over: expensive to produce, cheap to verify.",
+      "tag": "P",
+      "text": "Bitcoin exploits this over and over: expensive to produce, cheap to verify."
+    },
+    {
+      "id": "f938",
+      "markdown": "Every 2,016 blocks, roughly every two weeks, the network recalculates the target based on how quickly the previous stretch was mined, aiming to keep blocks arriving about every ten minutes on average. Difficulty behaves like a thermostat for block production. If enormous amounts of hardware join, blocks briefly arrive faster and difficulty rises. If hardware leaves, difficulty eventually falls.",
+      "tag": "P",
+      "text": "Every 2,016 blocks, roughly every two weeks, the network recalculates the target based on how quickly the previous stretch was mined, aiming to keep blocks arriving about every ten minutes on average. Difficulty behaves like a thermostat for block production. If enormous amounts of hardware join, blocks briefly arrive faster and difficulty rises. If hardware leaves, difficulty eventually falls."
+    },
+    {
+      "id": "2237",
+      "markdown": "Notice what this means for money creation. Mining competition changes the difficulty of winning. It does not rewrite the monetary rules. Buying more machines earns a miner a larger share of the same schedule, never a faster schedule.",
+      "tag": "P",
+      "text": "Notice what this means for money creation. Mining competition changes the difficulty of winning. It does not rewrite the monetary rules. Buying more machines earns a miner a larger share of the same schedule, never a faster schedule."
+    },
+    {
+      "id": "f897",
+      "markdown": "Work also settles the question of competing histories. When two valid chains exist, nodes follow the one carrying the greatest cumulative proof of work. Rewriting an old block means redoing its work plus the work of every block above it, while honest miners keep extending the tip. The cost of that race compounds with every confirmation.",
+      "tag": "P",
+      "text": "Work also settles the question of competing histories. When two valid chains exist, nodes follow the one carrying the greatest cumulative proof of work. Rewriting an old block means redoing its work plus the work of every block above it, while honest miners keep extending the tip. The cost of that race compounds with every confirmation."
+    },
+    {
+      "id": "9eb7",
+      "markdown": "**Proof of Work Does Not Let Miners Change Bitcoin’s Rules**",
+      "tag": "P",
+      "text": "Proof of Work Does Not Let Miners Change Bitcoin’s Rules"
+    },
+    {
+      "id": "eb61",
+      "markdown": "This point deserves its own section, because most explainers miss it.",
+      "tag": "P",
+      "text": "This point deserves its own section, because most explainers miss it."
+    },
+    {
+      "id": "fd0b",
+      "markdown": "A miner could spend staggering amounts of energy producing a block with flawless proof of work that contains one invalid transaction. Every validating node on earth rejects it. All that energy, wasted.",
+      "tag": "P",
+      "text": "A miner could spend staggering amounts of energy producing a block with flawless proof of work that contains one invalid transaction. Every validating node on earth rejects it. All that energy, wasted."
+    },
+    {
+      "id": "1cae",
+      "markdown": "Proof of work answers one question: among competing valid histories, which one carries the most work? Validation answers another: is this history allowed by the rules at all?",
+      "tag": "P",
+      "text": "Proof of work answers one question: among competing valid histories, which one carries the most work? Validation answers another: is this history allowed by the rules at all?"
+    },
+    {
+      "id": "b7d2",
+      "markdown": "Work buys a block a place in line. Validation decides whether it deserves the place. Without proof of work, Bitcoin would have no objective way to order competing histories. Without validation, proof of work would become raw computational authority.",
+      "tag": "P",
+      "text": "Work buys a block a place in line. Validation decides whether it deserves the place. Without proof of work, Bitcoin would have no objective way to order competing histories. Without validation, proof of work would become raw computational authority."
+    },
+    {
+      "id": "dc9e",
+      "markdown": "Bitcoin requires both, and neither can substitute for the other.",
+      "tag": "P",
+      "text": "Bitcoin requires both, and neither can substitute for the other."
+    },
+    {
+      "id": "cc65",
+      "markdown": "**Consensus Without a Referee**",
+      "tag": "P",
+      "text": "Consensus Without a Referee"
+    },
+    {
+      "id": "693f",
+      "markdown": "People say things like “the network decided.” The phrase hides its own mechanism, because there is no computer called *the Bitcoin network* issuing verdicts. No CEO. No central server. No quorum call. Ordinary block validation involves no voting at all.",
+      "tag": "P",
+      "text": "People say things like “the network decided.” The phrase hides its own mechanism, because there is no computer called the Bitcoin network issuing verdicts. No CEO. No central server. No quorum call. Ordinary block validation involves no voting at all."
+    },
+    {
+      "id": "1dfd",
+      "markdown": "Your node receives data from its peers and evaluates it locally. Are the transactions valid? Is the proof of work sufficient? Does the block create too much bitcoin? Is anything double-spent? If something fails, your node rejects it and moves on.",
+      "tag": "P",
+      "text": "Your node receives data from its peers and evaluates it locally. Are the transactions valid? Is the proof of work sufficient? Does the block create too much bitcoin? Is anything double-spent? If something fails, your node rejects it and moves on."
+    },
+    {
+      "id": "308e",
+      "markdown": "Tens of thousands of other nodes are independently doing the same thing.",
+      "tag": "P",
+      "text": "Tens of thousands of other nodes are independently doing the same thing."
+    },
+    {
+      "id": "171b",
+      "markdown": "When nodes enforce compatible rules and see the same valid chains, they converge on the valid chain with the most accumulated work. That is Bitcoin consensus in its most useful sense. Consensus here does not mean universal agreement. It means independent verification producing convergence.",
+      "tag": "P",
+      "text": "When nodes enforce compatible rules and see the same valid chains, they converge on the valid chain with the most accumulated work. That is Bitcoin consensus in its most useful sense. Consensus here does not mean universal agreement. It means independent verification producing convergence."
+    },
+    {
+      "id": "eace",
+      "markdown": "Power in this system is deliberately divided.",
+      "tag": "P",
+      "text": "Power in this system is deliberately divided."
+    },
+    {
+      "id": "7a5f",
+      "markdown": "Miners choose transaction ordering and spend energy proposing blocks. Nodes accept or reject those blocks against the consensus rules. And economic actors, meaning the users, businesses, and holders, decide which rule set defines the asset they will accept, a decision expressed through the software they run and the payments they honor. Each power checks the others. None commands the others.",
+      "tag": "P",
+      "text": "Miners choose transaction ordering and spend energy proposing blocks. Nodes accept or reject those blocks against the consensus rules. And economic actors, meaning the users, businesses, and holders, decide which rule set defines the asset they will accept, a decision expressed through the software they run and the payments they honor. Each power checks the others. None commands the others."
+    },
+    {
+      "id": "5161",
+      "markdown": "One more distinction for readers going deeper: **consensus rules and policy rules are not the same thing.**",
+      "tag": "P",
+      "text": "One more distinction for readers going deeper: consensus rules and policy rules are not the same thing."
+    },
+    {
+      "id": "cc92",
+      "markdown": "Consensus rules determine what may exist in the blockchain at all. Policy rules determine what an individual node is willing to relay or hold in its mempool before confirmation. A transaction can be perfectly valid under consensus rules and still be declined by the default relay policy of some nodes.",
+      "tag": "P",
+      "text": "Consensus rules determine what may exist in the blockchain at all. Policy rules determine what an individual node is willing to relay or hold in its mempool before confirmation. A transaction can be perfectly valid under consensus rules and still be declined by the default relay policy of some nodes."
+    },
+    {
+      "id": "7ed7",
+      "markdown": "Only the first layer defines Bitcoin. The second is a local choice.",
+      "tag": "P",
+      "text": "Only the first layer defines Bitcoin. The second is a local choice."
+    },
+    {
+      "id": "ed5d",
+      "markdown": "**What Happens When People Disagree About the Rules?**",
+      "tag": "P",
+      "text": "What Happens When People Disagree About the Rules?"
+    },
+    {
+      "id": "d519",
+      "markdown": "Software is text. Anyone can edit their copy. So what stops a developer, a miner, or a government from simply changing Bitcoin?",
+      "tag": "P",
+      "text": "Software is text. Anyone can edit their copy. So what stops a developer, a miner, or a government from simply changing Bitcoin?"
+    },
+    {
+      "id": "d86e",
+      "markdown": "Nothing stops them from changing their copy. And changing your copy does not change mine.",
+      "tag": "P",
+      "text": "Nothing stops them from changing their copy. And changing your copy does not change mine."
+    },
+    {
+      "id": "de0c",
+      "markdown": "Suppose someone modifies the software so a miner can create twice as much bitcoin per block. The modified software considers those blocks valid. Every unmodified node considers them invalid and rejects them. The two rule sets stop agreeing about which blocks belong to Bitcoin, and the result is a fork: two networks, two assets.",
+      "tag": "P",
+      "text": "Suppose someone modifies the software so a miner can create twice as much bitcoin per block. The modified software considers those blocks valid. Every unmodified node considers them invalid and rejects them. The two rule sets stop agreeing about which blocks belong to Bitcoin, and the result is a fork: two networks, two assets."
+    },
+    {
+      "id": "e279",
+      "markdown": "This is not theoretical. In 2017, a faction that wanted larger blocks split off as Bitcoin Cash. The market immediately priced the two assets very differently, and the chain enforcing the existing rules kept the name, the liquidity, and the economic weight. Nothing about that outcome was automatic. It was verification plus choice, exercised at scale. This is one of the deepest ideas in the system:",
+      "tag": "P",
+      "text": "This is not theoretical. In 2017, a faction that wanted larger blocks split off as Bitcoin Cash. The market immediately priced the two assets very differently, and the chain enforcing the existing rules kept the name, the liquidity, and the economic weight. Nothing about that outcome was automatic. It was verification plus choice, exercised at scale. This is one of the deepest ideas in the system:"
+    },
+    {
+      "id": "be37",
+      "markdown": "**You do not need permission to change Bitcoin’s code. You also do not have the power to force everyone else to accept your change.** To dig deeper into this topic check out Swan’s CTO, Yan Pritzker’s [recent article.](https://www.swanbitcoin.com/education/a-brief-history-of-bitcoin-forks/)",
+      "tag": "P",
+      "text": "You do not need permission to change Bitcoin’s code. You also do not have the power to force everyone else to accept your change. To dig deeper into this topic check out Swan’s CTO, Yan Pritzker’s recent article."
+    },
+    {
+      "id": "2738",
+      "markdown": "**The 21 Million Cap Is Something Your Node Enforces**",
+      "tag": "P",
+      "text": "The 21 Million Cap Is Something Your Node Enforces"
+    },
+    {
+      "id": "b977",
+      "markdown": "We can now understand Bitcoin’s monetary policy without mythology.",
+      "tag": "P",
+      "text": "We can now understand Bitcoin’s monetary policy without mythology."
+    },
+    {
+      "id": "67a5",
+      "markdown": "The first transaction in every block is special. It is called the **coinbase transaction**, and unlike every other transaction, it spends no existing outputs. It is where new bitcoin enters the world. It allows the miner to claim the block subsidy permitted at that height, plus the fees from the block’s transactions.",
+      "tag": "P",
+      "text": "The first transaction in every block is special. It is called the coinbase transaction, and unlike every other transaction, it spends no existing outputs. It is where new bitcoin enters the world. It allows the miner to claim the block subsidy permitted at that height, plus the fees from the block’s transactions."
+    },
+    {
+      "id": "f5ce",
+      "markdown": "The miner does not get to choose the number. Every validating node independently computes the maximum reward allowed at that block height. A coinbase claiming even one satoshi more makes the entire block invalid.",
+      "tag": "P",
+      "text": "The miner does not get to choose the number. Every validating node independently computes the maximum reward allowed at that block height. A coinbase claiming even one satoshi more makes the entire block invalid."
+    },
+    {
+      "id": "1237",
+      "markdown": "Bitcoin’s monetary policy is exactly this: an arithmetic check performed continuously, all over the world, by machines that answer only to their operators.",
+      "tag": "P",
+      "text": "Bitcoin’s monetary policy is exactly this: an arithmetic check performed continuously, all over the world, by machines that answer only to their operators."
+    },
+    {
+      "id": "768e",
+      "markdown": "The subsidy began at 50 BTC per block in January 2009 and cuts in half every 210,000 blocks, roughly every four years. It fell to 25 in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The next halving is expected in 2028.",
+      "tag": "P",
+      "text": "The subsidy began at 50 BTC per block in January 2009 and cuts in half every 210,000 blocks, roughly every four years. It fell to 25 in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The next halving is expected in 2028."
+    },
+    {
+      "id": "5460",
+      "markdown": "Because Bitcoin counts value in whole satoshis, you cannot halve the subsidy forever. Around the year 2140, it rounds down to zero. Sum the entire schedule and the theoretical ceiling lands at 20,999,999.9769 BTC, which is why everyone simply says 21 million. The number of coins actually available is lower still, since some have been provably destroyed or permanently lost.",
+      "tag": "P",
+      "text": "Because Bitcoin counts value in whole satoshis, you cannot halve the subsidy forever. Around the year 2140, it rounds down to zero. Sum the entire schedule and the theoretical ceiling lands at 20,999,999.9769 BTC, which is why everyone simply says 21 million. The number of coins actually available is lower still, since some have been provably destroyed or permanently lost."
+    },
+    {
+      "id": "22bd",
+      "markdown": "After the final halving, miners will earn transaction fees and no subsidy. That incentive transition will play out over more than a century, and it is a question serious observers watch rather than wave away.",
+      "tag": "P",
+      "text": "After the final halving, miners will earn transaction fees and no subsidy. That incentive transition will play out over more than a century, and it is a question serious observers watch rather than wave away."
+    },
+    {
+      "id": "6c26",
+      "markdown": "**Could the 21 million cap change?**",
+      "tag": "P",
+      "text": "Could the 21 million cap change?"
+    },
+    {
+      "id": "8c58",
+      "markdown": "This deserves a careful, honest answer.",
+      "tag": "P",
+      "text": "This deserves a careful, honest answer."
+    },
+    {
+      "id": "68ac",
+      "markdown": "The code could change trivially. A fork with 42 million coins compiles this afternoon. But the moment it diverges from the rules the economic majority enforces, it becomes a different asset, while the existing one continues untouched on every node still checking.",
+      "tag": "P",
+      "text": "The code could change trivially. A fork with 42 million coins compiles this afternoon. But the moment it diverges from the rules the economic majority enforces, it becomes a different asset, while the existing one continues untouched on every node still checking."
+    },
+    {
+      "id": "7492",
+      "markdown": "Changing Bitcoin’s supply therefore requires convincing the very people whose wealth depends on the cap to abandon it. Simultaneously. In public. Against their own interests.",
+      "tag": "P",
+      "text": "Changing Bitcoin’s supply therefore requires convincing the very people whose wealth depends on the cap to abandon it. Simultaneously. In public. Against their own interests."
+    },
+    {
+      "id": "12b0",
+      "markdown": "So call the cap what it is. It is not a law of physics, and honest observers should say so. It is an openly published rule backed by verification so cheap that machines around the world perform it continuously. That makes it stronger than any promise, because promises require trusting the promiser. And it remains durable for exactly as long as its users keep verifying, which is the best guarantee available anywhere in monetary history.",
+      "tag": "P",
+      "text": "So call the cap what it is. It is not a law of physics, and honest observers should say so. It is an openly published rule backed by verification so cheap that machines around the world perform it continuously. That makes it stronger than any promise, because promises require trusting the promiser. And it remains durable for exactly as long as its users keep verifying, which is the best guarantee available anywhere in monetary history."
+    },
+    {
+      "id": "f8df",
+      "markdown": "You do not have to trust anyone’s word that miners followed the supply schedule. Your node can check.",
+      "tag": "P",
+      "text": "You do not have to trust anyone’s word that miners followed the supply schedule. Your node can check."
+    },
+    {
+      "id": "feef",
+      "markdown": "**What a Full Node Actually Gives You**",
+      "tag": "P",
+      "text": "What a Full Node Actually Gives You"
+    },
+    {
+      "id": "7c15",
+      "markdown": "This brings us to the practical meaning of “Don’t trust, verify.”",
+      "tag": "P",
+      "text": "This brings us to the practical meaning of “Don’t trust, verify.”"
+    },
+    {
+      "id": "f53b",
+      "markdown": "Start with what a full node does *not* do. It does not make your private keys secure. It does not stop you from sending bitcoin to the wrong person. It does not verify that the computer it runs on is uncompromised.",
+      "tag": "P",
+      "text": "Start with what a full node does not do. It does not make your private keys secure. It does not stop you from sending bitcoin to the wrong person. It does not verify that the computer it runs on is uncompromised."
+    },
+    {
+      "id": "a5f6",
+      "markdown": "What it does is specific and valuable:",
+      "tag": "P",
+      "text": "What it does is specific and valuable:"
+    },
+    {
+      "id": "52fe",
+      "markdown": "**It lets you personally enforce Bitcoin’s rules instead of asking somebody else’s server what Bitcoin’s ledger says.**",
+      "tag": "P",
+      "text": "It lets you personally enforce Bitcoin’s rules instead of asking somebody else’s server what Bitcoin’s ledger says."
+    },
+    {
+      "id": "867c",
+      "markdown": "Without your own node, your wallet asks someone else’s infrastructure the important questions. Which transactions exist? Has mine confirmed? Which chain is current? A reputable provider will usually answer honestly. But you are trusting the provider.",
+      "tag": "P",
+      "text": "Without your own node, your wallet asks someone else’s infrastructure the important questions. Which transactions exist? Has mine confirmed? Which chain is current? A reputable provider will usually answer honestly. But you are trusting the provider."
+    },
+    {
+      "id": "14fe",
+      "markdown": "Running your own node moves that trust boundary back toward you.",
+      "tag": "P",
+      "text": "Running your own node moves that trust boundary back toward you."
+    },
+    {
+      "id": "8f0f",
+      "markdown": "And this reveals something important about Bitcoin. Verification is not binary. It is a spectrum of responsibilities.",
+      "tag": "P",
+      "text": "And this reveals something important about Bitcoin. Verification is not binary. It is a spectrum of responsibilities."
+    },
+    {
+      "id": "46ae",
+      "markdown": "You might generate your own keys but use someone else’s node. You might run your own node but trust the hardware it runs on. You might use a hardware signer but trust the manufacturer’s firmware. You might use multisignature and spread signing authority across several devices. You might use collaborative custody and deliberately outsource part of the operational burden.",
+      "tag": "P",
+      "text": "You might generate your own keys but use someone else’s node. You might run your own node but trust the hardware it runs on. You might use a hardware signer but trust the manufacturer’s firmware. You might use multisignature and spread signing authority across several devices. You might use collaborative custody and deliberately outsource part of the operational burden."
+    },
+    {
+      "id": "b2a2",
+      "markdown": "None of these choices can be evaluated with a slogan.",
+      "tag": "P",
+      "text": "None of these choices can be evaluated with a slogan."
+    },
+    {
+      "id": "9f40",
+      "markdown": "**Every custody architecture moves trust somewhere. The goal is to know where you moved it.**",
+      "tag": "P",
+      "text": "Every custody architecture moves trust somewhere. The goal is to know where you moved it."
+    },
+    {
+      "id": "30cb",
+      "markdown": "**The Whole Machine**",
+      "tag": "P",
+      "text": "The Whole Machine"
+    },
+    {
+      "id": "08ae",
+      "markdown": "Put it all together.",
+      "tag": "P",
+      "text": "Put it all together."
+    },
+    {
+      "id": "b32f",
+      "markdown": "Entropy makes keys unguessable. Hashes turn any data into fingerprints anyone can check in microseconds. Signatures prove authorization while revealing nothing. Transactions consume old outputs and create new ones under an arithmetic identity no participant can fudge. Proof of work makes writing history expensive, rewriting it more expensive, and verifying it nearly free. Nodes check everything and defer to no one. The subsidy schedule caps supply at 21 million, and anyone can audit that cap on hardware costing less than a new iPhone.",
+      "tag": "P",
+      "text": "Entropy makes keys unguessable. Hashes turn any data into fingerprints anyone can check in microseconds. Signatures prove authorization while revealing nothing. Transactions consume old outputs and create new ones under an arithmetic identity no participant can fudge. Proof of work makes writing history expensive, rewriting it more expensive, and verifying it nearly free. Nodes check everything and defer to no one. The subsidy schedule caps supply at 21 million, and anyone can audit that cap on hardware costing less than a new iPhone."
+    },
+    {
+      "id": "149e",
+      "markdown": "What remains to be trusted shrinks to mathematics, open source code you are free to read, and the incentives of strangers you will never meet. Everything else, you can verify.",
+      "tag": "P",
+      "text": "What remains to be trusted shrinks to mathematics, open source code you are free to read, and the incentives of strangers you will never meet. Everything else, you can verify."
+    },
+    {
+      "id": "f863",
+      "markdown": "Bitcoin does not reduce every trust assumption to zero. You still rely on software, hardware, cryptographic assumptions, your own operational security, the integrity of your backups, and, unless you personally audit every component, work performed by other people. The COLDCARD incident was a powerful reminder that the hidden assumptions are the ones that can hurt the most.",
+      "tag": "P",
+      "text": "Bitcoin does not reduce every trust assumption to zero. You still rely on software, hardware, cryptographic assumptions, your own operational security, the integrity of your backups, and, unless you personally audit every component, work performed by other people. The COLDCARD incident was a powerful reminder that the hidden assumptions are the ones that can hurt the most."
+    },
+    {
+      "id": "34b4",
+      "markdown": "What Bitcoin offers is something previous monetary systems rarely did: the ability to keep pulling those assumptions apart and asking, can I verify this myself?",
+      "tag": "P",
+      "text": "What Bitcoin offers is something previous monetary systems rarely did: the ability to keep pulling those assumptions apart and asking, can I verify this myself?"
+    },
+    {
+      "id": "8fb6",
+      "markdown": "And when the answer is no: whom am I trusting, what exactly am I trusting them to do, and what happens if they fail?",
+      "tag": "P",
+      "text": "And when the answer is no: whom am I trusting, what exactly am I trusting them to do, and what happens if they fail?"
+    },
+    {
+      "id": "fcd2",
+      "markdown": "That is the honest reading of “Don’t trust, verify.” It was never “trust nobody.”",
+      "tag": "P",
+      "text": "That is the honest reading of “Don’t trust, verify.” It was never “trust nobody.”"
+    },
+    {
+      "id": "de10",
+      "markdown": "**Know what you are trusting. Verify what matters. Understand the trade-offs when you cannot.**",
+      "tag": "P",
+      "text": "Know what you are trusting. Verify what matters. Understand the trade-offs when you cannot."
+    },
+    {
+      "id": "43a5",
+      "markdown": "That is what began when a second computer, Hal Finney’s, started checking the rules in January 2009. [“Running bitcoin”](https://x.com/halfin/status/1110302988) described a machine. It also quietly described a philosophy: money whose promises you can audit yourself.",
+      "tag": "P",
+      "text": "That is what began when a second computer, Hal Finney’s, started checking the rules in January 2009. “Running bitcoin” described a machine. It also quietly described a philosophy: money whose promises you can audit yourself."
+    },
+    {
+      "id": "3467",
+      "markdown": "**Why This Matters for How You Hold Bitcoin**",
+      "tag": "P",
+      "text": "Why This Matters for How You Hold Bitcoin"
+    },
+    {
+      "id": "5574",
+      "markdown": "Once you understand Bitcoin mechanically, custody stops being a matter of slogans and becomes a matter of trade-offs.",
+      "tag": "P",
+      "text": "Once you understand Bitcoin mechanically, custody stops being a matter of slogans and becomes a matter of trade-offs."
+    },
+    {
+      "id": "4500",
+      "markdown": "Leaving bitcoin with a custodian means trusting that institution to safeguard keys and honor your claim. Withdrawing to your own wallet transfers that responsibility to you. A hardware wallet isolates signing keys from an internet-connected computer, and it creates new responsibilities around seed generation, backups, firmware, and physical security. Multisignature reduces dependence on any single key and adds coordination and recovery complexity. Collaborative custody distributes those responsibilities between you and a service provider.",
+      "tag": "P",
+      "text": "Leaving bitcoin with a custodian means trusting that institution to safeguard keys and honor your claim. Withdrawing to your own wallet transfers that responsibility to you. A hardware wallet isolates signing keys from an internet-connected computer, and it creates new responsibilities around seed generation, backups, firmware, and physical security. Multisignature reduces dependence on any single key and adds coordination and recovery complexity. Collaborative custody distributes those responsibilities between you and a service provider."
+    },
+    {
+      "id": "109e",
+      "markdown": "There is no custody architecture with zero trade-offs. There are only architectures whose trade-offs you understand and architectures whose trade-offs you do not.",
+      "tag": "P",
+      "text": "There is no custody architecture with zero trade-offs. There are only architectures whose trade-offs you understand and architectures whose trade-offs you do not."
+    },
+    {
+      "id": "76f8",
+      "markdown": "That is why education has to come before product selection, and it is why Swan is a Bitcoin-only company by design. Conviction built on mechanism outlasts conviction built on price. Investors who understand what a node verifies hold differently through drawdowns, plan custody more deliberately, and think in decades instead of quarters.",
+      "tag": "P",
+      "text": "That is why education has to come before product selection, and it is why Swan is a Bitcoin-only company by design. Conviction built on mechanism outlasts conviction built on price. Investors who understand what a node verifies hold differently through drawdowns, plan custody more deliberately, and think in decades instead of quarters."
+    },
+    {
+      "id": "18ef",
+      "markdown": "Everything Swan offers maps to a different point on that responsibility spectrum: automated recurring purchases for steady accumulation, the Swan IRA for tax-advantaged exposure, Swan Vault for resilient self-custody, and Swan Generations so you can make sure your children are gifted the hardest money known to man. None of it changes the underlying principle. The more clearly you understand Bitcoin’s trust boundaries, the more deliberately you can decide which responsibilities to keep and which to delegate. Read the mechanism. Understand the trade-offs. Verify what you can.",
+      "tag": "P",
+      "text": "Everything Swan offers maps to a different point on that responsibility spectrum: automated recurring purchases for steady accumulation, the Swan IRA for tax-advantaged exposure, Swan Vault for resilient self-custody, and Swan Generations so you can make sure your children are gifted the hardest money known to man. None of it changes the underlying principle. The more clearly you understand Bitcoin’s trust boundaries, the more deliberately you can decide which responsibilities to keep and which to delegate. Read the mechanism. Understand the trade-offs. Verify what you can."
+    },
+    {
+      "id": "7a12",
+      "markdown": "Then choose the architecture that fits the risks you actually face.",
+      "tag": "P",
+      "text": "Then choose the architecture that fits the risks you actually face."
+    },
+    {
+      "id": "114c",
+      "markdown": "8/17/26",
+      "tag": "P",
+      "text": "8/17/26"
+    },
+    {
+      "id": "6715",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "Oh Hello Entropy",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*9BZWnhpsTsdA41FdZx9dXQ.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:43:31.149Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 180,
+    "capturedBlockCount": 181,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9BZWnhpsTsdA41FdZx9dXQ.png",
+      "file": "assets/7789736a4ee50943c23a0dbebf7fdd1eb005650b4ba1740b4f930b6c522d038a.webp",
+      "sha256": "7789736a4ee50943c23a0dbebf7fdd1eb005650b4ba1740b4f930b6c522d038a",
+      "bytes": 136452,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/57f8e93c01ed.html"
+}

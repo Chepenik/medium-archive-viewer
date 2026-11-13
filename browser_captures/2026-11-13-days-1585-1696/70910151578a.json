@@ -1,0 +1,350 @@
+{
+  "article": {
+    "content": "![https://youtu.be/2qwaBjQNDZg](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png)\n\n*[https://youtu.be/2qwaBjQNDZg](https://youtu.be/2qwaBjQNDZg)*\n\n**STRC Works Until the Dollar Doesn’t**\n\nWhat Parker Lewis helped me see about perpetual preferred equity, capped upside, and the monetary tail risk hiding inside a 12% dividend\n\nI own nine shares of STRC. That is less than 1% of my portfolio. I bought them because I find the product interesting, I like receiving the cash distributions, and I can use that money to buy Bitcoin, MSTR, or another stock that catches my attention. Strategy has also said it expects its preferred distributions to receive return-of-capital tax treatment for the foreseeable future, which adds to the appeal, although that treatment reduces the holder’s cost basis and is not guaranteed forever.\n\nI still think STRC is a compelling product. I also think Strategy has created something genuinely innovative by pairing perpetual preferred equity with a corporate balance sheet built around Bitcoin. After listening to Natalie Brunell’s conversation with Parker Lewis, [“Digital Credit, Bitcoin Treasury Companies, and Where We Disagree,” ](https://www.youtube.com/watch?v=2qwaBjQNDZg)I started looking at my tiny position differently.\n\nParker did not simply make me think more about the dividend rate or whether Strategy can keep paying it. He made me focus on the unit in which the entire promise is denominated.\n\nSTRC pays in dollars. Its stated amount is in dollars. Its liquidation preference is in dollars. If Strategy redeems it, the holder receives dollars. Meanwhile, Strategy uses the capital it raises to accumulate an asset designed to appreciate as those dollars are debased.\n\nThat creates an asymmetry I had understood mechanically without fully appreciating economically: STRC gives the investor bounded dollar income, while Strategy and its common shareholders retain most of the open-ended Bitcoin upside. The investor also keeps a tail risk that becomes more serious the longer the instrument exists.\n\nThe word I had underweighted was *perpetual*.\n\n**A Good Yield Can Still Be a Capped Claim**\n\n[STRC](https://www.strategy.com/strc/learn) is Strategy’s Variable Rate Series A Perpetual Stretch Preferred Stock. It has a stated amount of $100 per share and currently pays a 12% annual dividend in cash, with payments made twice a month. Strategy can adjust the rate and says its goal is to encourage STRC to trade near $100.\n\nThat sounds attractive because it is attractive. An investor can receive meaningful current income with less day-to-day volatility than Bitcoin or MSTR. Someone buying below $100 can also earn a capital gain if the market price moves back toward the stated amount.\n\nThe upside still has a ceiling in practice. STRC does not convert into Bitcoin. It does not give the holder a formula-based share of Bitcoin’s appreciation. If Bitcoin rises tenfold, the holder does not receive ten times as many dollars. Strategy can reduce the dividend rate if STRC trades above its target, and its [current governing terms](https://www.sec.gov/Archives/edgar/data/1050446/000119312526118796/d101356d424b5.htm) permit the company to redeem shares at $101 plus accumulated and unpaid regular dividends. The price can trade above $100, but the structure is designed to pull it back toward a narrow range.\n\nThe downside is much less neatly bounded. STRC can trade materially below $100. Strategy’s goal of maintaining price stability is an intention rather than a contractual guarantee. Its variable rate is not indexed to Bitcoin or to the holder’s purchasing power. Most important, STRC has no maturity date.\n\nThis is where Parker’s criticism becomes much stronger than the simple observation that an investor needs somebody else to buy the shares. Every marketable asset requires a willing buyer when its owner decides to sell. Even a Bitcoin holder who wants dollars needs a counterparty.\n\nThe meaningful distinction is contractual. A conventional bond with a maturity date promises the return of principal at a known time if the issuer performs. STRC gives the holder no equivalent date to wait for. Strategy may redeem shares. It may repurchase shares in the market. In fact, Strategy recently announced a [conditional policy of repurchasing STRC below $100](https://www.strategy.com/press/strategy-initiates-strc-repurchases-and-announces-ongoing-buyback-policy_07-27-2026). None of that gives an ordinary holder the right to hand the shares back at $100 on a date of the holder’s choosing.\n\nAbsent action by Strategy, the exit is the open market. That means the price at which you recover your capital depends on what another investor thinks the perpetual claim is worth at that moment.\n\n**Perpetuity Makes the Tail Hard to Underwrite**\n\nI cannot tell you how the dollar’s decline will play out. It could remain a slow loss of purchasing power for decades. It could end in a monetary restructuring under the same name. It could reach a point when confidence breaks quickly and the gradual decline becomes sudden. Parker’s book and essay series, *Gradually, Then Suddenly*, has always been about recognizing that the apparently stable period can conceal the conditions for a violent repricing.\n\nI do not know whether that moment is 20 years away, 30 years away, or much further out. I hope the dollar does not collapse. A disorderly monetary failure would hurt millions of people, including those who have never had the time, knowledge, or resources to prepare for it.\n\nUncertainty about the path does not remove the asymmetry. It is the reason the asymmetry matters.\n\nAn investor can make a reasonable judgment that the dollar is highly unlikely to collapse over the next year. A three-year instrument can be evaluated around a three-year range of outcomes. A perpetual instrument has no final window. The probability of a specific monetary failure may be small in any one year, while the cumulative exposure becomes harder to ignore as the horizon extends.\n\nThe dollar does not even need to reach literal zero for this trade to disappoint. If its purchasing power falls severely, Strategy could continue making every nominal payment while the economic value of those payments disappears. The contract can perform exactly as written while the holder still loses in real terms.\n\nThat is the tail risk the headline yield can hide. The visible reward is a percentage. The deepest risk sits in the denominator.\n\n**Why the Structure Is Brilliant for Strategy**\n\nThe same feature that creates a difficult risk for the investor makes STRC attractive financing for the issuer.\n\nStrategy raises dollars by issuing a perpetual dollar-denominated claim. It can then use those dollars to acquire Bitcoin. If Bitcoin continues appreciating against the dollar, the asset side of Strategy’s balance sheet can expand dramatically while each STRC share remains a $100 stated claim. If the dollar keeps losing purchasing power, the real burden of paying dollar distributions can decline relative to the value of Strategy’s Bitcoin.\n\nThis does not make the structure free money. Strategy still needs cash to pay distributions. Bitcoin itself produces no cash flow. A deep Bitcoin drawdown, poor access to capital markets, or a loss of investor confidence could force difficult choices, including common-stock issuance or Bitcoin sales. Preferred holders also rank ahead of common shareholders in important respects.\n\nStill, the monetary mismatch is powerful. Strategy owns a scarce asset and owes a debasable one. Under a successful Bitcoin thesis, that is a favorable position for the issuer and potentially for MSTR holders who own the residual upside after the preferred claims are satisfied.\n\nThe holder is on the other side of that arrangement. STRC converts Bitcoin’s potential appreciation into current dollar income. The company keeps the convexity. The investor receives the cash distribution.\n\nThat can be a fair trade. It should be recognized as a trade.\n\n**Preservation and Compounding Are Different Jobs**\n\nI can see a strong case for STRC among people whose financial circumstances look nothing like mine. Imagine someone in their seventies or eighties with several million dollars saved for retirement. That person may already have enough capital. Their priority may be producing income, limiting volatility, and paying expenses that remain denominated in dollars. A measured STRC allocation could serve a real purpose for them.\n\nEven then, I would hesitate to describe STRC as emergency cash or a guaranteed tool for preserving principal. Its market price can fall, and there is no maturity date that automatically returns $100. It belongs in the category of an income-producing investment with issuer, market, interest-rate, liquidity, Bitcoin, and monetary risks. It is not the same thing as a bank deposit.\n\nFor someone younger who is trying to compound wealth over five, ten, or twenty years, the comparison changes. If that person understands the Bitcoin thesis, can survive the volatility, and does not need current income, direct Bitcoin offers the upside STRC deliberately removes. STRC may outperform Bitcoin during periods when Bitcoin is flat or falling. No outcome is guaranteed. Over a long horizon, however, exchanging Bitcoin’s uncapped monetary upside for a fixed dollar claim seems like a poor bargain for an investor whose goal is accumulation.\n\nThat is why my own STRC position is tiny. I enjoy receiving the distributions and putting them into Bitcoin, MSTR, or other investments. I wanted to participate in the experiment and watch the product develop with some capital at stake. I also suspect I would earn a higher long-term return by putting the original money directly into Bitcoin.\n\nNine shares let me study the innovation without confusing an experiment with my primary savings strategy.\n\n**Where Natalie’s Pushback Matters**\n\nNatalie raised an important point in the interview. STRC and Strive’s SATA may become bridges into Bitcoin for people who would never begin with a volatile bearer asset. Someone might first be attracted to a familiar brokerage product paying current income. Then they ask why the issuing company owns so much Bitcoin. That question can lead them down the rabbit hole.\n\nI think that will happen for some people. Financial adoption rarely follows one clean path. A preferred stock can be an on-ramp even if direct Bitcoin remains the better destination for many long-term savers.\n\nThat adoption benefit does not change the economics of the security itself. A useful bridge can still be a poor place to stop. The fact that STRC introduces someone to Bitcoin does not give an STRC holder Bitcoin’s upside.\n\nParker did not convince me that STRC has no use or that nobody should own it. His argument helped me see why perpetuity changes the nature of the risk. Strategy can keep paying the dividend and satisfy the contract while the holder’s purchasing power deteriorates. A product can be innovative, liquid, and useful while still carrying a terminal risk that its headline rate cannot capture.\n\nThe familiar question is whether Strategy can continue paying 12%.\n\nThe deeper question is what those dollars will buy when “gradually” becomes “suddenly.”\n\n*This is a personal reflection on how I think about the product, not individualized investment or tax advice.*\n\n8/4/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-05T03:58:26Z",
+    "id": "70910151578a",
+    "readingTime": 7,
+    "tags": [
+      "Boom"
+    ],
+    "title": "Day 1596",
+    "url": "https://chepenikconor.medium.com/day-1596-70910151578a",
+    "wordCount": 1761
+  },
+  "blocks": [
+    {
+      "id": "53fc",
+      "markdown": "![https://youtu.be/2qwaBjQNDZg](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png)\n\n*[https://youtu.be/2qwaBjQNDZg](https://youtu.be/2qwaBjQNDZg)*",
+      "tag": "FIGURE",
+      "text": "https://youtu.be/2qwaBjQNDZg"
+    },
+    {
+      "id": "8935",
+      "markdown": "**STRC Works Until the Dollar Doesn’t**",
+      "tag": "P",
+      "text": "STRC Works Until the Dollar Doesn’t"
+    },
+    {
+      "id": "4add",
+      "markdown": "What Parker Lewis helped me see about perpetual preferred equity, capped upside, and the monetary tail risk hiding inside a 12% dividend",
+      "tag": "P",
+      "text": "What Parker Lewis helped me see about perpetual preferred equity, capped upside, and the monetary tail risk hiding inside a 12% dividend"
+    },
+    {
+      "id": "b98c",
+      "markdown": "I own nine shares of STRC. That is less than 1% of my portfolio. I bought them because I find the product interesting, I like receiving the cash distributions, and I can use that money to buy Bitcoin, MSTR, or another stock that catches my attention. Strategy has also said it expects its preferred distributions to receive return-of-capital tax treatment for the foreseeable future, which adds to the appeal, although that treatment reduces the holder’s cost basis and is not guaranteed forever.",
+      "tag": "P",
+      "text": "I own nine shares of STRC. That is less than 1% of my portfolio. I bought them because I find the product interesting, I like receiving the cash distributions, and I can use that money to buy Bitcoin, MSTR, or another stock that catches my attention. Strategy has also said it expects its preferred distributions to receive return-of-capital tax treatment for the foreseeable future, which adds to the appeal, although that treatment reduces the holder’s cost basis and is not guaranteed forever."
+    },
+    {
+      "id": "74d6",
+      "markdown": "I still think STRC is a compelling product. I also think Strategy has created something genuinely innovative by pairing perpetual preferred equity with a corporate balance sheet built around Bitcoin. After listening to Natalie Brunell’s conversation with Parker Lewis, [“Digital Credit, Bitcoin Treasury Companies, and Where We Disagree,” ](https://www.youtube.com/watch?v=2qwaBjQNDZg)I started looking at my tiny position differently.",
+      "tag": "P",
+      "text": "I still think STRC is a compelling product. I also think Strategy has created something genuinely innovative by pairing perpetual preferred equity with a corporate balance sheet built around Bitcoin. After listening to Natalie Brunell’s conversation with Parker Lewis, “Digital Credit, Bitcoin Treasury Companies, and Where We Disagree,” I started looking at my tiny position differently."
+    },
+    {
+      "id": "688e",
+      "markdown": "Parker did not simply make me think more about the dividend rate or whether Strategy can keep paying it. He made me focus on the unit in which the entire promise is denominated.",
+      "tag": "P",
+      "text": "Parker did not simply make me think more about the dividend rate or whether Strategy can keep paying it. He made me focus on the unit in which the entire promise is denominated."
+    },
+    {
+      "id": "05b9",
+      "markdown": "STRC pays in dollars. Its stated amount is in dollars. Its liquidation preference is in dollars. If Strategy redeems it, the holder receives dollars. Meanwhile, Strategy uses the capital it raises to accumulate an asset designed to appreciate as those dollars are debased.",
+      "tag": "P",
+      "text": "STRC pays in dollars. Its stated amount is in dollars. Its liquidation preference is in dollars. If Strategy redeems it, the holder receives dollars. Meanwhile, Strategy uses the capital it raises to accumulate an asset designed to appreciate as those dollars are debased."
+    },
+    {
+      "id": "c60a",
+      "markdown": "That creates an asymmetry I had understood mechanically without fully appreciating economically: STRC gives the investor bounded dollar income, while Strategy and its common shareholders retain most of the open-ended Bitcoin upside. The investor also keeps a tail risk that becomes more serious the longer the instrument exists.",
+      "tag": "P",
+      "text": "That creates an asymmetry I had understood mechanically without fully appreciating economically: STRC gives the investor bounded dollar income, while Strategy and its common shareholders retain most of the open-ended Bitcoin upside. The investor also keeps a tail risk that becomes more serious the longer the instrument exists."
+    },
+    {
+      "id": "41b8",
+      "markdown": "The word I had underweighted was *perpetual*.",
+      "tag": "P",
+      "text": "The word I had underweighted was perpetual."
+    },
+    {
+      "id": "6978",
+      "markdown": "**A Good Yield Can Still Be a Capped Claim**",
+      "tag": "P",
+      "text": "A Good Yield Can Still Be a Capped Claim"
+    },
+    {
+      "id": "5331",
+      "markdown": "[STRC](https://www.strategy.com/strc/learn) is Strategy’s Variable Rate Series A Perpetual Stretch Preferred Stock. It has a stated amount of $100 per share and currently pays a 12% annual dividend in cash, with payments made twice a month. Strategy can adjust the rate and says its goal is to encourage STRC to trade near $100.",
+      "tag": "P",
+      "text": "STRC is Strategy’s Variable Rate Series A Perpetual Stretch Preferred Stock. It has a stated amount of $100 per share and currently pays a 12% annual dividend in cash, with payments made twice a month. Strategy can adjust the rate and says its goal is to encourage STRC to trade near $100."
+    },
+    {
+      "id": "c8d1",
+      "markdown": "That sounds attractive because it is attractive. An investor can receive meaningful current income with less day-to-day volatility than Bitcoin or MSTR. Someone buying below $100 can also earn a capital gain if the market price moves back toward the stated amount.",
+      "tag": "P",
+      "text": "That sounds attractive because it is attractive. An investor can receive meaningful current income with less day-to-day volatility than Bitcoin or MSTR. Someone buying below $100 can also earn a capital gain if the market price moves back toward the stated amount."
+    },
+    {
+      "id": "05ab",
+      "markdown": "The upside still has a ceiling in practice. STRC does not convert into Bitcoin. It does not give the holder a formula-based share of Bitcoin’s appreciation. If Bitcoin rises tenfold, the holder does not receive ten times as many dollars. Strategy can reduce the dividend rate if STRC trades above its target, and its [current governing terms](https://www.sec.gov/Archives/edgar/data/1050446/000119312526118796/d101356d424b5.htm) permit the company to redeem shares at $101 plus accumulated and unpaid regular dividends. The price can trade above $100, but the structure is designed to pull it back toward a narrow range.",
+      "tag": "P",
+      "text": "The upside still has a ceiling in practice. STRC does not convert into Bitcoin. It does not give the holder a formula-based share of Bitcoin’s appreciation. If Bitcoin rises tenfold, the holder does not receive ten times as many dollars. Strategy can reduce the dividend rate if STRC trades above its target, and its current governing terms permit the company to redeem shares at $101 plus accumulated and unpaid regular dividends. The price can trade above $100, but the structure is designed to pull it back toward a narrow range."
+    },
+    {
+      "id": "b29f",
+      "markdown": "The downside is much less neatly bounded. STRC can trade materially below $100. Strategy’s goal of maintaining price stability is an intention rather than a contractual guarantee. Its variable rate is not indexed to Bitcoin or to the holder’s purchasing power. Most important, STRC has no maturity date.",
+      "tag": "P",
+      "text": "The downside is much less neatly bounded. STRC can trade materially below $100. Strategy’s goal of maintaining price stability is an intention rather than a contractual guarantee. Its variable rate is not indexed to Bitcoin or to the holder’s purchasing power. Most important, STRC has no maturity date."
+    },
+    {
+      "id": "31a2",
+      "markdown": "This is where Parker’s criticism becomes much stronger than the simple observation that an investor needs somebody else to buy the shares. Every marketable asset requires a willing buyer when its owner decides to sell. Even a Bitcoin holder who wants dollars needs a counterparty.",
+      "tag": "P",
+      "text": "This is where Parker’s criticism becomes much stronger than the simple observation that an investor needs somebody else to buy the shares. Every marketable asset requires a willing buyer when its owner decides to sell. Even a Bitcoin holder who wants dollars needs a counterparty."
+    },
+    {
+      "id": "28d7",
+      "markdown": "The meaningful distinction is contractual. A conventional bond with a maturity date promises the return of principal at a known time if the issuer performs. STRC gives the holder no equivalent date to wait for. Strategy may redeem shares. It may repurchase shares in the market. In fact, Strategy recently announced a [conditional policy of repurchasing STRC below $100](https://www.strategy.com/press/strategy-initiates-strc-repurchases-and-announces-ongoing-buyback-policy_07-27-2026). None of that gives an ordinary holder the right to hand the shares back at $100 on a date of the holder’s choosing.",
+      "tag": "P",
+      "text": "The meaningful distinction is contractual. A conventional bond with a maturity date promises the return of principal at a known time if the issuer performs. STRC gives the holder no equivalent date to wait for. Strategy may redeem shares. It may repurchase shares in the market. In fact, Strategy recently announced a conditional policy of repurchasing STRC below $100. None of that gives an ordinary holder the right to hand the shares back at $100 on a date of the holder’s choosing."
+    },
+    {
+      "id": "7bdc",
+      "markdown": "Absent action by Strategy, the exit is the open market. That means the price at which you recover your capital depends on what another investor thinks the perpetual claim is worth at that moment.",
+      "tag": "P",
+      "text": "Absent action by Strategy, the exit is the open market. That means the price at which you recover your capital depends on what another investor thinks the perpetual claim is worth at that moment."
+    },
+    {
+      "id": "8767",
+      "markdown": "**Perpetuity Makes the Tail Hard to Underwrite**",
+      "tag": "P",
+      "text": "Perpetuity Makes the Tail Hard to Underwrite"
+    },
+    {
+      "id": "124a",
+      "markdown": "I cannot tell you how the dollar’s decline will play out. It could remain a slow loss of purchasing power for decades. It could end in a monetary restructuring under the same name. It could reach a point when confidence breaks quickly and the gradual decline becomes sudden. Parker’s book and essay series, *Gradually, Then Suddenly*, has always been about recognizing that the apparently stable period can conceal the conditions for a violent repricing.",
+      "tag": "P",
+      "text": "I cannot tell you how the dollar’s decline will play out. It could remain a slow loss of purchasing power for decades. It could end in a monetary restructuring under the same name. It could reach a point when confidence breaks quickly and the gradual decline becomes sudden. Parker’s book and essay series, Gradually, Then Suddenly, has always been about recognizing that the apparently stable period can conceal the conditions for a violent repricing."
+    },
+    {
+      "id": "a7ea",
+      "markdown": "I do not know whether that moment is 20 years away, 30 years away, or much further out. I hope the dollar does not collapse. A disorderly monetary failure would hurt millions of people, including those who have never had the time, knowledge, or resources to prepare for it.",
+      "tag": "P",
+      "text": "I do not know whether that moment is 20 years away, 30 years away, or much further out. I hope the dollar does not collapse. A disorderly monetary failure would hurt millions of people, including those who have never had the time, knowledge, or resources to prepare for it."
+    },
+    {
+      "id": "d369",
+      "markdown": "Uncertainty about the path does not remove the asymmetry. It is the reason the asymmetry matters.",
+      "tag": "P",
+      "text": "Uncertainty about the path does not remove the asymmetry. It is the reason the asymmetry matters."
+    },
+    {
+      "id": "ad16",
+      "markdown": "An investor can make a reasonable judgment that the dollar is highly unlikely to collapse over the next year. A three-year instrument can be evaluated around a three-year range of outcomes. A perpetual instrument has no final window. The probability of a specific monetary failure may be small in any one year, while the cumulative exposure becomes harder to ignore as the horizon extends.",
+      "tag": "P",
+      "text": "An investor can make a reasonable judgment that the dollar is highly unlikely to collapse over the next year. A three-year instrument can be evaluated around a three-year range of outcomes. A perpetual instrument has no final window. The probability of a specific monetary failure may be small in any one year, while the cumulative exposure becomes harder to ignore as the horizon extends."
+    },
+    {
+      "id": "6ce7",
+      "markdown": "The dollar does not even need to reach literal zero for this trade to disappoint. If its purchasing power falls severely, Strategy could continue making every nominal payment while the economic value of those payments disappears. The contract can perform exactly as written while the holder still loses in real terms.",
+      "tag": "P",
+      "text": "The dollar does not even need to reach literal zero for this trade to disappoint. If its purchasing power falls severely, Strategy could continue making every nominal payment while the economic value of those payments disappears. The contract can perform exactly as written while the holder still loses in real terms."
+    },
+    {
+      "id": "d24a",
+      "markdown": "That is the tail risk the headline yield can hide. The visible reward is a percentage. The deepest risk sits in the denominator.",
+      "tag": "P",
+      "text": "That is the tail risk the headline yield can hide. The visible reward is a percentage. The deepest risk sits in the denominator."
+    },
+    {
+      "id": "aa6d",
+      "markdown": "**Why the Structure Is Brilliant for Strategy**",
+      "tag": "P",
+      "text": "Why the Structure Is Brilliant for Strategy"
+    },
+    {
+      "id": "ff25",
+      "markdown": "The same feature that creates a difficult risk for the investor makes STRC attractive financing for the issuer.",
+      "tag": "P",
+      "text": "The same feature that creates a difficult risk for the investor makes STRC attractive financing for the issuer."
+    },
+    {
+      "id": "2250",
+      "markdown": "Strategy raises dollars by issuing a perpetual dollar-denominated claim. It can then use those dollars to acquire Bitcoin. If Bitcoin continues appreciating against the dollar, the asset side of Strategy’s balance sheet can expand dramatically while each STRC share remains a $100 stated claim. If the dollar keeps losing purchasing power, the real burden of paying dollar distributions can decline relative to the value of Strategy’s Bitcoin.",
+      "tag": "P",
+      "text": "Strategy raises dollars by issuing a perpetual dollar-denominated claim. It can then use those dollars to acquire Bitcoin. If Bitcoin continues appreciating against the dollar, the asset side of Strategy’s balance sheet can expand dramatically while each STRC share remains a $100 stated claim. If the dollar keeps losing purchasing power, the real burden of paying dollar distributions can decline relative to the value of Strategy’s Bitcoin."
+    },
+    {
+      "id": "bcdb",
+      "markdown": "This does not make the structure free money. Strategy still needs cash to pay distributions. Bitcoin itself produces no cash flow. A deep Bitcoin drawdown, poor access to capital markets, or a loss of investor confidence could force difficult choices, including common-stock issuance or Bitcoin sales. Preferred holders also rank ahead of common shareholders in important respects.",
+      "tag": "P",
+      "text": "This does not make the structure free money. Strategy still needs cash to pay distributions. Bitcoin itself produces no cash flow. A deep Bitcoin drawdown, poor access to capital markets, or a loss of investor confidence could force difficult choices, including common-stock issuance or Bitcoin sales. Preferred holders also rank ahead of common shareholders in important respects."
+    },
+    {
+      "id": "2336",
+      "markdown": "Still, the monetary mismatch is powerful. Strategy owns a scarce asset and owes a debasable one. Under a successful Bitcoin thesis, that is a favorable position for the issuer and potentially for MSTR holders who own the residual upside after the preferred claims are satisfied.",
+      "tag": "P",
+      "text": "Still, the monetary mismatch is powerful. Strategy owns a scarce asset and owes a debasable one. Under a successful Bitcoin thesis, that is a favorable position for the issuer and potentially for MSTR holders who own the residual upside after the preferred claims are satisfied."
+    },
+    {
+      "id": "8ace",
+      "markdown": "The holder is on the other side of that arrangement. STRC converts Bitcoin’s potential appreciation into current dollar income. The company keeps the convexity. The investor receives the cash distribution.",
+      "tag": "P",
+      "text": "The holder is on the other side of that arrangement. STRC converts Bitcoin’s potential appreciation into current dollar income. The company keeps the convexity. The investor receives the cash distribution."
+    },
+    {
+      "id": "ec0e",
+      "markdown": "That can be a fair trade. It should be recognized as a trade.",
+      "tag": "P",
+      "text": "That can be a fair trade. It should be recognized as a trade."
+    },
+    {
+      "id": "5fb2",
+      "markdown": "**Preservation and Compounding Are Different Jobs**",
+      "tag": "P",
+      "text": "Preservation and Compounding Are Different Jobs"
+    },
+    {
+      "id": "2fa6",
+      "markdown": "I can see a strong case for STRC among people whose financial circumstances look nothing like mine. Imagine someone in their seventies or eighties with several million dollars saved for retirement. That person may already have enough capital. Their priority may be producing income, limiting volatility, and paying expenses that remain denominated in dollars. A measured STRC allocation could serve a real purpose for them.",
+      "tag": "P",
+      "text": "I can see a strong case for STRC among people whose financial circumstances look nothing like mine. Imagine someone in their seventies or eighties with several million dollars saved for retirement. That person may already have enough capital. Their priority may be producing income, limiting volatility, and paying expenses that remain denominated in dollars. A measured STRC allocation could serve a real purpose for them."
+    },
+    {
+      "id": "1da9",
+      "markdown": "Even then, I would hesitate to describe STRC as emergency cash or a guaranteed tool for preserving principal. Its market price can fall, and there is no maturity date that automatically returns $100. It belongs in the category of an income-producing investment with issuer, market, interest-rate, liquidity, Bitcoin, and monetary risks. It is not the same thing as a bank deposit.",
+      "tag": "P",
+      "text": "Even then, I would hesitate to describe STRC as emergency cash or a guaranteed tool for preserving principal. Its market price can fall, and there is no maturity date that automatically returns $100. It belongs in the category of an income-producing investment with issuer, market, interest-rate, liquidity, Bitcoin, and monetary risks. It is not the same thing as a bank deposit."
+    },
+    {
+      "id": "494b",
+      "markdown": "For someone younger who is trying to compound wealth over five, ten, or twenty years, the comparison changes. If that person understands the Bitcoin thesis, can survive the volatility, and does not need current income, direct Bitcoin offers the upside STRC deliberately removes. STRC may outperform Bitcoin during periods when Bitcoin is flat or falling. No outcome is guaranteed. Over a long horizon, however, exchanging Bitcoin’s uncapped monetary upside for a fixed dollar claim seems like a poor bargain for an investor whose goal is accumulation.",
+      "tag": "P",
+      "text": "For someone younger who is trying to compound wealth over five, ten, or twenty years, the comparison changes. If that person understands the Bitcoin thesis, can survive the volatility, and does not need current income, direct Bitcoin offers the upside STRC deliberately removes. STRC may outperform Bitcoin during periods when Bitcoin is flat or falling. No outcome is guaranteed. Over a long horizon, however, exchanging Bitcoin’s uncapped monetary upside for a fixed dollar claim seems like a poor bargain for an investor whose goal is accumulation."
+    },
+    {
+      "id": "009c",
+      "markdown": "That is why my own STRC position is tiny. I enjoy receiving the distributions and putting them into Bitcoin, MSTR, or other investments. I wanted to participate in the experiment and watch the product develop with some capital at stake. I also suspect I would earn a higher long-term return by putting the original money directly into Bitcoin.",
+      "tag": "P",
+      "text": "That is why my own STRC position is tiny. I enjoy receiving the distributions and putting them into Bitcoin, MSTR, or other investments. I wanted to participate in the experiment and watch the product develop with some capital at stake. I also suspect I would earn a higher long-term return by putting the original money directly into Bitcoin."
+    },
+    {
+      "id": "b49d",
+      "markdown": "Nine shares let me study the innovation without confusing an experiment with my primary savings strategy.",
+      "tag": "P",
+      "text": "Nine shares let me study the innovation without confusing an experiment with my primary savings strategy."
+    },
+    {
+      "id": "9afe",
+      "markdown": "**Where Natalie’s Pushback Matters**",
+      "tag": "P",
+      "text": "Where Natalie’s Pushback Matters"
+    },
+    {
+      "id": "f2b5",
+      "markdown": "Natalie raised an important point in the interview. STRC and Strive’s SATA may become bridges into Bitcoin for people who would never begin with a volatile bearer asset. Someone might first be attracted to a familiar brokerage product paying current income. Then they ask why the issuing company owns so much Bitcoin. That question can lead them down the rabbit hole.",
+      "tag": "P",
+      "text": "Natalie raised an important point in the interview. STRC and Strive’s SATA may become bridges into Bitcoin for people who would never begin with a volatile bearer asset. Someone might first be attracted to a familiar brokerage product paying current income. Then they ask why the issuing company owns so much Bitcoin. That question can lead them down the rabbit hole."
+    },
+    {
+      "id": "fc2c",
+      "markdown": "I think that will happen for some people. Financial adoption rarely follows one clean path. A preferred stock can be an on-ramp even if direct Bitcoin remains the better destination for many long-term savers.",
+      "tag": "P",
+      "text": "I think that will happen for some people. Financial adoption rarely follows one clean path. A preferred stock can be an on-ramp even if direct Bitcoin remains the better destination for many long-term savers."
+    },
+    {
+      "id": "8938",
+      "markdown": "That adoption benefit does not change the economics of the security itself. A useful bridge can still be a poor place to stop. The fact that STRC introduces someone to Bitcoin does not give an STRC holder Bitcoin’s upside.",
+      "tag": "P",
+      "text": "That adoption benefit does not change the economics of the security itself. A useful bridge can still be a poor place to stop. The fact that STRC introduces someone to Bitcoin does not give an STRC holder Bitcoin’s upside."
+    },
+    {
+      "id": "24fe",
+      "markdown": "Parker did not convince me that STRC has no use or that nobody should own it. His argument helped me see why perpetuity changes the nature of the risk. Strategy can keep paying the dividend and satisfy the contract while the holder’s purchasing power deteriorates. A product can be innovative, liquid, and useful while still carrying a terminal risk that its headline rate cannot capture.",
+      "tag": "P",
+      "text": "Parker did not convince me that STRC has no use or that nobody should own it. His argument helped me see why perpetuity changes the nature of the risk. Strategy can keep paying the dividend and satisfy the contract while the holder’s purchasing power deteriorates. A product can be innovative, liquid, and useful while still carrying a terminal risk that its headline rate cannot capture."
+    },
+    {
+      "id": "f535",
+      "markdown": "The familiar question is whether Strategy can continue paying 12%.",
+      "tag": "P",
+      "text": "The familiar question is whether Strategy can continue paying 12%."
+    },
+    {
+      "id": "fa94",
+      "markdown": "The deeper question is what those dollars will buy when “gradually” becomes “suddenly.”",
+      "tag": "P",
+      "text": "The deeper question is what those dollars will buy when “gradually” becomes “suddenly.”"
+    },
+    {
+      "id": "c34a",
+      "markdown": "*This is a personal reflection on how I think about the product, not individualized investment or tax advice.*",
+      "tag": "P",
+      "text": "This is a personal reflection on how I think about the product, not individualized investment or tax advice."
+    },
+    {
+      "id": "3ed0",
+      "markdown": "8/4/26",
+      "tag": "P",
+      "text": "8/4/26"
+    },
+    {
+      "id": "4458",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "https://youtu.be/2qwaBjQNDZg",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*m1gc8L4WBrdQ2zUufJkiyA.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:44:03.212Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "visible Medium reading time",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 46,
+    "capturedBlockCount": 47,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*m1gc8L4WBrdQ2zUufJkiyA.png",
+      "file": "assets/910a0588298bc5f7112846b1ab10f0edc919204a7f771c62a49b60bbcdc81c0b.webp",
+      "sha256": "910a0588298bc5f7112846b1ab10f0edc919204a7f771c62a49b60bbcdc81c0b",
+      "bytes": 65124,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/70910151578a.html"
+}

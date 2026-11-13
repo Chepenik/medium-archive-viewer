@@ -1,0 +1,103 @@
+{
+  "article": {
+    "content": "![https://x.com/ConorChepenik/status/2116651619446403411](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png)\n\n*[https://x.com/ConorChepenik/status/2116651619446403411](https://x.com/ConorChepenik/status/2116651619446403411)*\n\nTomorrow I’ll finally be sleeping in my own bed. Can’t wait.\n\nTonight, I ate way too many oysters & Thai food, but that’s okay. Gotta live it up when I’m with my buddy Travis. Shoutout to the homie for letting me crash on his couch. Four nights of couch surfing & while it’s been a blast, I’m really excited to get home, see my kids & sleep in my own bed. Nothing beats being home with the people you love.\n\nI see why people like to say home is where the art is.\n\n10/31/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-11-01T00:20:41Z",
+    "id": "c2b6a4a6ef4d",
+    "tags": [
+      "Spooky Season"
+    ],
+    "title": "Day 1684",
+    "url": "https://chepenikconor.medium.com/day-1684-c2b6a4a6ef4d",
+    "wordCount": 98
+  },
+  "blocks": [
+    {
+      "id": "94b2",
+      "markdown": "![https://x.com/ConorChepenik/status/2116651619446403411](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png)\n\n*[https://x.com/ConorChepenik/status/2116651619446403411](https://x.com/ConorChepenik/status/2116651619446403411)*",
+      "tag": "FIGURE",
+      "text": "https://x.com/ConorChepenik/status/2116651619446403411"
+    },
+    {
+      "id": "6e92",
+      "markdown": "Tomorrow I’ll finally be sleeping in my own bed. Can’t wait.",
+      "tag": "P",
+      "text": "Tomorrow I’ll finally be sleeping in my own bed. Can’t wait."
+    },
+    {
+      "id": "10b1",
+      "markdown": "Tonight, I ate way too many oysters & Thai food, but that’s okay. Gotta live it up when I’m with my buddy Travis. Shoutout to the homie for letting me crash on his couch. Four nights of couch surfing & while it’s been a blast, I’m really excited to get home, see my kids & sleep in my own bed. Nothing beats being home with the people you love.",
+      "tag": "P",
+      "text": "Tonight, I ate way too many oysters & Thai food, but that’s okay. Gotta live it up when I’m with my buddy Travis. Shoutout to the homie for letting me crash on his couch. Four nights of couch surfing & while it’s been a blast, I’m really excited to get home, see my kids & sleep in my own bed. Nothing beats being home with the people you love."
+    },
+    {
+      "id": "a2d8",
+      "markdown": "I see why people like to say home is where the art is.",
+      "tag": "P",
+      "text": "I see why people like to say home is where the art is."
+    },
+    {
+      "id": "1d65",
+      "markdown": "10/31/26",
+      "tag": "P",
+      "text": "10/31/26"
+    },
+    {
+      "id": "436a",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "https://x.com/ConorChepenik/status/2116651619446403411",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*LAJ06wMqavmS4ZUyDuTZ0Q.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:39:30.534Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 5,
+    "capturedBlockCount": 6,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LAJ06wMqavmS4ZUyDuTZ0Q.png",
+      "file": "assets/39ae6b3743a84e38ea446a60de0464928ad2957ba3f05bddffd45a1af8628a25.webp",
+      "sha256": "39ae6b3743a84e38ea446a60de0464928ad2957ba3f05bddffd45a1af8628a25",
+      "bytes": 17368,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/c2b6a4a6ef4d.html"
+}

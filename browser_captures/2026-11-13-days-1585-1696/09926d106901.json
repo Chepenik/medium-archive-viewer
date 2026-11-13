@@ -1,0 +1,68 @@
+{
+  "article": {
+    "content": "You can fade sleep, but it will fade you right back. So this beautiful September night I’m going to sleep early.\n\nConsidered getting up and doing stuff but I can barely keeps my eye open after getting Sloan to sleep. Good! I could use the rest.\n\nUntil tomorrow anon.\n\n9/16/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-09-17T01:11:51Z",
+    "id": "09926d106901",
+    "tags": [
+      "Sleep"
+    ],
+    "title": "Day 1639",
+    "url": "https://chepenikconor.medium.com/day-1639-09926d106901",
+    "wordCount": 53
+  },
+  "blocks": [
+    {
+      "id": "a421",
+      "markdown": "You can fade sleep, but it will fade you right back. So this beautiful September night I’m going to sleep early.",
+      "tag": "P",
+      "text": "You can fade sleep, but it will fade you right back. So this beautiful September night I’m going to sleep early."
+    },
+    {
+      "id": "9e5f",
+      "markdown": "Considered getting up and doing stuff but I can barely keeps my eye open after getting Sloan to sleep. Good! I could use the rest.",
+      "tag": "P",
+      "text": "Considered getting up and doing stuff but I can barely keeps my eye open after getting Sloan to sleep. Good! I could use the rest."
+    },
+    {
+      "id": "19d1",
+      "markdown": "Until tomorrow anon.",
+      "tag": "P",
+      "text": "Until tomorrow anon."
+    },
+    {
+      "id": "57d4",
+      "markdown": "9/16/26",
+      "tag": "P",
+      "text": "9/16/26"
+    },
+    {
+      "id": "82f3",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:41:32.228Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 5,
+    "capturedBlockCount": 5,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [],
+  "htmlFile": "pages/09926d106901.html"
+}

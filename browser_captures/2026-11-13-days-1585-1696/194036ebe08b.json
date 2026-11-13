@@ -1,0 +1,122 @@
+{
+  "article": {
+    "content": "![It doesn’t matter, get better](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png)\n\n*It doesn’t matter, get better*\n\nI’m sorry.\n\nForgive me.\n\nThank you.\n\nI love you.\n\nSay it three times. (even to yourself)\n\n:)\n\n8/5/26\n\nConor Jay Chepenik",
+    "createdAt": "2026-08-06T03:45:06Z",
+    "id": "194036ebe08b",
+    "tags": [
+      "Reflection",
+      "Mirror"
+    ],
+    "title": "Day 1597",
+    "url": "https://chepenikconor.medium.com/day-1597-194036ebe08b",
+    "wordCount": 26
+  },
+  "blocks": [
+    {
+      "id": "67aa",
+      "markdown": "![It doesn’t matter, get better](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png)\n\n*It doesn’t matter, get better*",
+      "tag": "FIGURE",
+      "text": "It doesn’t matter, get better"
+    },
+    {
+      "id": "0f18",
+      "markdown": "I’m sorry.",
+      "tag": "P",
+      "text": "I’m sorry."
+    },
+    {
+      "id": "f32c",
+      "markdown": "Forgive me.",
+      "tag": "P",
+      "text": "Forgive me."
+    },
+    {
+      "id": "466b",
+      "markdown": "Thank you.",
+      "tag": "P",
+      "text": "Thank you."
+    },
+    {
+      "id": "8618",
+      "markdown": "I love you.",
+      "tag": "P",
+      "text": "I love you."
+    },
+    {
+      "id": "92b2",
+      "markdown": "Say it three times. (even to yourself)",
+      "tag": "P",
+      "text": "Say it three times. (even to yourself)"
+    },
+    {
+      "id": "6e78",
+      "markdown": ":)",
+      "tag": "P",
+      "text": ":)"
+    },
+    {
+      "id": "695b",
+      "markdown": "8/5/26",
+      "tag": "P",
+      "text": "8/5/26"
+    },
+    {
+      "id": "a97b",
+      "markdown": "Conor Jay Chepenik",
+      "tag": "P",
+      "text": "Conor Jay Chepenik"
+    }
+  ],
+  "embeds": [],
+  "images": [
+    {
+      "alt": "It doesn’t matter, get better",
+      "sources": [
+        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:750/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:786/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:828/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:1100/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:640/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:720/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:750/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:786/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:828/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:1100/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+        "https://miro.medium.com/v2/resize:fit:1400/1*r0IoVZ7O3O9YLVfPsNR1Sw.png"
+      ],
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png"
+    }
+  ],
+  "provenance": {
+    "capturedAt": "2026-11-13T13:44:01.365Z",
+    "dateSource": "page JSON-LD datePublished",
+    "isAccessibleForFree": true,
+    "readingTimeSource": "unavailable",
+    "source": "Rendered Medium article in browser",
+    "unavailableMetrics": [
+      "claps",
+      "voters"
+    ],
+    "wordCountSource": "computed from captured text"
+  },
+  "validation": {
+    "bodyParagraphCount": 8,
+    "capturedBlockCount": 9,
+    "missingImageUrls": 0,
+    "uncoveredParagraphs": []
+  },
+  "mediaFailures": [],
+  "media": [
+    {
+      "sourceUrl": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*r0IoVZ7O3O9YLVfPsNR1Sw.png",
+      "file": "assets/961abe23d90914df14349ef5ff484fd07745cd45b2afb009e96484f00d218d7c.webp",
+      "sha256": "961abe23d90914df14349ef5ff484fd07745cd45b2afb009e96484f00d218d7c",
+      "bytes": 131452,
+      "contentType": "image/webp"
+    }
+  ],
+  "htmlFile": "pages/194036ebe08b.html"
+}
