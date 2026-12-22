@@ -1,97 +1,109 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { format } from 'date-fns';
-import ReactMarkdown from 'react-markdown';
+import { notFound } from 'next/navigation';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import { CopyLinkButton } from '../../components/CopyLinkButton';
+import { ProjectLinks } from '../../components/ProjectLinks';
 import { ThemeToggle } from '../../components/ThemeToggle';
+import { type ArticleMeta, getAllMeta, getArticle, getNeighbours, truncate } from '../../../lib/archive';
+import { AUTHOR, DEFAULT_IMAGE, RSS_ALTERNATE, SITE_NAME, articleUrl, formatDay, jsonLd } from '../../../lib/site';
 
-interface Article {
-  id: string;
-  title: string;
-  createdAt: string;
-  tags: string[];
-  url: string;
-  content: string;
-  wordCount?: number;
-  readingTime?: number;
+type Props = { params: Promise<{ id: string }> };
+
+// Every article is built ahead of time; anything else is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllMeta().map(({ id }) => ({ id }));
 }
 
-function estimateReadingTime(content: string): number {
-  const wordsPerMinute = 200;
-  const words = content.trim().split(/\s+/).length;
-  const minutes = Math.round(words / wordsPerMinute);
-  return minutes < 1 ? 1 : minutes;
+const firstImage = (content: string) =>
+  content.match(/\]\((https:\/\/miro\.medium\.com\/[^\s)]+)\)/)?.[1] ?? DEFAULT_IMAGE;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const article = getArticle((await params).id);
+  if (!article) return {};
+  const { title, publishedAt, tags } = article;
+  const description = truncate(article.excerpt, 160);
+  const url = articleUrl(article.id);
+  const images = [firstImage(article.content)];
+  return {
+    title,
+    description,
+    keywords: tags,
+    alternates: { canonical: url, types: RSS_ALTERNATE },
+    openGraph: {
+      type: 'article',
+      locale: 'en_US',
+      siteName: SITE_NAME,
+      url,
+      title,
+      description,
+      publishedTime: publishedAt,
+      authors: [AUTHOR.url],
+      tags,
+      images,
+    },
+    twitter: { card: 'summary_large_image', title, description, creator: '@conaboricua', images },
+  };
 }
 
-export default function ArticlePage() {
-  const params = useParams();
-  const id = params.id as string;
-  const [article, setArticle] = useState<Article | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+const markdownComponents: Components = {
+  // eslint-disable-next-line @next/next/no-img-element
+  img: ({ node: _node, alt, ...props }) => <img {...props} alt={alt ?? ''} loading="lazy" decoding="async" />,
+};
 
-  useEffect(() => {
-    const fetchArticle = async () => {
-      try {
-        const response = await fetch(`/api/articles/${id}`);
-        if (!response.ok) throw new Error('Failed to fetch article');
-        const data = await response.json();
-        setArticle(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setLoading(false);
-      }
-    };
+/** Embeds were archived as raw iframe tags, which Markdown prints as text. Link to the source instead. */
+function linkEmbeds(content: string): string {
+  return content.replace(/^<iframe\b[^>]*?\bsrc="([^"]+)"[^>]*>(?:\s*<\/iframe>)?[ \t]*$/gm, (tag, src: string) => {
+    try {
+      const embed = new URL(src.replace(/&amp;/g, '&'));
+      const target = new URL(embed.searchParams.get('url') ?? embed.href);
+      if (!/^https?:$/.test(target.protocol)) return tag;
+      return `[View embedded content on ${target.hostname.replace(/^www\./, '')}](<${target.href}>)`;
+    } catch {
+      return tag;
+    }
+  });
+}
 
-    if (id) fetchArticle();
-  }, [id]);
-
-  if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-bg">
-      <div className="text-center">
-        <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-text-secondary">Loading article...</p>
-      </div>
-    </div>
+function NeighbourLink({ article, label, rel }: { article: ArticleMeta; label: string; rel: string }) {
+  return (
+    <Link href={`/article/${article.id}`} prefetch={false} rel={rel} className="group">
+      <span className="block text-text-muted">{label}</span>
+      <span className="font-heading text-text-secondary group-hover:text-accent transition-colors">
+        {article.title}
+      </span>
+    </Link>
   );
+}
 
-  if (error) return (
-    <div className="min-h-screen flex items-center justify-center bg-bg">
-      <div className="text-center max-w-md px-6">
-        <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <h2 className="font-heading text-xl mb-2">Something went wrong</h2>
-        <p className="text-text-secondary mb-4">{error}</p>
-        <Link href="/" className="text-accent hover:text-accent-hover transition-colors">
-          Return to archive
-        </Link>
-      </div>
-    </div>
-  );
+export default async function ArticlePage({ params }: Props) {
+  const article = getArticle((await params).id);
+  if (!article) notFound();
 
-  if (!article) return (
-    <div className="min-h-screen flex items-center justify-center bg-bg">
-      <div className="text-center">
-        <h2 className="font-heading text-xl mb-2">Article not found</h2>
-        <Link href="/" className="text-accent hover:text-accent-hover transition-colors">
-          Return to archive
-        </Link>
-      </div>
-    </div>
-  );
-
-  const rawTime = article.readingTime || estimateReadingTime(article.content);
-  const readingTime = Math.max(1, Math.round(rawTime));
-  const wordCount = article.wordCount || article.content.trim().split(/\s+/).length;
+  const { prev, next } = getNeighbours(article.id);
+  const url = articleUrl(article.id);
+  const posting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAt,
+    url,
+    mainEntityOfPage: url,
+    image: firstImage(article.content),
+    keywords: article.tags,
+    wordCount: article.words,
+    inLanguage: 'en',
+    author: AUTHOR,
+    isBasedOn: article.url,
+  };
 
   return (
     <div className="min-h-screen bg-bg">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(posting) }} />
+
       {/* Navigation */}
       <nav className="border-b border-border sticky top-0 bg-bg/95 backdrop-blur-sm z-10">
         <div className="max-w-3xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -120,25 +132,25 @@ export default function ArticlePage() {
         </h1>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-text-secondary">
-          <time dateTime={article.createdAt} className="flex items-center gap-2">
+          <time dateTime={article.publishedAt} className="flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            {format(new Date(article.createdAt), 'MMMM d, yyyy')}
+            {formatDay(article.day, 'long')}
           </time>
 
           <span className="flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            {readingTime} min read
+            {article.minutes} min read
           </span>
 
           <span className="flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            {wordCount.toLocaleString()} words
+            {article.words.toLocaleString('en-US')} words
           </span>
         </div>
 
@@ -167,13 +179,18 @@ export default function ArticlePage() {
                           prose-code:text-text prose-code:bg-bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
                           prose-pre:bg-bg-secondary prose-pre:text-text
                           prose-img:rounded-lg prose-img:shadow-md">
-          <ReactMarkdown>{article.content}</ReactMarkdown>
+          <ReactMarkdown components={markdownComponents}>{linkEmbeds(article.content)}</ReactMarkdown>
         </article>
       </main>
 
       {/* Footer */}
       <footer className="border-t border-border">
         <div className="max-w-3xl mx-auto px-6 py-8">
+          <nav aria-label="Adjacent articles" className="flex justify-between gap-6 mb-8 text-sm">
+            <div>{prev && <NeighbourLink article={prev} label="Previous" rel="prev" />}</div>
+            <div className="text-right">{next && <NeighbourLink article={next} label="Next" rel="next" />}</div>
+          </nav>
+
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <Link
               href="/"
@@ -191,21 +208,10 @@ export default function ArticlePage() {
             </Link>
 
             <div className="flex items-center gap-4">
-              <button
-                onClick={() => {
-                  navigator.clipboard.writeText(window.location.href);
-                }}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-text-secondary hover:text-text
-                         bg-bg-secondary hover:bg-border rounded-lg transition-colors"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                </svg>
-                Copy link
-              </button>
+              <CopyLinkButton url={url} />
 
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(url)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-text-secondary hover:text-text
@@ -217,6 +223,10 @@ export default function ArticlePage() {
                 Share
               </a>
             </div>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-border">
+            <ProjectLinks />
           </div>
         </div>
       </footer>

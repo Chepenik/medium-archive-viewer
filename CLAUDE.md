@@ -27,13 +27,16 @@ python prepare_medium_data.py --in_dir medium_archive --out_dir my_medium_datase
 
 ### Data Flow
 - `syncMediumArchive.js` fetches articles from Medium API → saves JSON files to `medium_archive_*/` folders
-- Next.js API routes read from all `medium_archive_*/` folders → serve to frontend
+- `lib/archive.ts` reads all `medium_archive_*/` folders → every page, feed and index is prerendered at build time, so new articles need a rebuild
 - Articles stored as individual JSON files distributed across folders (max 900 per folder for GitHub performance)
 - When syncing, new articles auto-save to the first folder with room, or create a new folder
 
 ### Key Files
-- `app/page.tsx` - Home page with article grid, search, and tag filtering
-- `app/article/[id]/page.tsx` - Individual article view with markdown rendering
+- `lib/archive.ts` - Server-side article loader (metadata, excerpts, paging); `lib/site.ts` - site constants and footer links
+- `app/page.tsx`, `app/page/[page]/page.tsx` - Archive list, via `app/components/ArchiveList.tsx`
+- `app/components/ArchiveSearch.tsx` - Client search and tags; loads `/archive-index.json` on first use
+- `app/article/[id]/page.tsx` - Static article page with metadata and JSON-LD
+- `app/rss.xml`, `app/llms.txt`, `app/sitemap.ts` - Feeds for readers and crawlers
 - `app/api/articles/route.ts` - Lists all articles (reads from filesystem)
 - `app/api/articles/[id]/route.ts` - Fetches single article by ID
 - `syncMediumArchive.js` - Medium API sync script (Node.js, uses axios)

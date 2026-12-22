@@ -17,6 +17,20 @@ const nextConfig = {
     ],
   },
 
+  // The API routes read the archive at runtime, so ship the JSON with them
+  outputFileTracingIncludes: {
+    '/api/articles': ['./medium_archive_*/*.json'],
+    '/api/articles/[[]id[]]': ['./medium_archive_*/*.json'],
+  },
+
+  outputFileTracingExcludes: {
+    '/*': ['./browser_captures/**/*', './*.py', './*.md', './syncMediumArchive.js'],
+  },
+
+  async redirects() {
+    return [{ source: '/page/1', destination: '/', permanent: true }];
+  },
+
   // Headers for security and caching
   async headers() {
     return [

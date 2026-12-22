@@ -1,0 +1,13 @@
+{
+  "id": "da0935c8b502",
+  "title": "Day 1735",
+  "createdAt": "2026-12-22T04:49:38Z",
+  "tags": [
+    "Computer Use Agents"
+  ],
+  "url": "https://chepenikconor.medium.com/day-1735-da0935c8b502",
+  "content": "![https://x.com/ConorChepenik/status/2135135973428060276](https://miro.medium.com/v2/resize:fit:1400/1*YTTu4HvC0Ky93aFxpOvr3Q.png)\n\n*[https://x.com/ConorChepenik/status/2135135973428060276](https://x.com/ConorChepenik/status/2135135973428060276)*\n\nI’ve been using Skydive, and it already has me thinking differently about what it means to use a computer. For most of my life, getting something done on a computer has meant breaking a goal into a long series of tiny actions. Open a tab. Find the right page. Copy a link. Switch windows. Type, click, repeat.\n\nWith Skydive, I can start with the goal instead. I tell it what I want and watch it work through the steps on my screen. It can move between apps, use the tools already on my machine, and even direct other agents. Watching it work with Claude Code and Grok was one of those moments where the future suddenly felt a lot closer.\n\n![Why Shouldn’t The O.S Be Able To Click For Me?](https://miro.medium.com/v2/resize:fit:1400/1*1cxNUJoEaHA_fKWIzcs-FQ.png)\n\n*Why Shouldn’t The O.S Be Able To Click For Me?*\n\nIt’s wild seeing a task move forward while I’m not the one doing every click. I can spend less time operating the computer and more time thinking about what I actually want to accomplish.\n\nThat doesn’t mean I get to stop paying attention. Agents can misunderstand things or get stuck, and I still want to review the work before anything important is changed or published. The goal is to have a tool that can help carry out the decisions I make.\n\nI even had Skydive start setting up NVIDIA’s open-source Open Computer Agent, or NOCA, as another option for when I inevitably hit my weekly usage limit. Asking one computer-use agent to help set up another is a little absurd and pretty darn cool. I’m still exploring it, so I wouldn’t call it a finished replacement.\n\nThe more I use Skydive, the more I think this kind of interaction will become normal. The keyboard and mouse aren’t going anywhere tomorrow, but I can imagine a lot more people starting with a simple request instead of a sequence of clicks.\n\nThere are still rough edges to work through. But watching an agent take an idea and start working on it across my computer has me so excited about the future. Even my wife was impressed with it when I showed her.\n\n12/21/26\n\nConor Jay Chepenik",
+  "wordCount": 366,
+  "readingTime": 2,
+  "claps": 0
+}
