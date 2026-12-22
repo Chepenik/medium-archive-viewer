@@ -1,0 +1,31 @@
+name: Sync new Medium posts
+on:
+  schedule:
+    - cron: '17 11 * * *' # once a day, after late-night posts
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync-medium
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Save new posts from RSS
+        run: |
+          n=1
+          while [ -d "medium_archive_$n" ] && [ "$(ls medium_archive_$n | wc -l)" -ge 890 ]; do n=$((n+1)); done
+          have=(); for d in medium_archive_*/; do have+=(--have "$d"); done
+          node scripts/sync-rss.mjs --out "medium_archive_$n" "${have[@]}"
+      - name: Commit if anything is new
+        run: |
+          git add medium_archive_*
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync new Medium posts"
+          git push
