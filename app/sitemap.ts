@@ -1,52 +1,24 @@
 import { MetadataRoute } from 'next';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { getAllMeta, getPage, getPageCount } from '../lib/archive';
+import { SITE_URL, articleUrl } from '../lib/site';
 
-async function getArticleIds(): Promise<string[]> {
-  const articleIds: string[] = [];
-  const baseDir = process.cwd();
-
-  // Read from all medium_archive_* directories
-  const entries = await fs.readdir(baseDir, { withFileTypes: true });
-  const archiveDirs = entries
-    .filter(entry => entry.isDirectory() && entry.name.startsWith('medium_archive_'))
-    .map(entry => entry.name);
-
-  for (const dir of archiveDirs) {
-    const dirPath = path.join(baseDir, dir);
-    const files = await fs.readdir(dirPath);
-    const jsonFiles = files.filter(f => f.endsWith('.json'));
-
-    for (const file of jsonFiles) {
-      const id = file.replace('.json', '');
-      articleIds.push(id);
-    }
-  }
-
-  return articleIds;
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://chepsblog.com';
-
-  // Get all article IDs
-  const articleIds = await getArticleIds();
-
-  // Generate article URLs
-  const articleUrls = articleIds.map((id) => ({
-    url: `${baseUrl}/article/${id}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+export default function sitemap(): MetadataRoute.Sitemap {
+  const articles = getAllMeta();
+  const lastModified = articles[0]?.publishedAt;
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    ...articleUrls,
+    { url: SITE_URL, lastModified, changeFrequency: 'daily', priority: 1 },
+    ...articles.map((article) => ({
+      url: articleUrl(article.id),
+      lastModified: article.publishedAt,
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    })),
+    ...Array.from({ length: getPageCount() - 1 }, (_, i) => ({
+      url: `${SITE_URL}/page/${i + 2}`,
+      lastModified: getPage(i + 2)[0]?.publishedAt,
+      changeFrequency: 'daily' as const,
+      priority: 0.3,
+    })),
   ];
 }
