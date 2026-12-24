@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { tagsFor } from './tags';
 
 /** Server-side access to the medium_archive_* folders (one JSON file per article). */
 
@@ -115,7 +116,7 @@ function parse(json: string): Article {
   return {
     id: source.id,
     title,
-    tags: source.tags ?? [],
+    tags: tagsFor(source.id, source.tags ?? []),
     url: source.url,
     publishedAt,
     day,
@@ -183,14 +184,10 @@ export function getPage(page: number): ArticleMeta[] {
   return getAllMeta().slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 }
 
-// Some posts were tagged one word at a time, so filler words rank among the most used tags.
-const FILLER_TAGS = new Set(['a', 'an', 'and', 'for', 'i', 'in', 'is', 'it', 'my', 'of', 'on', 'the', 'to', 'you']);
-
 export function getTopTags(limit = 12): [string, number][] {
   const counts = new Map<string, number>();
   for (const article of getAllMeta()) {
     for (const tag of article.tags) {
-      if (FILLER_TAGS.has(tag.toLowerCase())) continue;
       counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
   }
