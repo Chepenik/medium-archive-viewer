@@ -1,5 +1,8 @@
 import { PODCAST, PROJECTS } from '../../lib/site';
 
+// binmucker.com/blog is a second copy of these same posts.
+const projects = PROJECTS.filter(({ name }) => name !== 'Blog');
+
 /** Where to go after reading: the podcast, the feed, and Conor's other projects. */
 export function NextSteps() {
   const button = 'px-4 py-2.5 rounded-lg text-base font-medium transition-colors';
@@ -16,9 +19,9 @@ export function NextSteps() {
       </div>
       <p className="mt-4 text-base text-text-secondary">
         He also makes{' '}
-        {PROJECTS.map(({ name, url }, i) => (
+        {projects.map(({ name, url }, i) => (
           <span key={url}>
-            {i > 0 && (i === PROJECTS.length - 1 ? ' and ' : ', ')}
+            {i > 0 && (i === projects.length - 1 ? ' and ' : ', ')}
             <a href={url} className="underline underline-offset-4 decoration-border hover:text-accent transition-colors">
               {name}
             </a>

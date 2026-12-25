@@ -1,27 +1,20 @@
 'use client';
 
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { fold } from '../../lib/text';
 import { ArticleRow, RowArticle } from './ArticleRow';
 
 interface IndexEntry extends RowArticle {
   excerpt: string;
-  keywords: string[];
 }
-
-/** Lowercase, straight quotes, no accents: "haagen dazs" finds "Häagen-Dazs". */
-const fold = (text: string) =>
-  text
-    .normalize('NFKD')
-    .replace(/[\p{M}'’‘]/gu, '')
-    .replace(/[-–—]/g, ' ')
-    .toLowerCase();
 
 const RESULTS_STEP = 50;
 
 /**
  * Search box and result list. The server-rendered list comes in as children and
  * stays on screen until the visitor searches; only then is the index of the whole
- * archive downloaded. The search is kept in the address (?q=), so it can be shared
+ * archive downloaded. Matches in titles, tags and openings show at once, then the
+ * server adds posts that only mention the words further down. The search is kept in the address (?q=), so it can be shared
  * and is still there after opening a result and going back.
  */
 export function ArchiveSearch({
@@ -37,6 +30,7 @@ export function ArchiveSearch({
   const [index, setIndex] = useState<(IndexEntry & { named: string; text: string })[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [limit, setLimit] = useState(RESULTS_STEP);
+  const [deep, setDeep] = useState<{ search: string; ids: Set<string> } | null>(null);
   const requested = useRef(false);
 
   const loadIndex = async () => {
@@ -51,7 +45,7 @@ export function ArchiveSearch({
         entries.map((entry) => ({
           ...entry,
           named: ` ${fold(`${entry.title} ${entry.headline}`)}`,
-          text: ` ${fold(`${entry.title} ${entry.headline} ${entry.tags.join(' ')} ${entry.excerpt} ${entry.keywords.join(' ')}`)}`,
+          text: ` ${fold(`${entry.title} ${entry.headline} ${entry.tags.join(' ')} ${entry.excerpt}`)}`,
         })),
       );
     } catch {
@@ -81,6 +75,23 @@ export function ArchiveSearch({
   const search = fold(query).trim();
   const filtering = search !== '';
 
+  useEffect(() => {
+    if (search.length < 2) return;
+    const stop = new AbortController();
+    const wait = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(search)}`, { signal: stop.signal });
+        if (response.ok) setDeep({ search, ids: new Set((await response.json()).ids) });
+      } catch {
+        // The instant results are still on screen.
+      }
+    }, 300);
+    return () => {
+      clearTimeout(wait);
+      stop.abort();
+    };
+  }, [search]);
+
   const results = useMemo(() => {
     if (!index || !filtering) return [];
     const terms = search.split(/\s+/);
@@ -88,12 +99,15 @@ export function ArchiveSearch({
     // rest. A term counts from the start of a word, so "ai" does not find "said".
     const rank = ({ title, headline, named }: (typeof index)[number]) =>
       fold(title) === search || fold(headline) === search ? 0 : terms.every((term) => named.includes(` ${term}`)) ? 1 : 2;
+    const inText = deep?.search === search ? deep.ids : null;
     return index
-      .filter(({ text }) => terms.every((term) => text.includes(` ${term}`)))
-      .map((article): [typeof article, number] => [article, rank(article)])
+      .flatMap((article): [typeof article, number][] => {
+        if (terms.every((term) => article.text.includes(` ${term}`))) return [[article, rank(article)]];
+        return inText?.has(article.id) ? [[article, 3]] : [];
+      })
       .sort((a, b) => a[1] - b[1])
       .map(([article]) => article);
-  }, [index, filtering, search]);
+  }, [index, filtering, search, deep]);
 
   return (
     <>
@@ -107,8 +121,8 @@ export function ArchiveSearch({
               <input
                 id="search"
                 type="search"
-                placeholder="Search by topic, person, place or day number"
-                aria-label="Search all articles"
+                placeholder="Search every post"
+                aria-label="Search every post"
                 value={query}
                 onFocus={loadIndex}
                 onChange={(e) => changeQuery(e.target.value)}

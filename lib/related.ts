@@ -49,10 +49,6 @@ function load() {
   return cache;
 }
 
-/** The words that set a post apart from the rest of the archive, for search. */
-export const getKeywords = (id: string, limit = 24): string[] =>
-  (load().vectors.get(id) ?? []).slice(0, limit).map(([word]) => word);
-
 export function getRelated(id: string, limit = 4): ArticleMeta[] {
   const { all, vectors, postings } = load();
   const scores = new Map<number, number>();

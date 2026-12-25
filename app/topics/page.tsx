@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { NextSteps } from '../components/NextSteps';
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteNav } from '../components/SiteNav';
 import { getAllMeta, getYears } from '../../lib/archive';
@@ -60,6 +61,9 @@ export default function TopicsPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-14">
+          <NextSteps />
+        </div>
       </main>
       <SiteFooter />
     </div>

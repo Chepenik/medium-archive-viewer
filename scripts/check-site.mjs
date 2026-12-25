@@ -20,6 +20,7 @@
 // 13. A post loads a full-size original from Medium's image server.
 // 14. The JSON copies of posts can be indexed as duplicates.
 // 15. The stylesheet is built without the site's own colours and article typography.
+// 16. Search does not find a post by words that are only in its text.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,9 +80,10 @@ const sitemapRoutes = (xml) =>
 function checkPost(id, post, page, indexed) {
   const route = `/article/${id}`;
   const shown = pageText(/<h1[\s\S]*<\/main>/.exec(page.body)?.[0] ?? '');
-  for (const block of post.content.replace(/```[\s\S]*?```/g, '\n\n').split(/\n\s*\n/)) {
+  for (const block of post.content.replace(/^```[\s\S]*?^```\s*$/gm, '\n\n').split(/\n\s*\n/)) {
     if (/^\s*(!\[|<|\||>)/.test(block)) continue;
-    const text = letters(stripLinks(block).replace(/^\s*\d+\.\s/gm, ' ').replace(/https?:\/\/\S+/g, ' '));
+    // Up to the first address or code: those are shown differently on purpose.
+    const text = letters(stripLinks(block).replace(/^\s*\d+\.\s/gm, ' ').split(/https?:|`/)[0]);
     if (text && !shown.includes(text.slice(0, 60))) {
       fail('8 text missing from page', `${route}: ${block.trim().slice(0, 80)}`);
     }
@@ -92,7 +94,8 @@ function checkPost(id, post, page, indexed) {
     fail('5 headline not in post', `${route}: ${indexed.headline}`);
   }
   const html = page.body.replace(/<script[\s\S]*?<\/script>/g, '');
-  if (/<img[^>]*src="https:\/\/miro\.medium\.com\/[01]\*/.test(html)) fail('13 full-size image', route);
+  // GIFs stay as they are, because resizing can stop them moving.
+  if (/<img[^>]*src="https:\/\/miro\.medium\.com\/[01]\*(?![^"]*\.gif")/.test(html)) fail('13 full-size image', route);
   const related = /<section[^>]*id="related"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
   const ids = [...related.matchAll(/href="\/article\/([^"]+)"/g)].map((m) => m[1]);
   if (new Set(ids).size < 3) fail('10 too few related posts', route);
@@ -183,6 +186,15 @@ async function crawl() {
     if (d > 3) fail('9 too many clicks from home', `${id}: ${d}`);
   }
 
+  let searched = 0;
+  for (const [id, post] of [...posts].filter((_, i) => i % 60 === 0)) {
+    const words = stripLinks(post.content).replace(/https?:\S+|[\w.]*\.\w+/g, ' ').match(/(?<![\p{L}\p{N}_*'’&-])\p{L}{7,}(?=[\s.,!?])/gu)?.slice(-3);
+    if (!words) continue;
+    searched++;
+    const { body } = await get(`/api/search?q=${encodeURIComponent(words.join(' '))}`);
+    if (!JSON.parse(body).ids?.includes(id)) fail('16 search misses a post', `${id}: ${words.join(' ')}`);
+  }
+
   const [first] = posts.keys();
   for (const route of [`/api/articles/${first}`, '/archive-index.json']) {
     const { status, headers } = await get(route);
@@ -208,6 +220,7 @@ async function crawl() {
     uniqueTitles: titles.size,
     uniqueDescriptions: descriptions.size,
     clicksFromHome: clicks,
+    searchesTried: searched,
   };
 }
 

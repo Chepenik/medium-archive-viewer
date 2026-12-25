@@ -33,7 +33,7 @@ export function PostGroups({ groups }: { groups: PostGroup[] }) {
               href={`#g-${id}`}
               className="px-3 py-1.5 text-sm rounded-full bg-bg-secondary text-text-secondary hover:text-text hover:bg-border transition-colors"
             >
-              {label} <span className="opacity-70">{posts.length}</span>
+              {label} <span>{posts.length}</span>
             </a>
           ))}
         </nav>

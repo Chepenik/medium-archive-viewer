@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { NextSteps } from '../../components/NextSteps';
 import { PostGroups, groupPosts } from '../../components/PostGroups';
 import { SiteFooter } from '../../components/SiteFooter';
 import { SiteNav } from '../../components/SiteNav';
@@ -59,6 +60,9 @@ export default async function YearPage({ params }: Props) {
             </Link>
           ))}
         </nav>
+        <div className="mt-14">
+          <NextSteps />
+        </div>
       </main>
       <SiteFooter />
     </div>

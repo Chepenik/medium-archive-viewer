@@ -1,5 +1,4 @@
 import { getAllMeta } from '../../lib/archive';
-import { getKeywords } from '../../lib/related';
 import { truncate } from '../../lib/text';
 
 export const dynamic = 'force-static';
@@ -15,7 +14,6 @@ export function GET() {
       tags,
       minutes,
       excerpt: truncate(excerpt, 160),
-      keywords: getKeywords(id),
     })),
   );
 }

@@ -54,7 +54,7 @@ function shorten(sentence: string): string {
     ...pauses.filter((m) => m.index >= 32),
     ...[...text.slice(0, MAX).matchAll(late)].filter((m) => m.index >= 44),
   ].map((m) => m.index);
-  if (ends.length) return `${text.slice(0, Math.max(...ends)).trimEnd()}…`;
+  if (ends.length) return `${text.slice(0, Math.max(...ends)).replace(/[\s,;:–—-]+$/, '')}…`;
   return truncate(text, MAX).replace(DANGLING, '…');
 }
 

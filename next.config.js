@@ -19,6 +19,7 @@ const nextConfig = {
 
   // The API routes read the archive at runtime, so ship the JSON with them
   outputFileTracingIncludes: {
+    '/api/search': ['./medium_archive_*/*.json'],
     '/api/articles': ['./medium_archive_*/*.json'],
     '/api/articles/[[]id[]]': ['./medium_archive_*/*.json'],
   },

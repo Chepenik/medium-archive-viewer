@@ -1,6 +1,6 @@
 # Chep's Blog - Medium Archive
 
-A personal archive of 1,400+ articles from my [Medium](https://medium.com/@chepenikconor) writing journey.
+A personal archive of 1,700+ articles from my [Medium](https://medium.com/@chepenikconor) writing journey.
 
 **Live site:** [chepsblog.com](https://chepsblog.com)
 
@@ -12,9 +12,9 @@ Platforms come and go. Servers crash. Policies change. This archive ensures my t
 
 ## About the Live Site
 
-Due to the large number of articles (1,400+), the live site loads **20 articles at a time** for performance. Click "Load More" to see additional articles.
+Browse by topic or year, or search the full text of every post. New posts arrive from Medium once a day.
 
-**Want to browse all articles?** Clone this repo and run it locally:
+**Want to run it yourself?**
 
 ```bash
 git clone https://github.com/Chepenik/medium-archive-viewer.git

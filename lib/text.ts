@@ -22,7 +22,7 @@ export function truncate(text: string, max: number): string {
 /** The body in blank-line separated blocks, without fenced code. */
 export const blocksOf = (content: string) =>
   content
-    .replace(/```[\s\S]*?```/g, '\n\n')
+    .replace(/^```[\s\S]*?^```\s*$/gm, '\n\n')
     .split(/\n\s*\n/)
     .map((block) => block.trim())
     .filter(Boolean);
@@ -46,3 +46,11 @@ export const isHeading = (block: string) => /^(#{1,6}\s.+|\*\*(?!\*)[^*]+\*\*)$/
 
 /** Date and name lines that close most posts. */
 export const isSignOff = (text: string) => !/[A-Za-z]{2}/.test(text) || /^Conor( Jay)? Chepenik$/i.test(text);
+
+/** For search. Lowercase, no accents or apostrophes: "haagen dazs" finds "Häagen-Dazs". */
+export const fold = (text: string) =>
+  text
+    .normalize('NFKD')
+    .replace(/[\p{M}'’‘]/gu, '')
+    .replace(/\.(?=\s|$)|[^\p{L}\p{N}$%&.]+/gu, ' ')
+    .toLowerCase();

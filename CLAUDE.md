@@ -15,6 +15,8 @@ A personal Medium article archive with two main components:
 npm run dev          # Start Next.js dev server (http://localhost:3000)
 npm run build        # Build for production
 npm run lint         # Run ESLint
+npm run typecheck    # Run TypeScript
+npm run test:e2e     # Crawl the production build (run `npm run build` first)
 
 # Sync articles from Medium
 node syncMediumArchive.js   # Requires .env with MEDIUM_API_KEY and MEDIUM_USERNAME
@@ -32,11 +34,17 @@ python prepare_medium_data.py --in_dir medium_archive --out_dir my_medium_datase
 - When syncing, new articles auto-save to the first folder with room, or create a new folder
 
 ### Key Files
-- `lib/archive.ts` - Server-side article loader (metadata, excerpts, paging); `lib/site.ts` - site constants and footer links
+- `lib/archive.ts` - Server-side article loader (metadata, excerpts, paging); `lib/site.ts` - site constants and links
+- `lib/headline.ts` - Says what a "Day N" post is about: its own bold title, or its opening sentence. Never invented
+- `lib/hubs.ts` - Topic pages and which posts belong to them; `lib/related.ts` - related posts; `lib/search.ts` - full-text search
+- `lib/body.ts` - Display-only changes to a post (smaller images, no repeated title). Archived files are never edited
+- `lib/topics.json` - Hand-checked topics by post id. Keep identical to the copy in the binmucker.com repo
 - `app/page.tsx`, `app/page/[page]/page.tsx` - Archive list, via `app/components/ArchiveList.tsx`
-- `app/components/ArchiveSearch.tsx` - Client search and tags; loads `/archive-index.json` on first use
+- `app/topics`, `app/topic/[slug]`, `app/year/[year]` - Browse pages; they keep every post within 2 clicks of home
+- `app/components/ArchiveSearch.tsx` - Client search; loads `/archive-index.json` on first use, then asks `/api/search`
 - `app/article/[id]/page.tsx` - Static article page with metadata and JSON-LD
 - `app/rss.xml`, `app/llms.txt`, `app/sitemap.ts` - Feeds for readers and crawlers
+- `scripts/check-site.mjs` - End-to-end check; its header lists what can go wrong
 - `app/api/articles/route.ts` - Lists all articles (reads from filesystem)
 - `app/api/articles/[id]/route.ts` - Fetches single article by ID
 - `syncMediumArchive.js` - Medium API sync script (Node.js, uses axios)
@@ -65,8 +73,8 @@ Copy `.env.example` to `.env` and set:
 - `MEDIUM_USERNAME` - Medium username to archive
 
 ## Tech Stack
-- Next.js 14 (App Router)
-- React 18, TypeScript
+- Next.js 16 (App Router)
+- React 19, TypeScript
 - Tailwind CSS, next-themes (dark mode)
 - react-markdown for article rendering
 - date-fns for date formatting

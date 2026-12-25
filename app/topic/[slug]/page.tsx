@@ -20,7 +20,7 @@ export function generateStaticParams() {
 function describe(slug: string, name: string) {
   const posts = getTopicPosts(slug);
   const since = formatDay(posts[posts.length - 1].day, 'long');
-  return `${posts.length.toLocaleString('en-US')} posts on ${name === 'AI' || name === 'Bitcoin' || name === 'Nostr' ? name : name.toLowerCase()} by Conor Chepenik, who has written every day for years. From ${since} to ${formatDay(posts[0].day, 'long')}, newest first.`;
+  return `${posts.length.toLocaleString('en-US')} posts on ${name === 'AI' || name === 'Bitcoin' || name === 'Nostr' ? name : name.toLowerCase()} by Conor Chepenik, written from ${since} to ${formatDay(posts[0].day, 'long')}, newest first.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

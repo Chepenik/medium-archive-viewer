@@ -17,7 +17,8 @@ The site is a backup of Conor's Medium posts and a digital legacy: he hopes his 
 
 ## Find articles
 
-- [Archive index (JSON)](${SITE_URL}/archive-index.json): every article as id, title, headline, date, tags, minutes, excerpt and keywords, newest first
+- [Archive index (JSON)](${SITE_URL}/archive-index.json): every article as id, title, headline, date, tags, minutes and excerpt, newest first
+- [Search](${SITE_URL}/api/search?q=bitcoin): ids of the posts that contain every word of q, at ${SITE_URL}/api/search?q={words}
 - [Article pages](${articleUrl(newest.id)}): full text in the HTML at ${SITE_URL}/article/{id}
 - [Article JSON](${SITE_URL}/api/articles/${newest.id}): one article with its Markdown content at ${SITE_URL}/api/articles/{id}
 - [Browse by page](${SITE_URL}): newest first, then ${SITE_URL}/page/2 to ${SITE_URL}/page/${getPageCount()}
