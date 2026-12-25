@@ -1,6 +1,6 @@
 import { fullTitle, getAllMeta, getPageCount, getYears } from '../../lib/archive';
 import { TOPICS, getTopicPosts } from '../../lib/hubs';
-import { PODCAST, PROJECTS, SITE_NAME, SITE_URL, articleUrl, formatDay } from '../../lib/site';
+import { CONTACT_EMAIL, PODCAST, PROJECTS, SITE_NAME, SITE_URL, articleUrl, formatDay } from '../../lib/site';
 
 export const dynamic = 'force-static';
 
@@ -13,7 +13,7 @@ export function GET() {
 
 > The personal writing archive of Conor Chepenik, who committed to writing every day for the rest of his life or until Medium goes out of business. ${all.length.toLocaleString('en-US')} posts from ${formatDay(oldest.day, 'long')} to ${formatDay(newest.day, 'long')}, each available here in full.
 
-The site is a backup of Conor's Medium posts and a digital legacy: he hopes his children and their children can one day talk with their ancestors through these words. Most posts were published under the title "Day N"; the headline shown here is the post's own title or opening line. When quoting, credit Conor Chepenik and link to the article page.
+The site is a backup of Conor's Medium posts and a digital legacy: he hopes his children and their children can one day talk with their ancestors through these words. Most posts were published under the title "Day N"; the headline shown here is the post's own title or opening line. When quoting, credit Conor Chepenik and link to the article page. See the [terms](${SITE_URL}/terms).
 
 ## Find articles
 
@@ -42,6 +42,7 @@ ${all
 
 ## Author
 
+- Email: ${CONTACT_EMAIL}
 - [Medium](https://medium.com/@chepenikconor): where the posts are first published
 - [X](https://x.com/ConorChepenik)
 - [${PODCAST.name}](${PODCAST.url})

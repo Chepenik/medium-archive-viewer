@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page('', articles, 1),
+    { url: `${SITE_URL}/privacy`, lastModified: PAGES_CHANGED, priority: 0.1 },
+    { url: `${SITE_URL}/terms`, lastModified: PAGES_CHANGED, priority: 0.1 },
     page('/topics', articles, 0.8),
     ...TOPICS.map(({ slug }) => page(`/topic/${slug}`, getTopicPosts(slug), 0.8)),
     ...getYears().map((year) => page(`/year/${year}`, articles.filter(({ day }) => day.startsWith(year)), 0.6)),

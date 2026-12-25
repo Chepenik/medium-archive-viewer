@@ -5,10 +5,14 @@ export const SITE_DESCRIPTION =
 export const DEFAULT_IMAGE = 'https://i.nostr.build/WRENNwgKeliYZ52G.jpg';
 export const RSS_ALTERNATE = { 'application/rss+xml': `${SITE_URL}/rss.xml` };
 
+/** The only address the site shows. */
+export const CONTACT_EMAIL = 'binmucker@proton.me';
+
 export const AUTHOR = {
   '@type': 'Person',
   name: 'Conor Chepenik',
   url: 'https://www.binmucker.com',
+  email: CONTACT_EMAIL,
   sameAs: [
     'https://www.binmucker.com',
     'https://medium.com/@chepenikconor',

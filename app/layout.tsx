@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Literata, Fraunces } from "next/font/google";
 import "./globals.css";
+import { VisitCounter } from "./components/VisitCounter";
 import { Providers } from "./providers";
 
 const literata = Literata({
@@ -82,6 +83,7 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
+        <VisitCounter />
       </body>
     </html>
   );

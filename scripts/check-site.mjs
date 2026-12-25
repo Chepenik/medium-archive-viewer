@@ -21,11 +21,15 @@
 // 14. The JSON copies of posts can be indexed as duplicates.
 // 15. The stylesheet is built without the site's own colours and article typography.
 // 16. Search does not find a post by words that are only in its text.
+// 17. A page has no link to the privacy policy, the terms or the contact email.
+// 18. A page shows any other email address, outside the text of a post.
+// 19. A picture is requested in a way that lets Medium set a cookie, against the privacy policy.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://chepsblog.com';
+const EMAIL = 'binmucker@proton.me';
 const PORT = 4319;
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -153,6 +157,16 @@ async function crawl() {
     }
 
     const html = page.body.replace(/<script[\s\S]*?<\/script>/g, '');
+    for (const needed of ['href="/privacy"', 'href="/terms"', `href="mailto:${EMAIL}"`]) {
+      if (!html.includes(needed)) fail('17 footer link missing', `${route}: ${needed}`);
+    }
+    const around = decode(html.replace(/<article>[\s\S]*<\/article>/, ''));
+    for (const [address] of around.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi)) {
+      if (address !== EMAIL && !/\.(png|jpe?g|webp|gif)$/i.test(address)) fail('18 other email shown', `${route}: ${address}`);
+    }
+    for (const [tag] of html.matchAll(/<img[^>]*>/g)) {
+      if (!/crossorigin/i.test(tag)) fail('19 picture may set a cookie', route);
+    }
     links.set(route, new Set([...html.matchAll(/<a\b[^>]*\bhref="(\/[^"#]*)(?:#[^"]*)?"/g)].map((m) => decode(m[1]))));
     if (route.startsWith('/topic/')) {
       const listing = /<section[^>]*id="posts"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
@@ -202,8 +216,9 @@ async function crawl() {
     if (!/noindex/.test(headers.get('x-robots-tag') ?? '')) fail('14 JSON can be indexed', route);
   }
   for (const route of ['/rss.xml', '/llms.txt', '/robots.txt']) {
-    const { status } = await get(route);
+    const { status, body } = await get(route);
     if (status !== 200) fail('3 not 200', `${route} ${status}`);
+    if (route !== '/robots.txt' && !body.includes(EMAIL)) fail('17 contact email missing', route);
   }
   if ((await get('/article/not-a-post')).status !== 404) fail('3 unknown post is not 404', '/article/not-a-post');
 

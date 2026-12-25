@@ -1,4 +1,8 @@
+import Link from 'next/link';
+import { CONTACT_EMAIL } from '../../lib/site';
+
 export function SiteFooter() {
+  const link = 'text-text-secondary hover:text-text underline-offset-4 hover:underline transition-colors';
   return (
       <footer className="border-t border-border mt-16">
         <div className="max-w-4xl mx-auto px-6 py-8">
@@ -50,6 +54,18 @@ export function SiteFooter() {
                 </svg>
               </a>
             </div>
+
+            <nav aria-label="About this site" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-base">
+              <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
+                {CONTACT_EMAIL}
+              </a>
+              <Link href="/privacy" prefetch={false} className={link}>
+                Privacy
+              </Link>
+              <Link href="/terms" prefetch={false} className={link}>
+                Terms
+              </Link>
+            </nav>
 
             {/* Tagline */}
             <div className="text-center text-text-muted text-sm">
