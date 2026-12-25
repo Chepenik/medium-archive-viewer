@@ -73,7 +73,6 @@ export function ArchiveSearch({
   useEffect(() => {
     const shared = new URLSearchParams(window.location.search).get('q');
     // The page is static, so a shared search can only be read once it is in the browser.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (shared) changeQuery(shared);
     // Only on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
