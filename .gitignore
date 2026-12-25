@@ -85,3 +85,5 @@ llama.cpp/
 # Model downloads cache (can be large)
 *.bin
 models/
+# Written by npm run test:e2e
+/e2e-report.json
