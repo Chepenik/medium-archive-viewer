@@ -51,6 +51,11 @@ const nextConfig = {
           },
         ],
       },
+      // Machine-readable copies of the posts: free to use, but only the pages belong in search results.
+      ...['/api/:path*', '/archive-index.json'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
     ];
   },
 };

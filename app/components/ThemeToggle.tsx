@@ -8,7 +8,8 @@ export function ThemeToggle() {
   const { resolvedTheme: theme, setTheme } = useTheme()
 
   useEffect(() => setMounted(true), [])
-  if (!mounted) return null
+  // Holds its place so the header does not jump when the button appears.
+  if (!mounted) return <span className="w-10 h-10" />
 
   return (
     <button

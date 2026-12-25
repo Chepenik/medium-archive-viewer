@@ -5,8 +5,9 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import { CopyLinkButton } from '../../components/CopyLinkButton';
 import { ProjectLinks } from '../../components/ProjectLinks';
 import { ThemeToggle } from '../../components/ThemeToggle';
-import { type ArticleMeta, getAllMeta, getArticle, getNeighbours, truncate } from '../../../lib/archive';
+import { type ArticleMeta, getAllMeta, getArticle, getNeighbours } from '../../../lib/archive';
 import { AUTHOR, DEFAULT_IMAGE, RSS_ALTERNATE, SITE_NAME, articleUrl, formatDay, jsonLd } from '../../../lib/site';
+import { truncate } from '../../../lib/text';
 
 type Props = { params: Promise<{ id: string }> };
 

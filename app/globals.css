@@ -9,12 +9,12 @@
     --color-bg-secondary: 247 243 235;
     --color-bg-tertiary: 255 255 255;
     --color-text: 41 37 36;
-    --color-text-secondary: 120 113 108;
-    --color-text-muted: 168 162 158;
+    --color-text-secondary: 107 100 95;
+    --color-text-muted: 120 113 108;
     --color-border: 214 211 209;
     /* Orange/Gold gradient colors */
-    --color-accent: 234 88 12;
-    --color-accent-hover: 249 115 22;
+    --color-accent: 201 70 10;
+    --color-accent-hover: 234 88 12;
     --color-gold: 245 158 11;
     --color-orange: 234 88 12;
 
@@ -30,7 +30,7 @@
     --color-bg-tertiary: 45 40 36;
     --color-text: 250 247 242;
     --color-text-secondary: 180 175 168;
-    --color-text-muted: 130 125 118;
+    --color-text-muted: 150 144 136;
     --color-border: 55 50 45;
     /* Orange/Gold gradient colors */
     --color-accent: 251 146 60;
