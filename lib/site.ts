@@ -17,6 +17,11 @@ export const AUTHOR = {
   ],
 };
 
+export const PODCAST = {
+  name: 'The Conor Chepenik Podcast',
+  url: 'https://podcasts.apple.com/us/podcast/the-conor-chepenik-podcast/id1510666318',
+};
+
 /** Conor's other sites, linked from the footer and llms.txt. */
 export const PROJECTS = [
   { name: 'binmucker.com', url: 'https://www.binmucker.com' },
@@ -41,3 +46,15 @@ export function formatDay(day: string, month: 'short' | 'long' = 'short'): strin
     timeZone: 'UTC',
   });
 }
+
+/** Schema.org breadcrumb trail, home first. */
+export const breadcrumbs = (trail: [name: string, url: string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [[SITE_NAME, SITE_URL] as const, ...trail].map(([name, item], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item,
+  })),
+});

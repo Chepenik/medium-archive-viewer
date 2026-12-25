@@ -30,8 +30,10 @@ function displayTag(tag: string): string {
     .join(' ');
 }
 
+export const hasCheckedTopics = (id: string) => Object.hasOwn(TOPICS, id);
+
 export function tagsFor(id: string, original: readonly string[]): string[] {
-  if (Object.hasOwn(TOPICS, id)) return TOPICS[id];
+  if (hasCheckedTopics(id)) return TOPICS[id];
   const tags = new Map<string, string>();
   for (const tag of original) {
     const words = tag.toLowerCase().replace(/['’]/g, '').split(/[\s-]+/).filter(Boolean);

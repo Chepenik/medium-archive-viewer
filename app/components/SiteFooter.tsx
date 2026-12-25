@@ -1,5 +1,3 @@
-import { ProjectLinks } from './ProjectLinks';
-
 export function SiteFooter() {
   return (
       <footer className="border-t border-border mt-16">
@@ -56,10 +54,8 @@ export function SiteFooter() {
             {/* Tagline */}
             <div className="text-center text-text-muted text-sm">
               <p className="mb-1">Writing is good for the soul.</p>
-              <p className="text-xs opacity-75">Everything divided by 21 million.</p>
+              <p className="text-xs">Everything divided by 21 million.</p>
             </div>
-
-            <ProjectLinks />
           </div>
         </div>
       </footer>

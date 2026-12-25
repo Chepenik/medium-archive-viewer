@@ -19,6 +19,7 @@ const nextConfig = {
 
   // The API routes read the archive at runtime, so ship the JSON with them
   outputFileTracingIncludes: {
+    '/api/search': ['./medium_archive_*/*.json'],
     '/api/articles': ['./medium_archive_*/*.json'],
     '/api/articles/[[]id[]]': ['./medium_archive_*/*.json'],
   },
@@ -51,6 +52,11 @@ const nextConfig = {
           },
         ],
       },
+      // Machine-readable copies of the posts: free to use, but only the pages belong in search results.
+      ...['/api/:path*', '/archive-index.json'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
     ];
   },
 };

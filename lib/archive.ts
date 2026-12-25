@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { headlineOf } from './headline';
 import { tagsFor } from './tags';
+import { blocksOf, isCaption, isFurniture, isHeading, isSignOff, plainText, truncate } from './text';
 
 /** Server-side access to the medium_archive_* folders (one JSON file per article). */
 
@@ -18,7 +20,12 @@ export interface ArticleSource {
 
 export interface ArticleMeta {
   id: string;
+  /** As published, which is "Day N" for almost every post. */
   title: string;
+  /** What the post is about, in its own words. Same as the title when that already says it. */
+  headline: string;
+  /** The block of the post the headline was written in, when Conor gave it a title of its own. */
+  titleBlock: string | null;
   tags: string[];
   url: string;
   /** Full UTC timestamp. */
@@ -68,38 +75,14 @@ const easternDay = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 
-function plainText(markdown: string): string {
-  return markdown
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/!\[(?:[^\[\]]|\[[^\]]*\]\([^)]*\))*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/https?:\/\/\S+/g, ' ')
-    .replace(/^\s*(?:[-*+>]|\d+\.)\s+/gm, '')
-    .replace(/\\([\\`*_{}[\]()#+\-.!>])/g, '$1')
-    .replace(/[*`]|\b_|_\b|~~/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export function truncate(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  const space = cut.lastIndexOf(' ');
-  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.–—-]+$/, '')}…`;
-}
-
 /** Summary from the body: skips headings, images, captions, embeds and sign-offs. */
 function makeExcerpt(content: string, title: string, fallback: string, max = 200): string {
   const parts: string[] = [];
   let length = 0;
-  for (const block of content.replace(/```[\s\S]*?```/g, '\n\n').split(/\n\s*\n/)) {
-    const raw = block.trim();
-    if (!raw || /^(#|\||-{3,}$|\*{3,}$)/.test(raw)) continue;
-    // A paragraph that is entirely italic is a caption; entirely bold is a heading.
-    if (/^(\*{1,2})(?!\*)[^*]+\1$/.test(raw)) continue;
-    const text = plainText(raw);
-    if (text === plainText(title)) continue;
-    if (!/[A-Za-z]{2}/.test(text) || /^Conor( Jay)? Chepenik$/i.test(text)) continue;
+  for (const block of blocksOf(content)) {
+    if (isFurniture(block) || isHeading(block) || isCaption(block)) continue;
+    const text = plainText(block);
+    if (text === plainText(title) || isSignOff(text)) continue;
     parts.push(text);
     length += text.length + 1;
     if (length > max) break;
@@ -113,9 +96,12 @@ function parse(json: string): Article {
   const publishedAt = toIso(source.createdAt);
   const day = easternDay.format(new Date(publishedAt));
   const words = source.wordCount || content.trim().split(/\s+/).length;
+  const headline = headlineOf(title, content);
   return {
     id: source.id,
     title,
+    headline: headline.text,
+    titleBlock: headline.titleBlock,
     tags: tagsFor(source.id, source.tags ?? []),
     url: source.url,
     publishedAt,
@@ -150,6 +136,13 @@ function load() {
   const all = [...byId.values()].sort(
     (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id),
   );
+  // A few drafts were posted more than once with the same opening.
+  const seen = new Map<string, number>();
+  const opening = (article: ArticleMeta) => article.excerpt.slice(0, 100);
+  for (const article of all) seen.set(opening(article), (seen.get(opening(article)) ?? 0) + 1);
+  for (const article of all) {
+    if (seen.get(opening(article))! > 1) article.excerpt = truncate(`${article.title}: ${article.excerpt}`, 200);
+  }
   cache = { all, position: new Map(all.map((article, index) => [article.id, index])) };
   return cache;
 }
@@ -184,12 +177,11 @@ export function getPage(page: number): ArticleMeta[] {
   return getAllMeta().slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 }
 
-export function getTopTags(limit = 12): [string, number][] {
-  const counts = new Map<string, number>();
-  for (const article of getAllMeta()) {
-    for (const tag of article.tags) {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
-    }
-  }
-  return [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit);
+/** Years with posts, newest first. */
+export function getYears(): string[] {
+  return [...new Set(getAllMeta().map(({ day }) => day.slice(0, 4)))];
 }
+
+/** "Keep Dating Your Wife (Day 1591)": what the post is about first, then its number. */
+export const fullTitle = ({ title, headline }: Pick<ArticleMeta, 'title' | 'headline'>) =>
+  headline === title ? title : `${headline} (${title})`;

@@ -1,4 +1,4 @@
-import { getAllMeta } from '../../lib/archive';
+import { fullTitle, getAllMeta } from '../../lib/archive';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, articleUrl } from '../../lib/site';
 
 export const dynamic = 'force-static';
@@ -17,7 +17,7 @@ export function GET() {
   const items = articles.map((article) => {
     const url = articleUrl(article.id);
     return `    <item>
-      <title>${escapeXml(article.title)}</title>
+      <title>${escapeXml(fullTitle(article))}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(article.publishedAt).toUTCString()}</pubDate>

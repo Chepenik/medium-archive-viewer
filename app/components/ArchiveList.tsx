@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { PAGE_SIZE, getAllMeta, getPage, getPageCount, getTopTags } from '../../lib/archive';
+import { PAGE_SIZE, getAllMeta, getPage, getPageCount } from '../../lib/archive';
 import { ArchiveSearch } from './ArchiveSearch';
 import { ArticleRow } from './ArticleRow';
+import { BrowseLinks } from './BrowseLinks';
+import { NextSteps } from './NextSteps';
 import { SiteFooter } from './SiteFooter';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -16,7 +18,7 @@ function pageNumbers(current: number, count: number): number[] {
 
 function Pagination({ page, count }: { page: number; count: number }) {
   const buttonClass =
-    'px-6 py-3 bg-accent text-white rounded-lg font-medium hover:bg-accent-hover transition-colors duration-200';
+    'px-6 py-3 bg-accent text-bg rounded-lg font-medium hover:bg-accent-hover transition-colors duration-200';
   return (
     <nav aria-label="Archive pages" className="mt-8 text-center">
       <div className="flex justify-center gap-4">
@@ -34,7 +36,7 @@ function Pagination({ page, count }: { page: number; count: number }) {
       <div className="mt-6 flex flex-wrap justify-center gap-x-1 gap-y-2 text-sm">
         {pageNumbers(page, count).map((n) =>
           n === page ? (
-            <span key={n} aria-current="page" className="px-2.5 py-1 text-accent font-medium">
+            <span key={n} aria-current="page" className="px-3 py-2 text-accent font-medium">
               {n}
             </span>
           ) : (
@@ -43,7 +45,7 @@ function Pagination({ page, count }: { page: number; count: number }) {
               href={pageHref(n)}
               prefetch={false}
               aria-label={`Page ${n}`}
-              className="px-2.5 py-1 text-text-muted hover:text-text transition-colors"
+              className="px-3 py-2 text-text-secondary hover:text-text transition-colors"
             >
               {n}
             </Link>
@@ -63,7 +65,7 @@ export function ArchiveList({ page }: { page: number }) {
     <>
           <div className="flex justify-between items-start gap-6">
             <div className="min-w-0 flex-1 pr-4">
-              <h1 className="font-heading text-4xl sm:text-5xl tracking-tight mb-3 bg-gradient-to-r from-orange-500 to-amber-500 dark:from-orange-400 dark:to-amber-400 bg-clip-text text-transparent inline-block">
+              <h1 className="font-heading text-4xl sm:text-5xl tracking-tight leading-tight pb-1 mb-2 bg-gradient-to-r from-orange-500 to-amber-500 dark:from-orange-400 dark:to-amber-400 bg-clip-text text-transparent inline-block">
                 Chep&apos;s Blog
               </h1>
               <p className="text-text-secondary text-lg italic">
@@ -91,17 +93,20 @@ export function ArchiveList({ page }: { page: number }) {
   return (
     <div className="min-h-screen bg-bg">
       {/* Keyed so an active search is cleared when moving between pages */}
-      <ArchiveSearch key={page} intro={intro} tags={getTopTags()}>
+      <ArchiveSearch key={page} intro={intro} browse={<BrowseLinks />}>
         <div className="text-text-secondary text-sm mb-6">
           Showing {first.toLocaleString('en-US')}–{(first + articles.length - 1).toLocaleString('en-US')} of{' '}
           {total.toLocaleString('en-US')} articles
         </div>
         <div className="space-y-1">
-          {articles.map(({ id, title, day, tags, minutes }) => (
-            <ArticleRow key={id} article={{ id, title, date: day, tags, minutes }} />
+          {articles.map(({ id, title, headline, day, tags, minutes }) => (
+            <ArticleRow key={id} article={{ id, title, headline, date: day, tags, minutes }} />
           ))}
         </div>
         <Pagination page={page} count={getPageCount()} />
+        <div className="mt-16">
+          <NextSteps />
+        </div>
       </ArchiveSearch>
       <SiteFooter />
     </div>

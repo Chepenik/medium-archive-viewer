@@ -1,20 +1,23 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+const never = () => () => {}
 
 export function ThemeToggle() {
-  const [mounted, setMounted] = useState(false)
+  // The theme is only known in the browser.
+  const mounted = useSyncExternalStore(never, () => true, () => false)
   const { resolvedTheme: theme, setTheme } = useTheme()
 
-  useEffect(() => setMounted(true), [])
-  if (!mounted) return null
+  // Holds its place so the header does not jump when the button appears.
+  if (!mounted) return <span className="w-10 h-10" />
 
   return (
     <button
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       className="p-2.5 rounded-full bg-bg-secondary hover:bg-border transition-colors duration-200"
-      aria-label="Toggle theme"
+      aria-label={theme === 'dark' ? 'Use light theme' : 'Use dark theme'}
     >
       {theme === 'dark' ? (
         <svg className="w-5 h-5 text-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
