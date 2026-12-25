@@ -1,5 +1,5 @@
 import { fullTitle, getAllMeta } from '../../lib/archive';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, articleUrl } from '../../lib/site';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, articleUrl } from '../../lib/site';
 
 export const dynamic = 'force-static';
 
@@ -33,6 +33,7 @@ ${article.tags.map((tag) => `      <category>${escapeXml(tag)}</category>\n`).jo
     <link>${SITE_URL}</link>
     <description>${escapeXml(SITE_DESCRIPTION)}</description>
     <language>en-us</language>
+    <managingEditor>${CONTACT_EMAIL} (Conor Chepenik)</managingEditor>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
 ${articles[0] ? `    <lastBuildDate>${new Date(articles[0].publishedAt).toUTCString()}</lastBuildDate>\n` : ''}${items.join('\n')}
   </channel>

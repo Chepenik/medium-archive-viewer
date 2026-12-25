@@ -167,6 +167,7 @@ Articles are organized in `medium_archive_*/` folders (max 900 files per folder 
 
 ## Contact
 
+- Email: [binmucker@proton.me](mailto:binmucker@proton.me)
 - X/Twitter: [@ConorChepenik](https://x.com/ConorChepenik)
 - LinkedIn: [conorchepenik](https://www.linkedin.com/in/conorchepenik/)
 

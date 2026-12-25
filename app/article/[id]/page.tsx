@@ -9,7 +9,7 @@ import { NextSteps } from '../../components/NextSteps';
 import { SiteFooter } from '../../components/SiteFooter';
 import { SiteNav } from '../../components/SiteNav';
 import { type ArticleMeta, fullTitle, getAllMeta, getArticle, getNeighbours } from '../../../lib/archive';
-import { bodyOf, firstPhoto, opensWithPhoto, photo, showsOwnTitle } from '../../../lib/body';
+import { bodyOf, firstPhoto, isReferral, opensWithPhoto, photo, showsOwnTitle } from '../../../lib/body';
 import { getTopicsOf } from '../../../lib/hubs';
 import { getRelated } from '../../../lib/related';
 import {
@@ -74,6 +74,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function markdownComponents(photoFirst: boolean): Components {
   let photos = 0;
   return {
+    a: ({ href, title, children }) => (
+      <a href={href} title={title} rel={isReferral(href) ? 'sponsored' : undefined}>
+        {children}
+      </a>
+    ),
     // The page has its own <h1>.
     h1: ({ children }) => <h2>{children}</h2>,
     img: ({ src, alt, title }) => {
@@ -95,6 +100,9 @@ function markdownComponents(photoFirst: boolean): Components {
           loading={leading ? 'eager' : 'lazy'}
           fetchPriority={leading ? 'high' : undefined}
           decoding="async"
+          // Without these, Medium's image server sets a cookie and learns which post is being read.
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
         />
       );
     },

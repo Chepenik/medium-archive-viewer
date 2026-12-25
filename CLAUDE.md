@@ -44,6 +44,7 @@ python prepare_medium_data.py --in_dir medium_archive --out_dir my_medium_datase
 - `app/components/ArchiveSearch.tsx` - Client search; loads `/archive-index.json` on first use, then asks `/api/search`
 - `app/article/[id]/page.tsx` - Static article page with metadata and JSON-LD
 - `app/rss.xml`, `app/llms.txt`, `app/sitemap.ts` - Feeds for readers and crawlers
+- `app/privacy`, `app/terms` - Must stay true to what the site does; update them with any new third party, cookie or form
 - `scripts/check-site.mjs` - End-to-end check; its header lists what can go wrong
 - `app/api/articles/route.ts` - Lists all articles (reads from filesystem)
 - `app/api/articles/[id]/route.ts` - Fetches single article by ID

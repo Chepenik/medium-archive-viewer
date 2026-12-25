@@ -13,6 +13,10 @@ export function photo(src: string, width: number, format = 'format:webp/'): stri
 
 export const firstPhoto = (content: string) => content.match(/\]\((https:\/\/miro\.medium\.com\/[^\s)]+)\)/)?.[1];
 
+/** Links that can earn Conor something. Search engines ask for these to be marked. */
+export const isReferral = (href = '') =>
+  /^https?:\/\/(www\.)?amzn\.to\/|[?&]tag=chepenik-20\b|[?&]referral(_?code)?=|venice\.ai\/chat\?ref=|\/referral\?|^https?:\/\/stacker\.news\/r\//i.test(href);
+
 /** Whether the post opens with a picture, which should then load first. */
 export const opensWithPhoto = (body: string) => /^\s*!\[/.test(body);
 
